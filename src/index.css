@@ -52,36 +52,54 @@ body {
   height: 34px;
   min-width: 83px;
   padding: 3px 9px;
-  color: #111;
-  font:  bold 14px Tahoma, sans-serif;
-  background: #c0c0c0;
-  border: 2px outset #fff;
+  color: #fff;
+  font: bold italic 14px Tahoma, sans-serif;
+  text-shadow: 1px 1px 1px #174b12;
+  background: linear-gradient(180deg, #61b84a 0%, #328b25 48%, #176b18 100%);
+  border: 2px outset #83c96b;
+  border-radius: 7px 8px 8px 7px;
+  box-shadow: inset 1px 1px 2px #a7df8d, 1px 0 2px #555;
   cursor: pointer;
 }
 
 .start-button:active {
   border-style: inset;
+  filter: brightness(.92);
   padding: 4px 8px 2px 10px;
 }
 
 .windows-mark {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(2, 7px);
-  grid-template-rows: repeat(2, 7px);
-  gap: 2px;
-  transform: skewY(-10deg);
+  grid-template-columns: repeat(2, 8px);
+  grid-template-rows: repeat(2, 8px);
+  gap: 1px;
+  width: 18px;
+  height: 18px;
+  transform: perspective(30px) rotateY(-18deg) skewY(-10deg);
+  filter: drop-shadow(1px 1px 1px #174b12);
 }
 
 .windows-mark i {
   display: block;
-  background: #1684d8;
-  border: 1px solid #07538f;
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 1px 3px 1px 2px;
 }
 
-.windows-mark i:nth-child(2),
+.windows-mark i:nth-child(1) {
+  background: linear-gradient(135deg, #ffdb42, #e72b19);
+}
+
+.windows-mark i:nth-child(2) {
+  background: linear-gradient(135deg, #8edb53, #168b36);
+}
+
 .windows-mark i:nth-child(3) {
-  background: #e83b25;
-  border-color: #a32316;
+  background: linear-gradient(135deg, #49b9f1, #0755c7);
+}
+
+.windows-mark i:nth-child(4) {
+  background: linear-gradient(135deg, #fff16a, #f2a313);
 }
 
 .taskbar-divider {
@@ -94,25 +112,4 @@ body {
 .taskbar-space {
   flex: 1;
   height: 34px;
-}
-
-.system-tray {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  height: 34px;
-  padding: 0 10px;
-  font-size: 12px;
-  background: #c0c0c0;
-  border: 2px inset #eee;
-}
-
-.tray-status {
-  color: #285b9a;
-  font-size: 13px;
-}
-
-.tray-clock {
-  min-width: 55px;
-  text-align: center;
 }
