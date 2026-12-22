@@ -1,27 +1,78 @@
 import { useState } from "react";
 
+const aboutLines = [
+  { n: 1, html: <><span className="code-comment">// about-me.txt</span></> },
+  { n: 2, html: <><span className="code-keyword">const</span> <span className="code-variable">developer</span> = {"{"}</> },
+  { n: 3, html: <>  name: <span className="code-string">"Avinash Tiwari"</span>,</> },
+  { n: 4, html: <>  education: <span className="code-string">"B.Tech — Computer Science & AI/ML"</span>,</> },
+  { n: 5, html: <>  role: <span className="code-string">"Problem Solver · Developer"</span>,</> },
+  { n: 6, html: <>{"};"}</> },
+  { n: 7, html: <></> },
+  { n: 8, html: <><span className="code-keyword">const</span> <span className="code-variable">interests</span> = [</> },
+  { n: 9, html: <>  <span className="code-string">"Software Development"</span>,</> },
+  { n: 10, html: <>  <span className="code-string">"Artificial Intelligence"</span>,</> },
+  { n: 11, html: <>  <span className="code-string">"Problem Solving"</span></> },
+  { n: 12, html: <>];</> },
+  { n: 13, html: <></> },
+  { n: 14, html: <><span className="code-comment">// Building practical, polished applications.</span></> },
+];
+
 export default function App() {
   const [startOpen, setStartOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
 
   return (
     <main className="portfolio-background" aria-label="Portfolio">
       <div className="desktop-icons" aria-label="Desktop shortcuts">
-        <div className="desktop-shortcut" aria-label="About Me desktop icon">
-          <div className="about-icon" aria-hidden="true">
-            <div className="about-icon-window">
-              <div className="about-icon-titlebar"><span /><span /><span /></div>
-              <div className="about-icon-content">
-                <div className="about-icon-avatar">
-                  <span className="about-icon-head" />
-                  <span className="about-icon-shoulders" />
+        <button className="desktop-shortcut" type="button" aria-label="Open About Me" onClick={() => setAboutOpen(true)}>
+          <span className="about-icon" aria-hidden="true">
+            <span className="about-icon-window">
+              <span className="about-icon-titlebar"><i /><i /><i /></span>
+              <span className="about-icon-content">
+                <span className="about-icon-avatar">
+                  <i className="about-icon-head" />
+                  <i className="about-icon-shoulders" />
+                </span>
+                <span className="about-icon-lines"><i /><i /><i /></span>
+              </span>
+            </span>
+          </span>
+          <span className="desktop-shortcut-label">About Me</span>
+        </button>
+      </div>
+
+      {aboutOpen && (
+        <div className="window-overlay" onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setAboutOpen(false);
+        }}>
+          <section className="about-code-window" role="dialog" aria-modal="true" aria-label="About Me">
+            <header className="about-window-titlebar">
+              <span className="about-window-title-icon">▣</span>
+              <strong>About Me - Notepad</strong>
+              <button type="button" aria-label="Close About Me window" onClick={() => setAboutOpen(false)}>×</button>
+            </header>
+            <div className="card-container">
+              <div className="card">
+                <div className="card-header">
+                  <div className="card-tabs">
+                    <div className="card-tab active">about-me.js</div>
+                  </div>
                 </div>
-                <div className="about-icon-lines"><i /><i /><i /></div>
+                <div className="card-body">
+                  <div className="line-numbers">
+                    {aboutLines.map((line) => <span key={line.n}>{line.n}</span>)}
+                  </div>
+                  <pre className="code-content"><code>{aboutLines.map((line) => <span className="code-line" key={line.n}>{line.html}{"\n"}</span>)}</code></pre>
+                </div>
+                <div className="card-footer">
+                  <span className="language-name">JavaScript · UTF-8</span>
+                  <span className="language-name">Ln 1, Col 1</span>
+                </div>
               </div>
             </div>
-          </div>
-          <span className="desktop-shortcut-label">About Me</span>
+          </section>
         </div>
-      </div>
+      )}
 
       {startOpen && (
         <section className="xp-start-menu" aria-label="Start menu">
