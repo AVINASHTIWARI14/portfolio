@@ -573,3 +573,79 @@ body {
 .portfolio-background {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 2v23l6-6 5 10 5-2-5-10h9z' fill='%23000'/%3E%3Cpath d='M6 6v14l4-4 5 10 2-1-5-10h7z' fill='%23fff'/%3E%3C/svg%3E") 4 2, default;
 }
+
+
+/* Retro Projects folder shortcut */
+.projects-icon {
+  position: relative;
+  display: block;
+  width: 54px;
+  height: 48px;
+  filter: drop-shadow(2px 3px 2px rgba(0, 0, 0, .42));
+}
+
+.projects-folder-back {
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  width: 39px;
+  height: 30px;
+  background: linear-gradient(145deg, #ffe78a, #d99a24);
+  border: 2px solid #fff0b4;
+  border-right-color: #946014;
+  border-bottom-color: #946014;
+  border-radius: 3px 3px 2px 2px;
+}
+
+.projects-folder-back::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: -7px;
+  width: 17px;
+  height: 8px;
+  background: #f5c34e;
+  border: 1px solid #fff0b4;
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+}
+
+.projects-folder-paper {
+  position: absolute;
+  z-index: 1;
+  left: 15px;
+  top: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 25px;
+  height: 28px;
+  padding: 6px 4px;
+  background: linear-gradient(135deg, #fff, #dce8f4);
+  border: 1px solid #7891a8;
+  transform: rotate(5deg);
+}
+
+.projects-folder-paper i {
+  display: block;
+  height: 2px;
+  background: #4d78a0;
+}
+
+.projects-folder-paper i:nth-child(2) { width: 80%; }
+.projects-folder-paper i:nth-child(3) { width: 60%; }
+
+.projects-folder-front {
+  position: absolute;
+  z-index: 2;
+  left: 5px;
+  bottom: 5px;
+  width: 43px;
+  height: 25px;
+  background: linear-gradient(160deg, #ffdc70 0%, #e6aa31 65%, #c68118 100%);
+  border: 2px solid #fff0b4;
+  border-right-color: #9b6517;
+  border-bottom-color: #8a5812;
+  border-radius: 2px 3px 3px 3px;
+  transform: skewX(-5deg);
+}
