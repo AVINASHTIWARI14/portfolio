@@ -260,10 +260,10 @@ export default function App() {
           <strong>Start</strong>
         </button>
         <span className="taskbar-divider" aria-hidden="true" />
-        {aboutOpen && <button className={`taskbar-window-button${!aboutMinimized ? " taskbar-window-active" : ""}`} type="button" title="About Me" aria-label="Restore About Me" onClick={() => { setAboutMinimized(false); focusWindow(setAboutZ); }}>
+        {aboutOpen && <button className={`taskbar-window-button${!aboutMinimized && (!projectsOpen || projectsMinimized || aboutZ > projectsZ) ? " taskbar-window-active" : ""}`} type="button" title="About Me" aria-label="Restore About Me" onClick={() => { setAboutMinimized(false); focusWindow(setAboutZ); }}>
           <img src="/images/aboutme.png" alt="" /><span>About Me</span>
         </button>}
-        {projectsOpen && <button className={`taskbar-window-button${!projectsMinimized ? " taskbar-window-active" : ""}`} type="button" title="Projects" aria-label="Restore Projects" onClick={() => { setProjectsMinimized(false); focusWindow(setProjectsZ); }}>
+        {projectsOpen && <button className={`taskbar-window-button${!projectsMinimized && (!aboutOpen || aboutMinimized || projectsZ > aboutZ) ? " taskbar-window-active" : ""}`} type="button" title="Projects" aria-label="Restore Projects" onClick={() => { setProjectsMinimized(false); focusWindow(setProjectsZ); }}>
           <img src="/images/project.png" alt="" /><span>Projects</span>
         </button>}
         <div className="taskbar-space" />
