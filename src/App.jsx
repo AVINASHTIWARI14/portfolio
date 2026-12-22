@@ -207,32 +207,29 @@ export default function App() {
       {startOpen && (
         <section className="xp-start-menu" aria-label="Start menu">
           <div className="xp-menu-header">
-            <span className="xp-user-avatar">A</span>
-            <strong>Avinash</strong>
+            <strong>Avinash Tiwari</strong>
           </div>
           <div className="xp-menu-body">
             <div className="xp-menu-column xp-menu-left">
               <div className="xp-menu-entry">
                 <span className="xp-menu-icon">🖥️</span>
-                <span><strong>My Portfolio</strong><small>Desktop</small></span>
+                <strong>My Portfolio</strong>
               </div>
               <div className="xp-menu-entry">
                 <span className="xp-menu-icon">📁</span>
-                <span><strong>My Projects</strong><small>Work and builds</small></span>
+                <strong>My Projects</strong>
               </div>
               <div className="xp-menu-entry">
                 <span className="xp-menu-icon">📄</span>
-                <span><strong>DSA Journey</strong><small>Learning progress</small></span>
+                <strong>DSA Journey</strong>
               </div>
-            </div>
-            <div className="xp-menu-column xp-menu-right">
               <div className="xp-menu-entry">
                 <span className="xp-menu-icon">👤</span>
-                <span><strong>About Me</strong></span>
+                <strong>About Me</strong>
               </div>
               <div className="xp-menu-entry">
                 <span className="xp-menu-icon">✉️</span>
-                <span><strong>Contact</strong></span>
+                <strong>Contact</strong>
               </div>
             </div>
           </div>
