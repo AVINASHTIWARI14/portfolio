@@ -95,27 +95,27 @@ export default function App() {
     <main className="portfolio-background" aria-label="Portfolio" onClick={handleCanvasIconClick}>
       <div className="desktop-icons" aria-label="Desktop shortcuts">
         <button className="desktop-shortcut" type="button" aria-label="Open About Me" onClick={() => setAboutOpen(true)}>
-          <span className="about-icon" aria-hidden="true"><img src="/images/aboutme.jpeg" alt="" /></span>
+          <span className="about-icon" aria-hidden="true"><img src="/images/aboutme.png" alt="" /></span>
           <span className="desktop-shortcut-label">About Me</span>
         </button>
         <button className="desktop-shortcut" type="button" aria-label="Open Projects" title="Projects" onClick={() => setProjectsOpen(true)}>
-          <span className="projects-icon" aria-hidden="true"><img src="/images/project.jpeg" alt="" /></span>
+          <span className="projects-icon" aria-hidden="true"><img src="/images/project.png" alt="" /></span>
           <span className="desktop-shortcut-label">Projects</span>
         </button>
         <button className="desktop-shortcut" type="button" aria-label="Open LeetCode" title="LeetCode" onClick={() => window.open("https://leetcode.com/u/AVINASH-TIWARI/", "_blank", "noopener,noreferrer")}>
-          <span className="leetcode-icon" aria-hidden="true"><img src="/images/leetcode.jpeg" alt="" /></span>
+          <span className="leetcode-icon" aria-hidden="true"><img src="/images/leetcode.png" alt="" /></span>
           <span className="desktop-shortcut-label">LeetCode</span>
         </button>
         <button className="desktop-shortcut" type="button" aria-label="Open GitHub" title="GitHub" onClick={() => window.open("https://github.com/AVINASHTIWARI14", "_blank", "noopener,noreferrer")}>
-          <span className="github-icon" aria-hidden="true"><img src="/images/github.jpeg" alt="" /></span>
+          <span className="github-icon" aria-hidden="true"><img src="/images/github.png" alt="" /></span>
           <span className="desktop-shortcut-label">GitHub</span>
         </button>
         <button className="desktop-shortcut" type="button" aria-label="Open Gmail" title="Gmail" onClick={() => window.open("https://mail.google.com/mail/?view=cm&fs=1&to=avinashtiwari2005ws%40gmail.com", "_blank", "noopener,noreferrer")}>
-          <span className="gmail-icon" aria-hidden="true"><img src="/images/gmail.jpeg" alt="" /></span>
+          <span className="gmail-icon" aria-hidden="true"><img src="/images/gmail.png" alt="" /></span>
           <span className="desktop-shortcut-label">Gmail</span>
         </button>
         <button className="desktop-shortcut" type="button" aria-label="Open LinkedIn" title="LinkedIn" onClick={() => window.open("https://www.linkedin.com/in/avinash-tiwari-95b5932a6/", "_blank", "noopener,noreferrer")}>
-          <span className="linkedin-icon" aria-hidden="true"><img src="/images/linkedin.jpeg" alt="" /></span>
+          <span className="linkedin-icon" aria-hidden="true"><img src="/images/linkedin.png" alt="" /></span>
           <span className="desktop-shortcut-label">LinkedIn</span>
         </button>
       </div>
