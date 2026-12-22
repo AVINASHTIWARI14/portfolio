@@ -13,10 +13,6 @@ export default function App() {
         </button>
         <span className="taskbar-divider" aria-hidden="true" />
         <div className="taskbar-space" />
-        <div className="system-tray">
-          <span className="tray-status" aria-hidden="true">▣</span>
-          <span className="tray-clock">12:00 PM</span>
-        </div>
       </footer>
     </main>
   );
