@@ -974,8 +974,8 @@ body {
 
 /* Use the uploaded project artwork in the Projects window */
 .project-app-icon {
-  width: 56px;
-  height: 56px;
+  width: 68px;
+  height: 68px;
   filter: drop-shadow(1px 2px 1px rgba(0, 0, 0, .18));
   background: transparent;
   border: 0;
