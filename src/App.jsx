@@ -5,6 +5,24 @@ export default function App() {
 
   return (
     <main className="portfolio-background" aria-label="Portfolio">
+      <div className="desktop-icons" aria-label="Desktop shortcuts">
+        <div className="desktop-shortcut" aria-label="About Me desktop icon">
+          <div className="about-icon" aria-hidden="true">
+            <div className="about-icon-window">
+              <div className="about-icon-titlebar"><span /><span /><span /></div>
+              <div className="about-icon-content">
+                <div className="about-icon-avatar">
+                  <span className="about-icon-head" />
+                  <span className="about-icon-shoulders" />
+                </div>
+                <div className="about-icon-lines"><i /><i /><i /></div>
+              </div>
+            </div>
+          </div>
+          <span className="desktop-shortcut-label">About Me</span>
+        </div>
+      </div>
+
       {startOpen && (
         <section className="xp-start-menu" aria-label="Start menu">
           <div className="xp-menu-header">
@@ -52,10 +70,7 @@ export default function App() {
           onClick={() => setStartOpen((open) => !open)}
         >
           <span className="windows-mark" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <i />
+            <i /><i /><i /><i />
           </span>
           <strong>Start</strong>
         </button>
