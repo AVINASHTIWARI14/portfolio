@@ -94,6 +94,18 @@ export default function App() {
           <span className="linkedin-icon" aria-hidden="true"><img src="/images/linkedin.png" alt="" /></span>
           <span className="desktop-shortcut-label">LinkedIn</span>
         </button>
+        <button className="desktop-shortcut" type="button" aria-label="Open Tap Tap game" title="Tap Tap" onClick={() => window.open("https://avinashtiwari14.github.io/tralalelo-tralala-game/", "_blank", "noopener,noreferrer")}>
+          <span className="tap-tap-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 48" role="img">
+              <path d="M15 10h34c5 0 8 3 10 9l4 15c1 5-4 8-8 5L43 30H21L9 39c-4 3-9 0-8-5l4-15c2-6 5-9 10-9Z" fill="#e7e7e7" stroke="#343434" strokeWidth="3" strokeLinejoin="round"/>
+              <path d="M17 17v12M11 23h12" stroke="#315b9b" strokeWidth="4" strokeLinecap="square"/>
+              <circle cx="46" cy="19" r="3.5" fill="#d83b3b"/>
+              <circle cx="53" cy="26" r="3.5" fill="#e4b52d"/>
+              <circle cx="39" cy="26" r="3.5" fill="#3c9a58"/>
+            </svg>
+          </span>
+          <span className="desktop-shortcut-label">Tap Tap</span>
+        </button>
       </div>
 
       {aboutOpen && !aboutMinimized && (
