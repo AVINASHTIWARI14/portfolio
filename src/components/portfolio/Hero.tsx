@@ -1,6 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
-import { InteractiveDotField } from "./InteractiveDotField";
 
 export function Hero() {
   const reduce = useReducedMotion();
@@ -33,7 +32,6 @@ export function Hero() {
         </defs>
         <rect x="0" y="300" width="1440" height="600" fill="url(#hero-dot-bottom-overlay)" />
       </motion.svg>
-      <InteractiveDotField variant="hero" />
       <style>{`
         .hero-bubble-cluster {
           position: relative;
