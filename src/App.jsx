@@ -6,7 +6,7 @@ const aboutLines = [
   { n: 3, html: <>  name: <span className="code-string">"Avinash Tiwari"</span>,</> },
   { n: 4, html: <>  education: <span className="code-string">"B.Tech — Computer Science & AI/ML"</span>,</> },
   { n: 5, html: <>  role: <span className="code-string">"Problem Solver · Developer"</span>,</> },
-  { n: 6, html: <>{"};"}</> },
+  { n: 6, html: <>{ "};" }</> },
   { n: 7, html: <></> },
   { n: 8, html: <><span className="code-keyword">const</span> <span className="code-variable">interests</span> = [</> },
   { n: 9, html: <>  <span className="code-string">"Software Development"</span>,</> },
@@ -79,7 +79,7 @@ export default function App() {
           </span>
           <span className="desktop-shortcut-label">Gmail</span>
         </button>
-        <button className="desktop-shortcut" type="button" aria-label="Open LinkedIn" title="LinkedIn" onClick={() => window.open("https://www.linkedin.com/", "_blank", "noopener,noreferrer")}>
+        <button className="desktop-shortcut" type="button" aria-label="Open LinkedIn" title="LinkedIn" onClick={() => window.open("https://www.linkedin.com/in/avinash-tiwari-95b5932a6/", "_blank", "noopener,noreferrer")}>
           <span className="linkedin-icon" aria-hidden="true">
             <svg viewBox="0 0 48 48">
               <rect x="3" y="3" width="42" height="42" rx="5" fill="#0a66c2"/>
