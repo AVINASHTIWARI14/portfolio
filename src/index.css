@@ -306,7 +306,7 @@ body {
 .desktop-icons {
   position: absolute;
   top: 24px;
-  left: 22px;
+  left: 10px;
   z-index: 2;
   display: flex;
   flex-direction: column;
