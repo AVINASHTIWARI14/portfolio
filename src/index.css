@@ -1128,5 +1128,7 @@ body {
 .github-icon,
 .gmail-icon,
 .linkedin-icon {
+  width: 60px;
+  height: 54px;
   overflow: visible;
 }
