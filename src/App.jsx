@@ -50,6 +50,16 @@ export default function App() {
 
   const [aboutOpen, setAboutOpen] = useState(false);
   const [projectsOpen, setProjectsOpen] = useState(false);
+  const [aboutMinimized, setAboutMinimized] = useState(false);
+  const [projectsMinimized, setProjectsMinimized] = useState(false);
+  const [aboutMaximized, setAboutMaximized] = useState(false);
+  const [projectsMaximized, setProjectsMaximized] = useState(false);
+  const [aboutZ, setAboutZ] = useState(41);
+  const [projectsZ, setProjectsZ] = useState(42);
+  const windowZCounter = useRef(42);
+  const focusWindow = (setter) => setter(++windowZCounter.current);
+  const openAbout = () => { setAboutOpen(true); setAboutMinimized(false); focusWindow(setAboutZ); };
+  const openProjects = () => { setProjectsOpen(true); setProjectsMinimized(false); focusWindow(setProjectsZ); };
   const [projectsPosition, setProjectsPosition] = useState(null);
   const [aboutPosition, setAboutPosition] = useState(null);
   const dragStart = useRef(null);
@@ -57,11 +67,11 @@ export default function App() {
   return (
     <main className="portfolio-background" aria-label="Portfolio" onPointerDownCapture={handleCanvasIconPointerDown}>
       <div className="desktop-icons" aria-label="Desktop shortcuts">
-        <button className="desktop-shortcut" type="button" aria-label="Open About Me" onClick={() => setAboutOpen(true)}>
+        <button className="desktop-shortcut" type="button" aria-label="Open About Me" onClick={openAbout}>
           <span className="about-icon" aria-hidden="true"><img src="/images/aboutme.png" alt="" /></span>
           <span className="desktop-shortcut-label">About Me</span>
         </button>
-        <button className="desktop-shortcut" type="button" aria-label="Open Projects" title="Projects" onClick={() => setProjectsOpen(true)}>
+        <button className="desktop-shortcut" type="button" aria-label="Open Projects" title="Projects" onClick={openProjects}>
           <span className="projects-icon" aria-hidden="true"><img src="/images/project.png" alt="" /></span>
           <span className="desktop-shortcut-label">Projects</span>
         </button>
@@ -110,7 +120,11 @@ export default function App() {
             >
               <span className="about-window-title-icon">▣</span>
               <strong>About Me - Notepad</strong>
-              <button type="button" aria-label="Close About Me window" onClick={() => setAboutOpen(false)}>×</button>
+              <div className="window-controls">
+                <button type="button" aria-label="Minimize About Me window" onClick={() => setAboutMinimized(true)}>_</button>
+                <button type="button" aria-label="Maximize About Me window" onClick={() => setAboutMaximized((value) => !value)}>{aboutMaximized ? "❐" : "□"}</button>
+                <button type="button" aria-label="Close About Me window" onClick={() => { setAboutOpen(false); setAboutMinimized(false); setAboutMaximized(false); }}>×</button>
+              </div>
             </header>
             <div className="card-container">
               <div className="card">
@@ -169,7 +183,11 @@ export default function App() {
             >
               <span className="projects-title-icon">📁</span>
               <strong>Projects</strong>
-              <button type="button" aria-label="Close Projects window" onClick={() => setProjectsOpen(false)}>×</button>
+              <div className="window-controls">
+                <button type="button" aria-label="Minimize Projects window" onClick={() => setProjectsMinimized(true)}>_</button>
+                <button type="button" aria-label="Maximize Projects window" onClick={() => setProjectsMaximized((value) => !value)}>{projectsMaximized ? "❐" : "□"}</button>
+                <button type="button" aria-label="Close Projects window" onClick={() => { setProjectsOpen(false); setProjectsMinimized(false); setProjectsMaximized(false); }}>×</button>
+              </div>
             </header>
             <div className="projects-blank-area" aria-label="Projects">
               <button className="project-shortcut" type="button" aria-label="Open JuriBrief live website" onClick={() => window.open("https://legal-ease-ai-sand.vercel.app/", "_blank", "noopener,noreferrer")}>
@@ -241,6 +259,8 @@ export default function App() {
           <strong>Start</strong>
         </button>
         <span className="taskbar-divider" aria-hidden="true" />
+        {aboutOpen && <button className="taskbar-window-button" type="button" onClick={() => { setAboutMinimized(false); focusWindow(setAboutZ); }}>{aboutMinimized ? "▣ About Me" : "▣ About Me"}</button>}
+        {projectsOpen && <button className="taskbar-window-button" type="button" onClick={() => { setProjectsMinimized(false); focusWindow(setProjectsZ); }}>📁 Projects</button>}
         <div className="taskbar-space" />
         <button
           className={`taskbar-sound-button${soundMuted ? " is-muted" : ""}`}
