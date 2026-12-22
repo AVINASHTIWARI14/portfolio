@@ -9,21 +9,21 @@ export function SoilCanvas() {
     if (!canvas || !context) return;
 
     const draw = () => {
-      // Draw at a deliberately low resolution and upscale with nearest-neighbour
-      // rendering to give the ground a crisp 8-bit pixel-art finish.
-      const pixel = 6;
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
       const width = window.innerWidth;
       const height = window.innerHeight;
-      const cols = Math.ceil(width / pixel);
-      const rows = Math.ceil(height / pixel);
-      canvas.width = cols;
-      canvas.height = rows;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
       context.imageSmoothingEnabled = false;
 
+      const pixel = 5;
+      const cols = Math.ceil(width / pixel);
+      const rows = Math.ceil(height / pixel);
       const palette = [
         "#765034", "#80583a", "#6b472f", "#895f40",
         "#5f402b", "#946b49", "#704a31", "#a07853",
-        "#563a29", "#9a704c"
+        "#563a29", "#9a704c", "#825638", "#67442e"
       ];
       let seed = 7319;
       const random = () => {
@@ -32,46 +32,46 @@ export function SoilCanvas() {
       };
 
       context.fillStyle = "#765034";
-      context.fillRect(0, 0, cols, rows);
+      context.fillRect(0, 0, width, height);
 
-      // Chunky, irregular earth patches — each block stays aligned to the pixel grid.
-      for (let y = 0; y < rows; y += 2) {
-        for (let x = 0; x < cols; x += 2) {
-          const shade = palette[Math.floor(random() * palette.length)];
-          if (random() > 0.28) {
-            context.fillStyle = shade;
-            context.globalAlpha = 0.42 + random() * 0.34;
-            context.fillRect(x, y, 1 + Math.floor(random() * 3), 1 + Math.floor(random() * 2));
+      // Pixel-aligned patches create a crisp, layered 8-bit dirt surface.
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          if (random() > 0.23) {
+            context.globalAlpha = 0.38 + random() * 0.42;
+            context.fillStyle = palette[Math.floor(random() * palette.length)];
+            context.fillRect(x * pixel, y * pixel, pixel, pixel);
           }
         }
       }
       context.globalAlpha = 1;
 
-      // Pixel-art pebbles: small blocky clusters with a highlight pixel.
+      // Distinct blocky stones with stepped silhouettes and highlight pixels.
       const stoneColors = ["#c09a70", "#4b3526", "#d0ad82", "#a17c58", "#3f3025", "#b18a63"];
-      const stoneCount = Math.round((cols * rows) / 95);
+      const stoneCount = Math.round((cols * rows) / 48);
       for (let i = 0; i < stoneCount; i++) {
-        const x = Math.floor(random() * cols);
-        const y = Math.floor(random() * rows);
-        const w = 1 + Math.floor(random() * 3);
-        const h = 1 + Math.floor(random() * 2);
+        const x = Math.floor(random() * cols) * pixel;
+        const y = Math.floor(random() * rows) * pixel;
+        const w = (1 + Math.floor(random() * 3)) * pixel;
+        const h = (1 + Math.floor(random() * 2)) * pixel;
         context.fillStyle = stoneColors[Math.floor(random() * stoneColors.length)];
         context.fillRect(x, y, w, h);
-        if (w > 1 && random() > 0.35) {
-          context.fillStyle = "rgba(255, 224, 184, 0.58)";
-          context.fillRect(x, y, 1, 1);
-        }
-        if (random() > 0.55) {
-          context.fillStyle = "#493322";
-          context.fillRect(x + w, y + h - 1, 1, 1);
-        }
+        context.fillStyle = "rgba(255, 224, 184, 0.62)";
+        context.fillRect(x, y, pixel, pixel);
+        context.fillStyle = "rgba(48, 30, 19, 0.7)";
+        context.fillRect(x + w, y + h - pixel, pixel, pixel);
       }
 
-      // Sparse dark flecks and warm grains keep the soil textured, not noisy.
-      const grainCount = Math.round((cols * rows) / 7);
+      // A few tiny square grains add detail without softening the pixel edges.
+      const grainCount = Math.round((cols * rows) / 3);
       for (let i = 0; i < grainCount; i++) {
-        context.fillStyle = random() > 0.52 ? "rgba(48, 30, 19, 0.65)" : "rgba(218, 177, 128, 0.55)";
-        context.fillRect(Math.floor(random() * cols), Math.floor(random() * rows), 1, 1);
+        context.fillStyle = random() > 0.52 ? "rgba(48, 30, 19, 0.62)" : "rgba(218, 177, 128, 0.5)";
+        context.fillRect(
+          Math.floor(random() * cols) * pixel,
+          Math.floor(random() * rows) * pixel,
+          pixel,
+          pixel
+        );
       }
     };
 
