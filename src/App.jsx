@@ -138,33 +138,10 @@ export default function App() {
               onPointerCancel={() => { dragStart.current = null; }}
             >
               <span className="projects-title-icon">📁</span>
-              <strong>Projects - Windows Explorer</strong>
+              <strong>Projects</strong>
               <button type="button" aria-label="Close Projects window" onClick={() => setProjectsOpen(false)}>×</button>
             </header>
-            <div className="projects-menu-bar">
-              <span>File</span><span>Edit</span><span>View</span><span>Favorites</span><span>Tools</span><span>Help</span>
-            </div>
-            <div className="projects-address-bar">
-              <span>Address</span>
-              <div><span className="projects-address-folder">📁</span> My Computer / My Projects</div>
-            </div>
-            <div className="projects-explorer-body">
-              <aside className="projects-explorer-side">
-                <strong>File and Folder Tasks</strong>
-                <span>Choose a project to explore</span>
-                <strong className="projects-other-place">Other Places</strong>
-                <span>My Computer</span>
-                <span>My Documents</span>
-              </aside>
-              <div className="projects-explorer-main">
-                <div className="projects-empty-folder">
-                  <span className="projects-large-folder">📂</span>
-                  <strong>My Projects</strong>
-                  <span>Project showcase</span>
-                </div>
-              </div>
-            </div>
-            <footer className="projects-window-status">My Projects <span>Windows Explorer</span></footer>
+            <div className="projects-blank-area" aria-label="Empty projects area" />
           </section>
         </div>
       )}
