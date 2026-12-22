@@ -33,7 +33,7 @@ export default function App() {
 
     try {
       // Real mechanical mouse-switch recording (CC0, Wikimedia Commons).
-      const clickSound = new Audio("https://upload.wikimedia.org/wikipedia/commons/2/26/Computer_mouse_single_click.ogg");
+      const clickSound = new Audio("/sounds/mouse-click.mp3");
       clickSound.volume = 0.48;
       clickSound.play().catch(() => {});
     } catch {
