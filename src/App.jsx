@@ -19,7 +19,7 @@ const aboutLines = [
 
 export default function App() {
   const [startOpen, setStartOpen] = useState(false);
-  const [soundMuted, setSoundMuted] = useState(true);
+  const [soundMuted, setSoundMuted] = useState(false);
   const [now, setNow] = useState(() => new Date());
   const clickAudioRef = useRef(null);
 
