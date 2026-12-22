@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const aboutLines = [
   { n: 1, html: <><span className="code-comment">// about-me.txt</span></> },
@@ -19,6 +19,13 @@ const aboutLines = [
 
 export default function App() {
   const [startOpen, setStartOpen] = useState(false);
+  const [soundMuted, setSoundMuted] = useState(true);
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    const clock = window.setInterval(() => setNow(new Date()), 1000);
+    return () => window.clearInterval(clock);
+  }, []);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [projectsOpen, setProjectsOpen] = useState(false);
   const [projectsPosition, setProjectsPosition] = useState(null);
@@ -249,6 +256,20 @@ export default function App() {
         </button>
         <span className="taskbar-divider" aria-hidden="true" />
         <div className="taskbar-space" />
+        <button
+          className={`taskbar-sound-button${soundMuted ? " is-muted" : ""}`}
+          type="button"
+          aria-label={soundMuted ? "Unmute portfolio sound effects" : "Mute portfolio sound effects"}
+          aria-pressed={!soundMuted}
+          title={soundMuted ? "Sound effects muted" : "Sound effects enabled"}
+          onClick={() => setSoundMuted((muted) => !muted)}
+        >
+          <span aria-hidden="true">{soundMuted ? "🔇" : "🔊"}</span>
+        </button>
+        <div className="taskbar-clock" aria-label={now.toLocaleString("en-IN", { dateStyle: "full", timeStyle: "medium" })}>
+          <span>{now.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}</span>
+          <strong>{now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true })}</strong>
+        </div>
       </footer>
     </main>
   );
