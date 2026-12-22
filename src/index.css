@@ -1,3 +1,233 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: Tahoma, "MS Sans Serif", sans-serif;
+}
+
+.portfolio-background {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-image: url("/images/bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.taskbar {
+  position: fixed;
+  z-index: 50;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 48px;
+  padding: 4px 6px;
+  color: #111;
+  background: #c0c0c0;
+  border-top: 2px solid #fff;
+  box-shadow: 0 -1px 0 #808080;
+}
+
+.start-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 34px;
+  min-width: 83px;
+  padding: 3px 9px;
+  color: #fff;
+  font: bold italic 14px Tahoma, sans-serif;
+  text-shadow: 1px 1px 1px #174b12;
+  background: linear-gradient(180deg, #61b84a 0%, #328b25 48%, #176b18 100%);
+  border: 2px outset #83c96b;
+  border-radius: 7px 8px 8px 7px;
+  box-shadow: inset 1px 1px 2px #a7df8d, 1px 0 2px #555;
+  cursor: pointer;
+}
+
+.start-button:active {
+  border-style: inset;
+  filter: brightness(.92);
+  padding: 4px 8px 2px 10px;
+}
+
+.windows-mark {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 8px);
+  grid-template-rows: repeat(2, 8px);
+  gap: 1px;
+  width: 18px;
+  height: 18px;
+  transform: perspective(30px) rotateY(-18deg) skewY(-10deg);
+  filter: drop-shadow(1px 1px 1px #174b12);
+}
+
+.windows-mark i {
+  display: block;
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 1px 3px 1px 2px;
+}
+
+.windows-mark i:nth-child(1) {
+  background: linear-gradient(135deg, #ffdb42, #e72b19);
+}
+
+.windows-mark i:nth-child(2) {
+  background: linear-gradient(135deg, #8edb53, #168b36);
+}
+
+.windows-mark i:nth-child(3) {
+  background: linear-gradient(135deg, #49b9f1, #0755c7);
+}
+
+.windows-mark i:nth-child(4) {
+  background: linear-gradient(135deg, #fff16a, #f2a313);
+}
+
+.taskbar-divider {
+  width: 2px;
+  height: 31px;
+  border-left: 1px solid #808080;
+  border-right: 1px solid #fff;
+}
+
+.taskbar-space {
+  flex: 1;
+  height: 34px;
+}
+
+.start-button-open {
+  border-style: inset;
+  filter: brightness(.9);
+}
+
+.xp-start-menu {
+  position: fixed;
+  z-index: 60;
+  left: 6px;
+  bottom: 48px;
+  width: min(390px, calc(100vw - 12px));
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #174b86;
+  border-radius: 7px 7px 0 0;
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, .38);
+  color: #172235;
+}
+
+.xp-menu-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 58px;
+  padding: 8px 12px;
+  color: #fff;
+  font-size: 16px;
+  background: linear-gradient(180deg, #2f80d0, #14549c);
+  border-bottom: 2px solid #f2b84b;
+}
+
+.xp-user-avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: #174b86;
+  font-size: 22px;
+  font-weight: 700;
+  background: linear-gradient(145deg, #fff, #c9ddf4);
+  border: 2px solid #fff;
+  border-radius: 5px;
+  box-shadow: 1px 2px 3px rgba(0, 0, 0, .35);
+}
+
+.xp-menu-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 190px;
+}
+
+.xp-menu-column {
+  padding: 8px 6px;
+}
+
+.xp-menu-left {
+  background: #fff;
+}
+
+.xp-menu-right {
+  background: #dce9f7;
+  border-left: 1px solid #c2d4e8;
+}
+
+.xp-menu-entry {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 51px;
+  padding: 6px;
+  font-size: 12px;
+}
+
+.xp-menu-icon {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+  font-size: 19px;
+}
+
+.xp-menu-entry strong,
+.xp-menu-entry small {
+  display: block;
+}
+
+.xp-menu-entry small {
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 10px;
+}
+
+.xp-menu-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 39px;
+  padding: 5px 10px;
+  color: #fff;
+  font-size: 10px;
+  background: linear-gradient(180deg, #246fc0, #15539a);
+}
+
+.xp-menu-footer button {
+  padding: 5px 10px;
+  color: #172235;
+  font: 11px Tahoma, sans-serif;
+  background: linear-gradient(#fff, #d9e4ef);
+  border: 1px solid #8ba6c2;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
 /* Desktop shortcut */
 .desktop-icons {
   position: absolute;
