@@ -367,13 +367,16 @@ body {
   position: fixed;
   z-index: 40;
   inset: 0 0 48px;
-  display: grid;
-  place-items: center;
+  display: block;
   padding: 24px;
   background: rgba(0, 0, 0, .12);
 }
 
 .about-code-window {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
   width: min(680px, calc(100vw - 32px));
   height: min(470px, calc(100vh - 100px));
   min-height: 270px;
@@ -395,6 +398,9 @@ body {
   color: #fff;
   font: bold 12px Tahoma, sans-serif;
   background: linear-gradient(90deg, #000080, #1084d0);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
 }
 
 .about-window-title-icon {
