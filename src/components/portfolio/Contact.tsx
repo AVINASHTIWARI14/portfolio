@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
 import type { FormEvent } from "react";
 import emailjs from "@emailjs/browser";
 import { ArrowUpRight, LoaderCircle } from "lucide-react";
@@ -50,38 +49,6 @@ export function Contact() {
 
   return (
     <section id="contact" className="relative overflow-hidden border-t border-border py-24 md:py-36">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-40"
-        style={{
-          background: "linear-gradient(to bottom, #ffffff 0%, rgb(255 255 255 / 92%) 18%, rgb(255 255 255 / 65%) 42%, rgb(255 255 255 / 28%) 72%, rgb(255 255 255 / 0%) 100%)",
-        }}
-      />
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          background: "linear-gradient(125deg, #a0a0a0 0%, #ffffff 32%, #b0b0b0 58%, #ffffff 82%, #a0a0a0 100%)",
-          backgroundSize: "300% 300%",
-        }}
-        animate={{
-          backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
-          opacity: [0.62, 0.88, 0.62],
-        }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-      />
-
-      <style>{`
-        .contact-bubble-cluster { position: absolute; z-index: 1; left: 3%; bottom: 7%; width: 190px; height: 200px; transform: scale(2.5); transform-origin: left bottom; pointer-events: none; filter: saturate(1.15) brightness(1.08); opacity: .48; }
-        @media (max-width: 640px) { .contact-bubble-cluster { left: -35px; bottom: 5%; transform: scale(1.35); opacity: .32; } }
-      `}</style>
-      <div className="contact-bubble-cluster" aria-hidden="true">
-        {Array.from({ length: 5 }, (_, index) => (
-          <div className={`hero-bubble hero-bubble-${index + 1}`} key={index}>
-            <span /><span /><span /><span /><span />
-          </div>
-        ))}
-      </div>
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
           <h2 className="font-display text-[clamp(3rem,10vw,8rem)] leading-[0.9] tracking-tight">
