@@ -68,6 +68,26 @@ export default function App() {
           </span>
           <span className="desktop-shortcut-label">GitHub</span>
         </button>
+        <button className="desktop-shortcut" type="button" aria-label="Open Gmail" title="Gmail" onClick={() => window.open("https://mail.google.com/", "_blank", "noopener,noreferrer")}>
+          <span className="gmail-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 36">
+              <path d="M4 4 24 20 44 4" fill="none" stroke="#4285f4" strokeWidth="7" strokeLinejoin="round"/>
+              <path d="M4 5v27" stroke="#34a853" strokeWidth="7"/>
+              <path d="M44 5v27" stroke="#ea4335" strokeWidth="7"/>
+              <path d="M4 32h40" stroke="#fbbc04" strokeWidth="7"/>
+            </svg>
+          </span>
+          <span className="desktop-shortcut-label">Gmail</span>
+        </button>
+        <button className="desktop-shortcut" type="button" aria-label="Open LinkedIn" title="LinkedIn" onClick={() => window.open("https://www.linkedin.com/", "_blank", "noopener,noreferrer")}>
+          <span className="linkedin-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <rect x="3" y="3" width="42" height="42" rx="5" fill="#0a66c2"/>
+              <path d="M13 19h6v17h-6zm3-8a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7m7 8h6v2.4c1.1-1.8 3-2.9 5.5-2.9 5 0 6.5 3.2 6.5 8V36h-6v-8.4c0-2.5-.5-4.1-2.9-4.1-2.5 0-3.1 1.9-3.1 4.1V36h-6z" fill="#fff"/>
+            </svg>
+          </span>
+          <span className="desktop-shortcut-label">LinkedIn</span>
+        </button>
       </div>
 
       {aboutOpen && (
