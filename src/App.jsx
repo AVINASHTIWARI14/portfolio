@@ -21,24 +21,31 @@ export default function App() {
   const [startOpen, setStartOpen] = useState(false);
   const [soundMuted, setSoundMuted] = useState(true);
   const [now, setNow] = useState(() => new Date());
-  const audioContextRef = useRef(null);
+  const clickAudioRef = useRef(null);
 
   useEffect(() => {
     const clock = window.setInterval(() => setNow(new Date()), 1000);
-    return () => window.clearInterval(clock);
+    const clickAudio = new Audio("/sounds/mouse-click.mp3");
+    clickAudio.preload = "auto";
+    clickAudio.volume = 0.48;
+    clickAudio.load();
+    clickAudioRef.current = clickAudio;
+
+    return () => {
+      window.clearInterval(clock);
+      clickAudio.pause();
+      clickAudioRef.current = null;
+    };
   }, []);
 
-  const handleCanvasIconClick = (event) => {
+  const handleCanvasIconPointerDown = (event) => {
     if (soundMuted || !event.target.closest(".desktop-shortcut, .project-shortcut")) return;
 
-    try {
-      // Real mechanical mouse-switch recording (CC0, Wikimedia Commons).
-      const clickSound = new Audio("/sounds/mouse-click.mp3");
-      clickSound.volume = 0.48;
-      clickSound.play().catch(() => {});
-    } catch {
-      // Sound is optional; keep desktop interactions working if audio is unavailable.
-    }
+    const clickAudio = clickAudioRef.current;
+    if (!clickAudio) return;
+
+    clickAudio.currentTime = 0;
+    clickAudio.play().catch(() => {});
   };
 
   const [aboutOpen, setAboutOpen] = useState(false);
@@ -48,7 +55,7 @@ export default function App() {
   const dragStart = useRef(null);
 
   return (
-    <main className="portfolio-background" aria-label="Portfolio" onClick={handleCanvasIconClick}>
+    <main className="portfolio-background" aria-label="Portfolio" onPointerDownCapture={handleCanvasIconPointerDown}>
       <div className="desktop-icons" aria-label="Desktop shortcuts">
         <button className="desktop-shortcut" type="button" aria-label="Open About Me" onClick={() => setAboutOpen(true)}>
           <span className="about-icon" aria-hidden="true"><img src="/images/aboutme.png" alt="" /></span>
