@@ -211,26 +211,34 @@ export default function App() {
           </div>
           <div className="xp-menu-body">
             <div className="xp-menu-column xp-menu-left">
-              <div className="xp-menu-entry">
-                <span className="xp-menu-icon">🖥️</span>
-                <strong>My Portfolio</strong>
-              </div>
-              <div className="xp-menu-entry">
-                <span className="xp-menu-icon">📁</span>
-                <strong>My Projects</strong>
-              </div>
-              <div className="xp-menu-entry">
-                <span className="xp-menu-icon">📄</span>
-                <strong>DSA Journey</strong>
-              </div>
-              <div className="xp-menu-entry">
-                <span className="xp-menu-icon">👤</span>
+              <button className="xp-menu-entry" type="button" onClick={() => { openAbout(); setStartOpen(false); }}>
+                <img className="xp-menu-icon" src="/images/aboutme.png" alt="" />
                 <strong>About Me</strong>
-              </div>
-              <div className="xp-menu-entry">
-                <span className="xp-menu-icon">✉️</span>
-                <strong>Contact</strong>
-              </div>
+              </button>
+              <button className="xp-menu-entry" type="button" onClick={() => { window.open("https://legal-ease-ai-sand.vercel.app/", "_blank", "noopener,noreferrer"); setStartOpen(false); }}>
+                <img className="xp-menu-icon" src="/images/juribrief.png" alt="" />
+                <strong>JuriBrief</strong>
+              </button>
+              <button className="xp-menu-entry" type="button" onClick={() => { window.open("https://supl-ai.vercel.app/", "_blank", "noopener,noreferrer"); setStartOpen(false); }}>
+                <img className="xp-menu-icon" src="/images/suplai.jpg" alt="" />
+                <strong>Suplai</strong>
+              </button>
+              <button className="xp-menu-entry" type="button" onClick={() => { window.open("https://leetcode.com/u/AVINASH-TIWARI/", "_blank", "noopener,noreferrer"); setStartOpen(false); }}>
+                <img className="xp-menu-icon" src="/images/leetcode.png" alt="" />
+                <strong>LeetCode</strong>
+              </button>
+              <button className="xp-menu-entry" type="button" onClick={() => { window.open("https://www.linkedin.com/in/avinash-tiwari-95b5932a6/", "_blank", "noopener,noreferrer"); setStartOpen(false); }}>
+                <img className="xp-menu-icon" src="/images/linkedin.png" alt="" />
+                <strong>LinkedIn</strong>
+              </button>
+              <button className="xp-menu-entry" type="button" onClick={() => { window.open("https://mail.google.com/mail/?view=cm&fs=1&to=avinashtiwari2005ws%40gmail.com", "_blank", "noopener,noreferrer"); setStartOpen(false); }}>
+                <img className="xp-menu-icon" src="/images/gmail.png" alt="" />
+                <strong>Gmail</strong>
+              </button>
+              <button className="xp-menu-entry" type="button" onClick={() => { window.open("https://github.com/AVINASHTIWARI14", "_blank", "noopener,noreferrer"); setStartOpen(false); }}>
+                <img className="xp-menu-icon" src="/images/github.png" alt="" />
+                <strong>GitHub</strong>
+              </button>
             </div>
           </div>
           <div className="xp-menu-footer">
