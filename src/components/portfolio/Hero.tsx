@@ -14,7 +14,7 @@ export function Hero() {
             <span className="block overflow-hidden pb-[0.12em]">
               <span className="block">
                 <em className="text-gradient not-italic">Tiwari</em>
-              </motion.span>
+              </span>
             </span>
           </h1>
         </div>
