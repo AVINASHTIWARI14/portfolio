@@ -349,3 +349,216 @@ body {
   line-height: 1.25;
   text-shadow: 1px 1px 2px #000, -1px -1px 2px #000;
 }
+
+
+/* Retro About Me editor window */
+.desktop-shortcut {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+}
+
+.desktop-shortcut:focus-visible {
+  outline: 1px dotted #fff;
+  outline-offset: 2px;
+}
+
+.window-overlay {
+  position: fixed;
+  z-index: 40;
+  inset: 0 0 48px;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, .12);
+}
+
+.about-code-window {
+  width: min(680px, calc(100vw - 32px));
+  height: min(470px, calc(100vh - 100px));
+  min-height: 270px;
+  display: flex;
+  flex-direction: column;
+  padding: 3px;
+  background: #c0c0c0;
+  border: 2px outset #dedede;
+  box-shadow: 4px 5px 0 rgba(0, 0, 0, .28);
+}
+
+.about-window-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  flex: 0 0 28px;
+  padding: 2px 4px 2px 7px;
+  color: #fff;
+  font: bold 12px Tahoma, sans-serif;
+  background: linear-gradient(90deg, #000080, #1084d0);
+}
+
+.about-window-title-icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.about-window-titlebar strong {
+  flex: 1;
+}
+
+.about-window-titlebar button {
+  width: 21px;
+  height: 20px;
+  padding: 0;
+  color: #111;
+  font: bold 17px/16px Tahoma, sans-serif;
+  background: #c0c0c0;
+  border: 2px outset #eee;
+  cursor: pointer;
+}
+
+.about-window-titlebar button:active {
+  border-style: inset;
+}
+
+.card-container {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+  background: #c0c0c0;
+  border: 2px outset #c0c0c0;
+  padding: 2px;
+  font-family: "MS Sans Serif", Tahoma, sans-serif;
+  font-size: 11px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: #c0c0c0;
+  border: 2px inset #c0c0c0;
+  overflow: hidden;
+  color: #000;
+}
+
+.card-header {
+  background: #000080;
+  padding: 0;
+  flex-shrink: 0;
+  border-bottom: 1px solid #000;
+}
+
+.card-tabs {
+  display: flex;
+  background: #c0c0c0;
+  border-bottom: 1px solid #808080;
+  height: 20px;
+}
+
+.card-tab {
+  padding: 2px 8px;
+  font-size: 11px;
+  color: #000;
+  background: #c0c0c0;
+  border: 2px outset #c0c0c0;
+  border-bottom: none;
+  height: 18px;
+  margin-top: 1px;
+}
+
+.card-tab.active {
+  background: #c0c0c0;
+  border: 2px outset #c0c0c0;
+  border-bottom: 1px solid #c0c0c0;
+  margin-top: 0;
+  height: 19px;
+  position: relative;
+  z-index: 2;
+}
+
+.card-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 5px 0 5px 2px;
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  background: #fff;
+  border: 1px inset #808080;
+  margin: 2px;
+}
+
+.line-numbers {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 34px;
+  padding: 0 7px 0 3px;
+  text-align: right;
+  color: #808080;
+  user-select: none;
+  font-size: 12px;
+  background: #f0f0f0;
+  border-right: 1px solid #c0c0c0;
+}
+
+.code-content {
+  margin: 0;
+  padding: 0 8px;
+  white-space: pre;
+  overflow: visible;
+  color: #000;
+}
+
+.code-line {
+  display: block;
+  min-height: 1.55em;
+}
+
+.code-comment { color: #008000; }
+.code-keyword { color: #0000ff; font-weight: bold; }
+.code-variable { color: #800080; }
+.code-string { color: #a31515; }
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: #c0c0c0;
+  padding: 2px 5px;
+  border-top: 1px solid #808080;
+  flex-shrink: 0;
+  height: 22px;
+  font-size: 11px;
+}
+
+.language-name {
+  color: #000;
+  font-weight: normal;
+}
+
+.card-body::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+.card-body::-webkit-scrollbar-track {
+  background: #c0c0c0;
+  border: 1px outset #c0c0c0;
+}
+
+.card-body::-webkit-scrollbar-thumb {
+  background: #c0c0c0;
+  border: 2px outset #c0c0c0;
+}
+
+@media (max-width: 520px) {
+  .window-overlay { padding: 8px; }
+  .about-code-window { width: calc(100vw - 16px); }
+  .card-body { font-size: 11px; }
+}
