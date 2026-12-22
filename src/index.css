@@ -103,7 +103,42 @@ body {
   background: linear-gradient(135deg, #fff16a, #f2a313);
 }
 
-.taskbar-divider {
+
+.window-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+.window-controls button {
+  width: 21px;
+  height: 20px;
+  padding: 0;
+  color: #111;
+  font: bold 15px/15px Tahoma, sans-serif;
+  background: #c0c0c0;
+  border: 2px outset #eee;
+  cursor: pointer;
+}
+.window-controls button:active { border-style: inset; }
+.taskbar-window-button {
+  max-width: 150px;
+  min-width: 112px;
+  height: 31px;
+  padding: 2px 9px;
+  overflow: hidden;
+  color: #111;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: #c0c0c0;
+  border: 2px outset #eee;
+  box-shadow: inset 1px 1px #fff;
+  font: 11px Tahoma, sans-serif;
+  cursor: pointer;
+}
+.taskbar-window-button:active { border-style: inset; }
+\n.taskbar-divider {
   width: 2px;
   height: 31px;
   border-left: 1px solid #808080;
@@ -370,7 +405,23 @@ body {
   inset: 0 0 48px;
   display: block;
   padding: 24px;
-  background: rgba(0, 0, 0, .12);
+  pointer-events: none;
+  background: transparent;
+}
+
+.window-overlay > section {
+  pointer-events: auto;
+}
+
+.window-maximized {
+  position: fixed !important;
+  inset: 0 0 48px !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  transform: none !important;
+  border-radius: 0;
 }
 
 .about-code-window {
@@ -413,7 +464,7 @@ body {
   flex: 1;
 }
 
-.about-window-titlebar button {
+.about-window-titlebar button,\n.projects-window-titlebar button {
   width: 21px;
   height: 20px;
   padding: 0;
@@ -424,7 +475,7 @@ body {
   cursor: pointer;
 }
 
-.about-window-titlebar button:active {
+.about-window-titlebar button:active,\n.projects-window-titlebar button:active {
   border-style: inset;
 }
 
