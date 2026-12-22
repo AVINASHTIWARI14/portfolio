@@ -1198,3 +1198,23 @@ body {
   height: 68px;
   overflow: visible;
 }
+
+/* Desktop shortcut press feedback */
+.desktop-shortcut {
+  transition: transform 110ms ease, filter 110ms ease;
+  transform-origin: center;
+}
+
+.desktop-shortcut:active {
+  transform: translateY(4px) scale(0.93);
+  filter: brightness(0.82);
+}
+
+.desktop-shortcut img {
+  transition: transform 110ms ease;
+}
+
+.desktop-shortcut:active img {
+  transform: translateY(2px);
+}
+
