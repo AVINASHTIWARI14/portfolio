@@ -45,6 +45,7 @@ body {
 }
 
 .start-button {
+  margin-left: 5px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
