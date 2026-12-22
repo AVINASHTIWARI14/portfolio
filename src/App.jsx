@@ -20,6 +20,8 @@ const aboutLines = [
 export default function App() {
   const [startOpen, setStartOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [projectsOpen, setProjectsOpen] = useState(false);
+  const [projectsPosition, setProjectsPosition] = useState(null);
   const [aboutPosition, setAboutPosition] = useState(null);
   const dragStart = useRef(null);
 
@@ -41,7 +43,7 @@ export default function App() {
           </span>
           <span className="desktop-shortcut-label">About Me</span>
         </button>
-        <button className="desktop-shortcut" type="button" aria-label="Projects" title="Projects">
+        <button className="desktop-shortcut" type="button" aria-label="Open Projects" title="Projects" onClick={() => setProjectsOpen(true)}>
           <span className="projects-icon" aria-hidden="true">
             <span className="projects-folder-back" />
             <span className="projects-folder-paper"><i /><i /><i /></span>
@@ -99,6 +101,70 @@ export default function App() {
                 </div>
               </div>
             </div>
+          </section>
+        </div>
+      )}
+
+      {projectsOpen && (
+        <div className="window-overlay" onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setProjectsOpen(false);
+        }}>
+          <section
+            className="projects-window"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Projects"
+            style={projectsPosition ? { left: projectsPosition.x, top: projectsPosition.y, transform: "none" } : undefined}
+          >
+            <header
+              className="projects-window-titlebar"
+              onPointerDown={(event) => {
+                if (event.target.closest("button")) return;
+                const rect = event.currentTarget.parentElement.getBoundingClientRect();
+                dragStart.current = { pointerX: event.clientX, pointerY: event.clientY, x: rect.left, y: rect.top };
+                setProjectsPosition({ x: rect.left, y: rect.top });
+                event.currentTarget.setPointerCapture(event.pointerId);
+              }}
+              onPointerMove={(event) => {
+                if (!dragStart.current) return;
+                const nextX = dragStart.current.x + event.clientX - dragStart.current.pointerX;
+                const nextY = dragStart.current.y + event.clientY - dragStart.current.pointerY;
+                setProjectsPosition({
+                  x: Math.max(0, Math.min(nextX, window.innerWidth - 120)),
+                  y: Math.max(0, Math.min(nextY, window.innerHeight - 85))
+                });
+              }}
+              onPointerUp={() => { dragStart.current = null; }}
+              onPointerCancel={() => { dragStart.current = null; }}
+            >
+              <span className="projects-title-icon">📁</span>
+              <strong>Projects - Windows Explorer</strong>
+              <button type="button" aria-label="Close Projects window" onClick={() => setProjectsOpen(false)}>×</button>
+            </header>
+            <div className="projects-menu-bar">
+              <span>File</span><span>Edit</span><span>View</span><span>Favorites</span><span>Tools</span><span>Help</span>
+            </div>
+            <div className="projects-address-bar">
+              <span>Address</span>
+              <div><span className="projects-address-folder">📁</span> My Computer / My Projects</div>
+            </div>
+            <div className="projects-explorer-body">
+              <aside className="projects-explorer-side">
+                <strong>File and Folder Tasks</strong>
+                <span>Choose a project to explore</span>
+                <strong className="projects-other-place">Other Places</strong>
+                <span>My Computer</span>
+                <span>My Documents</span>
+              </aside>
+              <div className="projects-explorer-main">
+                <div className="projects-empty-folder">
+                  <span className="projects-large-folder">📂</span>
+                  <strong>My Projects</strong>
+                  <span>Project showcase</span>
+                </div>
+              </div>
+            </div>
+            <footer className="projects-window-status">My Projects <span>Windows Explorer</span></footer>
           </section>
         </div>
       )}
