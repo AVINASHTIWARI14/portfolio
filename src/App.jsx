@@ -93,11 +93,9 @@ export default function App() {
         </button>
       </div>
 
-      {aboutOpen && (
-        <div className="window-overlay" onMouseDown={(event) => {
-          if (event.target === event.currentTarget) setAboutOpen(false);
-        }}>
-          <section className="about-code-window" role="dialog" aria-modal="true" aria-label="About Me" style={aboutPosition ? { left: aboutPosition.x, top: aboutPosition.y, transform: "none" } : undefined}>
+      {aboutOpen && !aboutMinimized && (
+        <div className="window-overlay" style={{ zIndex: aboutZ }}>
+          <section className={`about-code-window${aboutMaximized ? " window-maximized" : ""}`} role="dialog" aria-modal="false" aria-label="About Me" onPointerDown={() => focusWindow(setAboutZ)} style={{ ...(aboutPosition && !aboutMaximized ? { left: aboutPosition.x, top: aboutPosition.y, transform: "none" } : {}), zIndex: aboutZ }}>
             <header
               className="about-window-titlebar"
               onPointerDown={(event) => {
@@ -149,16 +147,15 @@ export default function App() {
         </div>
       )}
 
-      {projectsOpen && (
-        <div className="window-overlay" onMouseDown={(event) => {
-          if (event.target === event.currentTarget) setProjectsOpen(false);
-        }}>
+      {projectsOpen && !projectsMinimized && (
+        <div className="window-overlay" style={{ zIndex: projectsZ }}>
           <section
-            className="projects-window"
+            className={`projects-window${projectsMaximized ? " window-maximized" : ""}`}
             role="dialog"
-            aria-modal="true"
+            aria-modal="false"
             aria-label="Projects"
-            style={projectsPosition ? { left: projectsPosition.x, top: projectsPosition.y, transform: "none" } : undefined}
+            onPointerDown={() => focusWindow(setProjectsZ)}
+            style={{ ...(projectsPosition && !projectsMaximized ? { left: projectsPosition.x, top: projectsPosition.y, transform: "none" } : {}), zIndex: projectsZ }}
           >
             <header
               className="projects-window-titlebar"
@@ -260,6 +257,8 @@ export default function App() {
         </button>
         <span className="taskbar-divider" aria-hidden="true" />
         {aboutOpen && <button className="taskbar-window-button" type="button" onClick={() => { setAboutMinimized(false); focusWindow(setAboutZ); }}>{aboutMinimized ? "▣ About Me" : "▣ About Me"}</button>}
+        {projectsOpen && <button className="taskbar-window-button" type="button" onClick={() => { setProjectsMinimized(false); focusWindow(setProjectsZ); }}>📁 Projects</button>}
+        {aboutOpen && <button className="taskbar-window-button" type="button" onClick={() => { setAboutMinimized(false); focusWindow(setAboutZ); }}>▣ About Me</button>}
         {projectsOpen && <button className="taskbar-window-button" type="button" onClick={() => { setProjectsMinimized(false); focusWindow(setProjectsZ); }}>📁 Projects</button>}
         <div className="taskbar-space" />
         <button
