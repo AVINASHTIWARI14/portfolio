@@ -814,3 +814,13 @@ body {
   .projects-explorer-side { flex-basis: 125px; padding: 8px 5px; }
   .projects-menu-bar { gap: 10px; }
 }
+
+
+/* Empty content area inside the Projects window */
+.projects-blank-area {
+  flex: 1;
+  min-height: 0;
+  margin: 3px;
+  background: #fff;
+  border: 2px inset #888;
+}
