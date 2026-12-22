@@ -1045,3 +1045,22 @@ body {
   stroke: #fff;
   stroke-width: .35px;
 }
+
+
+/* Gmail and LinkedIn desktop shortcuts */
+.gmail-icon, .linkedin-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 48px;
+  filter: drop-shadow(2px 3px 2px rgba(0, 0, 0, .38));
+}
+.gmail-icon svg {
+  width: 43px;
+  height: 34px;
+  overflow: visible;
+}
+.linkedin-icon svg {
+  width: 43px;
+  height: 43px;
+}
