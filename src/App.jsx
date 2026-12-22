@@ -39,7 +39,7 @@ export default function App() {
   }, []);
 
   const handleCanvasIconPointerDown = (event) => {
-    if (soundMuted || !event.target.closest(".desktop-shortcut, .project-shortcut")) return;
+    if (soundMuted || !event.target.closest("button, a, [role=\"button\"]")) return;
 
     const clickAudio = clickAudioRef.current;
     if (!clickAudio) return;
