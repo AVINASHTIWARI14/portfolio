@@ -241,10 +241,6 @@ export default function App() {
               </button>
             </div>
           </div>
-          <div className="xp-menu-footer">
-            <span>Windows XP style desktop</span>
-            <button type="button" onClick={() => setStartOpen(false)}>Close</button>
-          </div>
         </section>
       )}
       <footer className="taskbar" aria-label="Desktop taskbar">
