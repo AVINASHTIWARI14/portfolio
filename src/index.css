@@ -175,7 +175,7 @@ body {
   z-index: 60;
   left: 6px;
   bottom: 48px;
-  width: min(310px, calc(100vw - 12px));
+  width: min(390px, calc(100vw - 12px));
   overflow: hidden;
   background: #fff;
   border: 1px solid #174b86;
@@ -187,17 +187,17 @@ body {
 .xp-menu-header {
   display: flex;
   align-items: center;
-  min-height: 48px;
-  padding: 8px 14px;
+  min-height: 60px;
+  padding: 10px 18px;
   color: #fff;
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 700;
   background: linear-gradient(180deg, #2f80d0, #14549c);
   border-bottom: 2px solid #f2b84b;
 }
 
 .xp-menu-body {
-  max-height: min(290px, calc(100vh - 150px));
+  max-height: min(390px, calc(100vh - 160px));
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -220,20 +220,20 @@ body {
 }
 
 .xp-menu-column {
-  padding: 7px;
+  padding: 10px;
 }
 
 .xp-menu-entry {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 14px;
   width: 100%;
-  min-height: 46px;
-  padding: 6px 9px;
+  min-height: 60px;
+  padding: 8px 12px;
   color: inherit;
   text-align: left;
   font: inherit;
-  font-size: 13px;
+  font-size: 16px;
   background: transparent;
   border: 0;
   border-radius: 3px;
@@ -247,9 +247,9 @@ body {
 
 .xp-menu-icon {
   display: block;
-  width: 30px;
-  height: 30px;
-  flex: 0 0 30px;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
   object-fit: contain;
 }
 
@@ -291,11 +291,11 @@ body {
 
 .desktop-shortcut {
   display: flex;
-  width: 86px;
+  width: 104px;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 5px 3px 7px;
+  gap: 8px;
+  padding: 7px 4px 9px;
   color: #fff;
   text-align: center;
   cursor: default;
@@ -392,10 +392,10 @@ body {
 .about-icon-lines i:nth-child(3) { width: 8px; }
 
 .desktop-shortcut-label {
-  max-width: 82px;
+  max-width: 100px;
   padding: 1px 4px;
   color: #fff;
-  font: 12px Tahoma, sans-serif;
+  font: 14px Tahoma, sans-serif;
   line-height: 1.25;
   text-shadow: 1px 1px 2px #000, -1px -1px 2px #000;
 }
@@ -1194,7 +1194,7 @@ body {
 .github-icon,
 .gmail-icon,
 .linkedin-icon {
-  width: 60px;
-  height: 54px;
+  width: 76px;
+  height: 68px;
   overflow: visible;
 }
