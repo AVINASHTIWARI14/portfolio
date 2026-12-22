@@ -51,7 +51,7 @@ export default function App() {
           </span>
           <span className="desktop-shortcut-label">Projects</span>
         </button>
-        <button className="desktop-shortcut" type="button" aria-label="Open LeetCode" title="LeetCode" onClick={() => window.open("https://leetcode.com/", "_blank", "noopener,noreferrer")}>
+        <button className="desktop-shortcut" type="button" aria-label="Open LeetCode" title="LeetCode" onClick={() => window.open("https://leetcode.com/u/AVINASH-TIWARI/", "_blank", "noopener,noreferrer")}>
           <span className="leetcode-icon" aria-hidden="true">
             <span className="leetcode-bracket leetcode-bracket-left" />
             <span className="leetcode-bracket leetcode-bracket-right" />
