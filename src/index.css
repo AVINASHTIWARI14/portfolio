@@ -568,3 +568,8 @@ body {
   .about-code-window { width: calc(100vw - 16px); }
   .card-body { font-size: 11px; }
 }
+
+/* Classic pixel-era desktop pointer across the canvas */
+.portfolio-background {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 2v23l6-6 5 10 5-2-5-10h9z' fill='%23000'/%3E%3Cpath d='M6 6v14l4-4 5 10 2-1-5-10h7z' fill='%23fff'/%3E%3C/svg%3E") 4 2, default;
+}
