@@ -365,36 +365,6 @@ header button {
 }
 
 
-/* Custom dog-bone cursor on desktop and laptop pointers. */
-@media (pointer: fine) {
-  html,
-  body,
-  body * {
-    cursor: none !important;
-  }
-
-  .bone-cursor {
-    position: fixed;
-    z-index: 9999;
-    width: 52px;
-    height: 30px;
-    pointer-events: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: opacity 100ms ease, transform 90ms ease-out;
-    image-rendering: pixelated;
-    filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.22));
-    will-change: left, top, transform;
-  }
-}
-
-@media (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .bone-cursor {
-    display: none;
-  }
-}
-
 /* Global proportional neo-brutalist type treatment. The em-based hard offset scales with each text size. */
 body :where(h1, h2, h3, h4, h5, h6, p, a, button, li, label, span, strong, b, em, small, blockquote, figcaption, dt, dd, th, td, code) {
   text-shadow: 0.035em 0.035em 0 #b8b8b8;
