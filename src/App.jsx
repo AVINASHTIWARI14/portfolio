@@ -95,63 +95,27 @@ export default function App() {
     <main className="portfolio-background" aria-label="Portfolio" onClick={handleCanvasIconClick}>
       <div className="desktop-icons" aria-label="Desktop shortcuts">
         <button className="desktop-shortcut" type="button" aria-label="Open About Me" onClick={() => setAboutOpen(true)}>
-          <span className="about-icon" aria-hidden="true">
-            <span className="about-icon-window">
-              <span className="about-icon-titlebar"><i /><i /><i /></span>
-              <span className="about-icon-content">
-                <span className="about-icon-avatar">
-                  <i className="about-icon-head" />
-                  <i className="about-icon-shoulders" />
-                </span>
-                <span className="about-icon-lines"><i /><i /><i /></span>
-              </span>
-            </span>
-          </span>
+          <span className="about-icon" aria-hidden="true"><img src="/images/aboutme.jpeg" alt="" /></span>
           <span className="desktop-shortcut-label">About Me</span>
         </button>
         <button className="desktop-shortcut" type="button" aria-label="Open Projects" title="Projects" onClick={() => setProjectsOpen(true)}>
-          <span className="projects-icon" aria-hidden="true">
-            <span className="projects-folder-back" />
-            <span className="projects-folder-paper"><i /><i /><i /></span>
-            <span className="projects-folder-front" />
-          </span>
+          <span className="projects-icon" aria-hidden="true"><img src="/images/project.jpeg" alt="" /></span>
           <span className="desktop-shortcut-label">Projects</span>
         </button>
         <button className="desktop-shortcut" type="button" aria-label="Open LeetCode" title="LeetCode" onClick={() => window.open("https://leetcode.com/u/AVINASH-TIWARI/", "_blank", "noopener,noreferrer")}>
-          <span className="leetcode-icon" aria-hidden="true">
-            <span className="leetcode-bracket leetcode-bracket-left" />
-            <span className="leetcode-bracket leetcode-bracket-right" />
-            <span className="leetcode-bar leetcode-bar-top" />
-            <span className="leetcode-bar leetcode-bar-bottom" />
-          </span>
+          <span className="leetcode-icon" aria-hidden="true"><img src="/images/leetcode.jpeg" alt="" /></span>
           <span className="desktop-shortcut-label">LeetCode</span>
         </button>
         <button className="desktop-shortcut" type="button" aria-label="Open GitHub" title="GitHub" onClick={() => window.open("https://github.com/AVINASHTIWARI14", "_blank", "noopener,noreferrer")}>
-          <span className="github-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" role="img">
-              <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.29-2.61 5.24-5.1 5.51.4.35.75 1.02.75 2.06v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
-            </svg>
-          </span>
+          <span className="github-icon" aria-hidden="true"><img src="/images/github.jpeg" alt="" /></span>
           <span className="desktop-shortcut-label">GitHub</span>
         </button>
         <button className="desktop-shortcut" type="button" aria-label="Open Gmail" title="Gmail" onClick={() => window.open("https://mail.google.com/mail/?view=cm&fs=1&to=avinashtiwari2005ws%40gmail.com", "_blank", "noopener,noreferrer")}>
-          <span className="gmail-icon" aria-hidden="true">
-            <svg viewBox="0 0 48 36">
-              <path d="M4 4 24 20 44 4" fill="none" stroke="#4285f4" strokeWidth="7" strokeLinejoin="round"/>
-              <path d="M4 5v27" stroke="#34a853" strokeWidth="7"/>
-              <path d="M44 5v27" stroke="#ea4335" strokeWidth="7"/>
-              <path d="M4 32h40" stroke="#fbbc04" strokeWidth="7"/>
-            </svg>
-          </span>
+          <span className="gmail-icon" aria-hidden="true"><img src="/images/gmail.jpeg" alt="" /></span>
           <span className="desktop-shortcut-label">Gmail</span>
         </button>
         <button className="desktop-shortcut" type="button" aria-label="Open LinkedIn" title="LinkedIn" onClick={() => window.open("https://www.linkedin.com/in/avinash-tiwari-95b5932a6/", "_blank", "noopener,noreferrer")}>
-          <span className="linkedin-icon" aria-hidden="true">
-            <svg viewBox="0 0 48 48">
-              <rect x="3" y="3" width="42" height="42" rx="5" fill="#0a66c2"/>
-              <path d="M13 19h6v17h-6zm3-8a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7m7 8h6v2.4c1.1-1.8 3-2.9 5.5-2.9 5 0 6.5 3.2 6.5 8V36h-6v-8.4c0-2.5-.5-4.1-2.9-4.1-2.5 0-3.1 1.9-3.1 4.1V36h-6z" fill="#fff"/>
-            </svg>
-          </span>
+          <span className="linkedin-icon" aria-hidden="true"><img src="/images/linkedin.jpeg" alt="" /></span>
           <span className="desktop-shortcut-label">LinkedIn</span>
         </button>
       </div>
