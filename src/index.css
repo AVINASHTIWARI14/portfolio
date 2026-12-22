@@ -138,7 +138,8 @@ body {
   cursor: pointer;
 }
 .taskbar-window-button:active { border-style: inset; }
-\n.taskbar-divider {
+
+.taskbar-divider {
   width: 2px;
   height: 31px;
   border-left: 1px solid #808080;
