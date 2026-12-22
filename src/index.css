@@ -121,6 +121,17 @@ body {
   cursor: pointer;
 }
 .window-controls button:active { border-style: inset; }
+
+.window-controls button[aria-label^="Close"] {
+  color: #fff;
+  background: linear-gradient(180deg, #ff7777 0%, #d71920 55%, #b00008 100%);
+  border-color: #ffb0b0 #790006 #790006 #ffb0b0;
+  text-shadow: 1px 1px 1px rgba(80, 0, 0, .7);
+}
+
+.window-controls button[aria-label^="Close"]:hover {
+  background: linear-gradient(180deg, #ff9999 0%, #ef3038 55%, #c00008 100%);
+}
 .taskbar-window-button {
   display: inline-flex;
   align-items: center;
