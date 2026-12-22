@@ -68,7 +68,7 @@ export default function App() {
           </span>
           <span className="desktop-shortcut-label">GitHub</span>
         </button>
-        <button className="desktop-shortcut" type="button" aria-label="Open Gmail" title="Gmail" onClick={() => window.open("https://mail.google.com/", "_blank", "noopener,noreferrer")}>
+        <button className="desktop-shortcut" type="button" aria-label="Open Gmail" title="Gmail" onClick={() => window.open("https://mail.google.com/mail/?view=cm&fs=1&to=avinashtiwari2005ws%40gmail.com", "_blank", "noopener,noreferrer")}>
           <span className="gmail-icon" aria-hidden="true">
             <svg viewBox="0 0 48 36">
               <path d="M4 4 24 20 44 4" fill="none" stroke="#4285f4" strokeWidth="7" strokeLinejoin="round"/>
