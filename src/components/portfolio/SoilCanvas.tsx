@@ -9,59 +9,69 @@ export function SoilCanvas() {
     if (!canvas || !context) return;
 
     const draw = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Draw at a deliberately low resolution and upscale with nearest-neighbour
+      // rendering to give the ground a crisp 8-bit pixel-art finish.
+      const pixel = 6;
       const width = window.innerWidth;
       const height = window.innerHeight;
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const cols = Math.ceil(width / pixel);
+      const rows = Math.ceil(height / pixel);
+      canvas.width = cols;
+      canvas.height = rows;
+      context.imageSmoothingEnabled = false;
 
-      context.fillStyle = "#765034";
-      context.fillRect(0, 0, width, height);
-
-      // Subtle natural soil variation, kept static so it reads like a real path.
-      const wash = context.createLinearGradient(0, 0, width, height);
-      wash.addColorStop(0, "rgba(190, 145, 94, 0.20)");
-      wash.addColorStop(0.48, "rgba(67, 39, 22, 0.12)");
-      wash.addColorStop(1, "rgba(202, 157, 103, 0.16)");
-      context.fillStyle = wash;
-      context.fillRect(0, 0, width, height);
-
-      // Deterministic scattered pebbles: varied size, shape and earthy tones.
+      const palette = [
+        "#765034", "#80583a", "#6b472f", "#895f40",
+        "#5f402b", "#946b49", "#704a31", "#a07853",
+        "#563a29", "#9a704c"
+      ];
       let seed = 7319;
       const random = () => {
         seed = (seed * 1664525 + 1013904223) >>> 0;
         return seed / 4294967296;
       };
-      const count = Math.round((width * height) / 520);
-      const stones = ["#b99a76", "#5a4635", "#d0b18a", "#8c7258", "#433629", "#c3a17b"];
-      for (let i = 0; i < count; i++) {
-        const x = random() * width;
-        const y = random() * height;
-        const rx = 1 + random() * 3.2;
-        const ry = 0.8 + random() * 2.1;
-        const rotation = random() * Math.PI;
-        context.save();
-        context.translate(x, y);
-        context.rotate(rotation);
-        context.beginPath();
-        context.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-        context.fillStyle = stones[Math.floor(random() * stones.length)];
-        context.globalAlpha = 0.42 + random() * 0.38;
-        context.fill();
-        context.beginPath();
-        context.ellipse(-rx * 0.2, -ry * 0.25, rx * 0.42, ry * 0.25, 0, 0, Math.PI * 2);
-        context.fillStyle = "rgba(255, 226, 185, 0.24)";
-        context.fill();
-        context.restore();
+
+      context.fillStyle = "#765034";
+      context.fillRect(0, 0, cols, rows);
+
+      // Chunky, irregular earth patches — each block stays aligned to the pixel grid.
+      for (let y = 0; y < rows; y += 2) {
+        for (let x = 0; x < cols; x += 2) {
+          const shade = palette[Math.floor(random() * palette.length)];
+          if (random() > 0.28) {
+            context.fillStyle = shade;
+            context.globalAlpha = 0.42 + random() * 0.34;
+            context.fillRect(x, y, 1 + Math.floor(random() * 3), 1 + Math.floor(random() * 2));
+          }
+        }
+      }
+      context.globalAlpha = 1;
+
+      // Pixel-art pebbles: small blocky clusters with a highlight pixel.
+      const stoneColors = ["#c09a70", "#4b3526", "#d0ad82", "#a17c58", "#3f3025", "#b18a63"];
+      const stoneCount = Math.round((cols * rows) / 95);
+      for (let i = 0; i < stoneCount; i++) {
+        const x = Math.floor(random() * cols);
+        const y = Math.floor(random() * rows);
+        const w = 1 + Math.floor(random() * 3);
+        const h = 1 + Math.floor(random() * 2);
+        context.fillStyle = stoneColors[Math.floor(random() * stoneColors.length)];
+        context.fillRect(x, y, w, h);
+        if (w > 1 && random() > 0.35) {
+          context.fillStyle = "rgba(255, 224, 184, 0.58)";
+          context.fillRect(x, y, 1, 1);
+        }
+        if (random() > 0.55) {
+          context.fillStyle = "#493322";
+          context.fillRect(x + w, y + h - 1, 1, 1);
+        }
       }
 
-      // Fine grain makes the ground less flat without using image assets.
-      for (let i = 0; i < count * 3; i++) {
-        const x = random() * width;
-        const y = random() * height;
-        context.fillStyle = random() > 0.5 ? "rgba(35, 22, 13, 0.18)" : "rgba(238, 204, 158, 0.16)";
-        context.fillRect(x, y, 1, 1);
+      // Sparse dark flecks and warm grains keep the soil textured, not noisy.
+      const grainCount = Math.round((cols * rows) / 7);
+      for (let i = 0; i < grainCount; i++) {
+        context.fillStyle = random() > 0.52 ? "rgba(48, 30, 19, 0.65)" : "rgba(218, 177, 128, 0.55)";
+        context.fillRect(Math.floor(random() * cols), Math.floor(random() * rows), 1, 1);
       }
     };
 
