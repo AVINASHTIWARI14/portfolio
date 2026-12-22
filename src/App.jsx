@@ -21,11 +21,41 @@ export default function App() {
   const [startOpen, setStartOpen] = useState(false);
   const [soundMuted, setSoundMuted] = useState(true);
   const [now, setNow] = useState(() => new Date());
+  const audioContextRef = useRef(null);
 
   useEffect(() => {
     const clock = window.setInterval(() => setNow(new Date()), 1000);
     return () => window.clearInterval(clock);
   }, []);
+
+  const handleCanvasIconClick = (event) => {
+    if (soundMuted || !event.target.closest(".desktop-shortcut, .project-shortcut")) return;
+
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      const audioContext = audioContextRef.current || new AudioContextClass();
+      audioContextRef.current = audioContext;
+      if (audioContext.state === "suspended") audioContext.resume();
+
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const startAt = audioContext.currentTime;
+      oscillator.type = "square";
+      oscillator.frequency.setValueAtTime(1050, startAt);
+      oscillator.frequency.exponentialRampToValueAtTime(620, startAt + 0.035);
+      gain.gain.setValueAtTime(0.0001, startAt);
+      gain.gain.exponentialRampToValueAtTime(0.055, startAt + 0.004);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.045);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(startAt);
+      oscillator.stop(startAt + 0.05);
+    } catch {
+      // Sound is optional; keep desktop interactions working if audio is unavailable.
+    }
+  };
+
   const [aboutOpen, setAboutOpen] = useState(false);
   const [projectsOpen, setProjectsOpen] = useState(false);
   const [projectsPosition, setProjectsPosition] = useState(null);
@@ -33,7 +63,7 @@ export default function App() {
   const dragStart = useRef(null);
 
   return (
-    <main className="portfolio-background" aria-label="Portfolio">
+    <main className="portfolio-background" aria-label="Portfolio" onClick={handleCanvasIconClick}>
       <div className="desktop-icons" aria-label="Desktop shortcuts">
         <button className="desktop-shortcut" type="button" aria-label="Open About Me" onClick={() => setAboutOpen(true)}>
           <span className="about-icon" aria-hidden="true">
