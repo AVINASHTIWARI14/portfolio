@@ -150,8 +150,21 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.taskbar-window-button:active,
-.taskbar-window-active { border-style: inset; box-shadow: inset 1px 1px #888; }
+.taskbar-window-button:active {
+  transform: translateY(1px);
+  border-style: inset;
+  box-shadow: inset 1px 1px #888;
+}
+
+.taskbar-window-active {
+  position: relative;
+  transform: translateY(-2px);
+  background: linear-gradient(#fff, #e8f1ff);
+  border-style: outset;
+  border-color: #fff #777 #777 #fff;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .28), inset 1px 1px #fff;
+  font-weight: bold;
+}
 
 .taskbar-divider {
   width: 2px;
