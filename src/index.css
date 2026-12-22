@@ -1247,14 +1247,14 @@ body {
 .tap-tap-icon {
   display: grid;
   place-items: center;
-  width: 54px;
-  height: 48px;
+  width: 76px;
+  height: 68px;
   filter: drop-shadow(2px 3px 2px rgba(0, 0, 0, .42));
 }
 
 .tap-tap-icon svg {
-  width: 49px;
-  height: 42px;
+  width: 68px;
+  height: 58px;
   overflow: visible;
 }
 
