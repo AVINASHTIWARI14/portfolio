@@ -41,6 +41,14 @@ export default function App() {
           </span>
           <span className="desktop-shortcut-label">About Me</span>
         </button>
+        <button className="desktop-shortcut" type="button" aria-label="Projects" title="Projects">
+          <span className="projects-icon" aria-hidden="true">
+            <span className="projects-folder-back" />
+            <span className="projects-folder-paper"><i /><i /><i /></span>
+            <span className="projects-folder-front" />
+          </span>
+          <span className="desktop-shortcut-label">Projects</span>
+        </button>
       </div>
 
       {aboutOpen && (
