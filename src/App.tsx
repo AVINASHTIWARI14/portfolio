@@ -5,8 +5,6 @@ import { Work } from "@/components/portfolio/Work";
 import { Dsa } from "@/components/portfolio/Dsa";
 import { About, Skills } from "@/components/portfolio/About";
 import { Contact, Footer } from "@/components/portfolio/Contact";
-import { CursorPet } from "@/components/portfolio/CursorPet";
-import { BoneCursor } from "@/components/portfolio/BoneCursor";
 import { playClickSound, playHoverSound } from "@/lib/ui-sounds";
 
 export function App() {
@@ -44,8 +42,6 @@ export function App() {
       >
         Skip to content
       </a>
-      <CursorPet />
-      <BoneCursor />
       <Nav />
       <main>
         <Hero />
