@@ -1257,3 +1257,11 @@ body {
   height: 42px;
   overflow: visible;
 }
+
+
+/* Keep Tap Tap beside About Me, clear of the taskbar */
+.desktop-icons .tap-tap-shortcut {
+  position: absolute;
+  top: 0;
+  left: 110px;
+}
