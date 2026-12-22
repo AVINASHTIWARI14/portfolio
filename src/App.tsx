@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Nav } from "@/components/portfolio/Nav";
 import { CursorPet } from "@/components/portfolio/CursorPet";
+import { SoilCanvas } from "@/components/portfolio/SoilCanvas";
 import { Hero } from "@/components/portfolio/Hero";
 import { Work } from "@/components/portfolio/Work";
 import { Dsa } from "@/components/portfolio/Dsa";
@@ -36,7 +37,9 @@ export function App() {
   }, []);
 
   return (
-    <div className="bg-noise relative">
+    <div className="bg-noise relative isolate min-h-screen">
+      <SoilCanvas />
+      <div className="relative z-10">
       <a
         href="#work"
         className="sr-only z-[80] rounded bg-lime px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
@@ -54,6 +57,7 @@ export function App() {
         <Contact />
       </main>
       <Footer />
+      </div>
     </div>
   );
 }
