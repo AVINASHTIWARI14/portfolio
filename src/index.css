@@ -122,14 +122,16 @@ body {
 }
 .window-controls button:active { border-style: inset; }
 .taskbar-window-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   max-width: 150px;
   min-width: 112px;
   height: 31px;
-  padding: 2px 9px;
+  padding: 2px 8px;
   overflow: hidden;
   color: #111;
   text-align: left;
-  text-overflow: ellipsis;
   white-space: nowrap;
   background: #c0c0c0;
   border: 2px outset #eee;
@@ -137,7 +139,19 @@ body {
   font: 11px Tahoma, sans-serif;
   cursor: pointer;
 }
-.taskbar-window-button:active { border-style: inset; }
+.taskbar-window-button img {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  object-fit: contain;
+  image-rendering: auto;
+}
+.taskbar-window-button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.taskbar-window-button:active,
+.taskbar-window-active { border-style: inset; box-shadow: inset 1px 1px #888; }
 
 .taskbar-divider {
   width: 2px;
