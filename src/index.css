@@ -227,10 +227,17 @@ body {
   display: flex;
   align-items: center;
   gap: 11px;
+  width: 100%;
   min-height: 46px;
   padding: 6px 9px;
+  color: inherit;
+  text-align: left;
+  font: inherit;
   font-size: 13px;
+  background: transparent;
+  border: 0;
   border-radius: 3px;
+  cursor: pointer;
 }
 
 .xp-menu-entry:hover {
@@ -239,12 +246,11 @@ body {
 }
 
 .xp-menu-icon {
-  display: grid;
-  place-items: center;
+  display: block;
   width: 30px;
   height: 30px;
   flex: 0 0 30px;
-  font-size: 20px;
+  object-fit: contain;
 }
 
 .xp-menu-entry strong {
