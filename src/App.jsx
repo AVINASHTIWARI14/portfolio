@@ -38,19 +38,48 @@ export default function App() {
       audioContextRef.current = audioContext;
       if (audioContext.state === "suspended") audioContext.resume();
 
-      const oscillator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
       const startAt = audioContext.currentTime;
-      oscillator.type = "square";
-      oscillator.frequency.setValueAtTime(1050, startAt);
-      oscillator.frequency.exponentialRampToValueAtTime(620, startAt + 0.035);
-      gain.gain.setValueAtTime(0.0001, startAt);
-      gain.gain.exponentialRampToValueAtTime(0.055, startAt + 0.004);
-      gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.045);
-      oscillator.connect(gain);
-      gain.connect(audioContext.destination);
-      oscillator.start(startAt);
-      oscillator.stop(startAt + 0.05);
+
+      // Short mechanical switch transient: a sharp plastic click, not a pitched beep.
+      const length = Math.floor(audioContext.sampleRate * 0.022);
+      const buffer = audioContext.createBuffer(1, length, audioContext.sampleRate);
+      const samples = buffer.getChannelData(0);
+      for (let i = 0; i < length; i += 1) {
+        const decay = Math.pow(1 - i / length, 3.2);
+        samples[i] = (Math.random() * 2 - 1) * decay;
+      }
+
+      const noise = audioContext.createBufferSource();
+      const highPass = audioContext.createBiquadFilter();
+      const lowPass = audioContext.createBiquadFilter();
+      const clickGain = audioContext.createGain();
+      noise.buffer = buffer;
+      highPass.type = "highpass";
+      highPass.frequency.setValueAtTime(1700, startAt);
+      lowPass.type = "lowpass";
+      lowPass.frequency.setValueAtTime(6500, startAt);
+      clickGain.gain.setValueAtTime(0.0001, startAt);
+      clickGain.gain.exponentialRampToValueAtTime(0.32, startAt + 0.001);
+      clickGain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.022);
+      noise.connect(highPass);
+      highPass.connect(lowPass);
+      lowPass.connect(clickGain);
+      clickGain.connect(audioContext.destination);
+      noise.start(startAt);
+      noise.stop(startAt + 0.023);
+
+      // A tiny low body gives the transient the feel of a physical mouse switch.
+      const body = audioContext.createOscillator();
+      const bodyGain = audioContext.createGain();
+      body.type = "sine";
+      body.frequency.setValueAtTime(180, startAt);
+      bodyGain.gain.setValueAtTime(0.0001, startAt);
+      bodyGain.gain.exponentialRampToValueAtTime(0.045, startAt + 0.001);
+      bodyGain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.012);
+      body.connect(bodyGain);
+      bodyGain.connect(audioContext.destination);
+      body.start(startAt);
+      body.stop(startAt + 0.013);
     } catch {
       // Sound is optional; keep desktop interactions working if audio is unavailable.
     }
