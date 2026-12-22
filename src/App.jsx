@@ -147,7 +147,7 @@ export default function App() {
                   <i className="juribrief-gavel" />
                   <i className="juribrief-base" />
                 </span>
-                <span>JuriBrief</span>
+                <span>JuriBrief.exe</span>
               </button>
               <button className="project-shortcut" type="button" aria-label="Suplai project">
                 <span className="project-app-icon suplai-app-icon" aria-hidden="true">
@@ -155,7 +155,7 @@ export default function App() {
                   <i className="suplai-box-front" />
                   <i className="suplai-box-side" />
                 </span>
-                <span>Suplai</span>
+                <span>Suplai.exe</span>
               </button>
             </div>
           </section>
