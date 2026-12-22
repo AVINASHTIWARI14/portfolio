@@ -1108,3 +1108,25 @@ body {
   .taskbar-clock strong { font-size: 11px; }
   .taskbar-sound-button { width: 32px; }
 }
+
+
+/* Use the newly uploaded desktop shortcut artwork */
+.about-icon img,
+.projects-icon img,
+.leetcode-icon img,
+.github-icon img,
+.gmail-icon img,
+.linkedin-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.about-icon,
+.projects-icon,
+.leetcode-icon,
+.github-icon,
+.gmail-icon,
+.linkedin-icon {
+  overflow: visible;
+}
