@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const aboutLines = [
   { n: 1, html: <><span className="code-comment">// about-me.txt</span></> },
@@ -20,6 +20,8 @@ const aboutLines = [
 export default function App() {
   const [startOpen, setStartOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [aboutPosition, setAboutPosition] = useState(null);
+  const dragStart = useRef(null);
 
   return (
     <main className="portfolio-background" aria-label="Portfolio">
@@ -45,8 +47,27 @@ export default function App() {
         <div className="window-overlay" onMouseDown={(event) => {
           if (event.target === event.currentTarget) setAboutOpen(false);
         }}>
-          <section className="about-code-window" role="dialog" aria-modal="true" aria-label="About Me">
-            <header className="about-window-titlebar">
+          <section className="about-code-window" role="dialog" aria-modal="true" aria-label="About Me" style={aboutPosition ? { left: aboutPosition.x, top: aboutPosition.y, transform: "none" } : undefined}>
+            <header
+              className="about-window-titlebar"
+              onPointerDown={(event) => {
+                if (event.target.closest("button")) return;
+                const rect = event.currentTarget.parentElement.getBoundingClientRect();
+                dragStart.current = { pointerX: event.clientX, pointerY: event.clientY, x: rect.left, y: rect.top };
+                setAboutPosition({ x: rect.left, y: rect.top });
+                event.currentTarget.setPointerCapture(event.pointerId);
+              }}
+              onPointerMove={(event) => {
+                if (!dragStart.current) return;
+                const nextX = dragStart.current.x + event.clientX - dragStart.current.pointerX;
+                const nextY = dragStart.current.y + event.clientY - dragStart.current.pointerY;
+                const maxX = window.innerWidth - 100;
+                const maxY = window.innerHeight - 75;
+                setAboutPosition({ x: Math.max(0, Math.min(nextX, maxX)), y: Math.max(0, Math.min(nextY, maxY)) });
+              }}
+              onPointerUp={() => { dragStart.current = null; }}
+              onPointerCancel={() => { dragStart.current = null; }}
+            >
               <span className="about-window-title-icon">▣</span>
               <strong>About Me - Notepad</strong>
               <button type="button" aria-label="Close About Me window" onClick={() => setAboutOpen(false)}>×</button>
