@@ -39,7 +39,10 @@ export default function App() {
   }, []);
 
   const handleCanvasIconPointerDown = (event) => {
-    if (soundMuted || !event.target.closest("button, a, [role=\"button\"]")) return;
+    const clickedInsideStartMenu = event.target.closest(".xp-start-menu, .start-button");
+    if (startOpen && !clickedInsideStartMenu) setStartOpen(false);
+
+    if (soundMuted || !event.target.closest('button, a, [role="button"]')) return;
 
     const clickAudio = clickAudioRef.current;
     if (!clickAudio) return;
