@@ -141,7 +141,23 @@ export default function App() {
               <strong>Projects</strong>
               <button type="button" aria-label="Close Projects window" onClick={() => setProjectsOpen(false)}>×</button>
             </header>
-            <div className="projects-blank-area" aria-label="Empty projects area" />
+            <div className="projects-blank-area" aria-label="Projects">
+              <button className="project-shortcut" type="button" aria-label="JuriBrief project">
+                <span className="project-app-icon juribrief-app-icon" aria-hidden="true">
+                  <i className="juribrief-gavel" />
+                  <i className="juribrief-base" />
+                </span>
+                <span>JuriBrief</span>
+              </button>
+              <button className="project-shortcut" type="button" aria-label="Suplai project">
+                <span className="project-app-icon suplai-app-icon" aria-hidden="true">
+                  <i className="suplai-box-top" />
+                  <i className="suplai-box-front" />
+                  <i className="suplai-box-side" />
+                </span>
+                <span>Suplai</span>
+              </button>
+            </div>
           </section>
         </div>
       )}
