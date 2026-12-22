@@ -13,13 +13,106 @@ body,
 body {
   min-width: 320px;
   min-height: 100vh;
+  overflow: hidden;
+  font-family: Tahoma, "MS Sans Serif", sans-serif;
 }
 
 .portfolio-background {
+  position: relative;
   width: 100%;
   min-height: 100vh;
   background-image: url("/images/bg.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+}
+
+.taskbar {
+  position: fixed;
+  z-index: 50;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 48px;
+  padding: 4px 6px;
+  color: #111;
+  background: #c0c0c0;
+  border-top: 2px solid #fff;
+  box-shadow: 0 -1px 0 #808080;
+}
+
+.start-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 34px;
+  min-width: 83px;
+  padding: 3px 9px;
+  color: #111;
+  font:  bold 14px Tahoma, sans-serif;
+  background: #c0c0c0;
+  border: 2px outset #fff;
+  cursor: pointer;
+}
+
+.start-button:active {
+  border-style: inset;
+  padding: 4px 8px 2px 10px;
+}
+
+.windows-mark {
+  display: grid;
+  grid-template-columns: repeat(2, 7px);
+  grid-template-rows: repeat(2, 7px);
+  gap: 2px;
+  transform: skewY(-10deg);
+}
+
+.windows-mark i {
+  display: block;
+  background: #1684d8;
+  border: 1px solid #07538f;
+}
+
+.windows-mark i:nth-child(2),
+.windows-mark i:nth-child(3) {
+  background: #e83b25;
+  border-color: #a32316;
+}
+
+.taskbar-divider {
+  width: 2px;
+  height: 31px;
+  border-left: 1px solid #808080;
+  border-right: 1px solid #fff;
+}
+
+.taskbar-space {
+  flex: 1;
+  height: 34px;
+}
+
+.system-tray {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 34px;
+  padding: 0 10px;
+  font-size: 12px;
+  background: #c0c0c0;
+  border: 2px inset #eee;
+}
+
+.tray-status {
+  color: #285b9a;
+  font-size: 13px;
+}
+
+.tray-clock {
+  min-width: 55px;
+  text-align: center;
 }
