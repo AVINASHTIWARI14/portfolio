@@ -32,54 +32,10 @@ export default function App() {
     if (soundMuted || !event.target.closest(".desktop-shortcut, .project-shortcut")) return;
 
     try {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
-      const audioContext = audioContextRef.current || new AudioContextClass();
-      audioContextRef.current = audioContext;
-      if (audioContext.state === "suspended") audioContext.resume();
-
-      const startAt = audioContext.currentTime;
-
-      // Short mechanical switch transient: a sharp plastic click, not a pitched beep.
-      const length = Math.floor(audioContext.sampleRate * 0.022);
-      const buffer = audioContext.createBuffer(1, length, audioContext.sampleRate);
-      const samples = buffer.getChannelData(0);
-      for (let i = 0; i < length; i += 1) {
-        const decay = Math.pow(1 - i / length, 3.2);
-        samples[i] = (Math.random() * 2 - 1) * decay;
-      }
-
-      const noise = audioContext.createBufferSource();
-      const highPass = audioContext.createBiquadFilter();
-      const lowPass = audioContext.createBiquadFilter();
-      const clickGain = audioContext.createGain();
-      noise.buffer = buffer;
-      highPass.type = "highpass";
-      highPass.frequency.setValueAtTime(1700, startAt);
-      lowPass.type = "lowpass";
-      lowPass.frequency.setValueAtTime(6500, startAt);
-      clickGain.gain.setValueAtTime(0.0001, startAt);
-      clickGain.gain.exponentialRampToValueAtTime(0.32, startAt + 0.001);
-      clickGain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.022);
-      noise.connect(highPass);
-      highPass.connect(lowPass);
-      lowPass.connect(clickGain);
-      clickGain.connect(audioContext.destination);
-      noise.start(startAt);
-      noise.stop(startAt + 0.023);
-
-      // A tiny low body gives the transient the feel of a physical mouse switch.
-      const body = audioContext.createOscillator();
-      const bodyGain = audioContext.createGain();
-      body.type = "sine";
-      body.frequency.setValueAtTime(180, startAt);
-      bodyGain.gain.setValueAtTime(0.0001, startAt);
-      bodyGain.gain.exponentialRampToValueAtTime(0.045, startAt + 0.001);
-      bodyGain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.012);
-      body.connect(bodyGain);
-      bodyGain.connect(audioContext.destination);
-      body.start(startAt);
-      body.stop(startAt + 0.013);
+      // Real mechanical mouse-switch recording (CC0, Wikimedia Commons).
+      const clickSound = new Audio("https://upload.wikimedia.org/wikipedia/commons/2/26/Computer_mouse_single_click.ogg");
+      clickSound.volume = 0.48;
+      clickSound.play().catch(() => {});
     } catch {
       // Sound is optional; keep desktop interactions working if audio is unavailable.
     }
