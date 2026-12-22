@@ -1027,3 +1027,21 @@ body {
 }
 .leetcode-bar-top { top: 16px; transform: rotate(-35deg); }
 .leetcode-bar-bottom { top: 29px; transform: rotate(35deg); }
+
+
+/* GitHub desktop shortcut */
+.github-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 48px;
+  filter: drop-shadow(2px 3px 2px rgba(0, 0, 0, .42));
+}
+.github-icon svg {
+  display: block;
+  width: 43px;
+  height: 43px;
+  fill: #171717;
+  stroke: #fff;
+  stroke-width: .35px;
+}
