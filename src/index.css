@@ -1383,3 +1383,11 @@ body {
   opacity: .48;
   cursor: not-allowed;
 }
+
+.juribrief-project-icon img {
+  width: 64px;
+  height: 64px;
+  margin-top: 0;
+  object-fit: contain;
+  filter: none;
+}
