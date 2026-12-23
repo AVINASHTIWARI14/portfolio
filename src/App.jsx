@@ -85,19 +85,19 @@ export default function App() {
           <span className="projects-icon" aria-hidden="true"><img src="/images/project.png" alt="" /></span>
           <span className="desktop-shortcut-label">Projects</span>
         </button>
-        <button className="desktop-shortcut" type="button" aria-label="Open LeetCode" title="LeetCode" onClick={() => openBrowser("https://leetcode.com/u/AVINASH-TIWARI/", "LeetCode")}>
+        <button className="desktop-shortcut" type="button" aria-label="Open LeetCode" title="LeetCode" onClick={() => window.open("https://leetcode.com/u/AVINASH-TIWARI/", "_blank", "noopener,noreferrer")}>
           <span className="leetcode-icon" aria-hidden="true"><img src="/images/leetcode.png" alt="" /></span>
           <span className="desktop-shortcut-label">LeetCode</span>
         </button>
-        <button className="desktop-shortcut" type="button" aria-label="Open GitHub" title="GitHub" onClick={() => openBrowser("https://github.com/AVINASHTIWARI14", "GitHub")}>
+        <button className="desktop-shortcut" type="button" aria-label="Open GitHub" title="GitHub" onClick={() => window.open("https://github.com/AVINASHTIWARI14", "_blank", "noopener,noreferrer")}>
           <span className="github-icon" aria-hidden="true"><img src="/images/github.png" alt="" /></span>
           <span className="desktop-shortcut-label">GitHub</span>
         </button>
-        <button className="desktop-shortcut" type="button" aria-label="Open Gmail" title="Gmail" onClick={() => openBrowser("https://mail.google.com/mail/?view=cm&fs=1&to=avinashtiwari2005ws%40gmail.com", "Gmail")}>
+        <button className="desktop-shortcut" type="button" aria-label="Open Gmail" title="Gmail" onClick={() => window.open("https://mail.google.com/mail/?view=cm&fs=1&to=avinashtiwari2005ws%40gmail.com", "_blank", "noopener,noreferrer")}>
           <span className="gmail-icon" aria-hidden="true"><img src="/images/gmail.png" alt="" /></span>
           <span className="desktop-shortcut-label">Gmail</span>
         </button>
-        <button className="desktop-shortcut" type="button" aria-label="Open LinkedIn" title="LinkedIn" onClick={() => openBrowser("https://www.linkedin.com/in/avinash-tiwari-95b5932a6/", "LinkedIn")}>
+        <button className="desktop-shortcut" type="button" aria-label="Open LinkedIn" title="LinkedIn" onClick={() => window.open("https://www.linkedin.com/in/avinash-tiwari-95b5932a6/", "_blank", "noopener,noreferrer")}>
           <span className="linkedin-icon" aria-hidden="true"><img src="/images/linkedin.png" alt="" /></span>
           <span className="desktop-shortcut-label">LinkedIn</span>
         </button>
@@ -275,19 +275,19 @@ export default function App() {
                 <img className="xp-menu-icon" src="/images/suplai.jpg" alt="" />
                 <strong>Suplai</strong>
               </button>
-              <button className="xp-menu-entry" type="button" onClick={() => openBrowser("https://leetcode.com/u/AVINASH-TIWARI/", "LeetCode")}>
+              <button className="xp-menu-entry" type="button" onClick={() => window.open("https://leetcode.com/u/AVINASH-TIWARI/", "_blank", "noopener,noreferrer")}>
                 <img className="xp-menu-icon" src="/images/leetcode.png" alt="" />
                 <strong>LeetCode</strong>
               </button>
-              <button className="xp-menu-entry" type="button" onClick={() => openBrowser("https://www.linkedin.com/in/avinash-tiwari-95b5932a6/", "LinkedIn")}>
+              <button className="xp-menu-entry" type="button" onClick={() => window.open("https://www.linkedin.com/in/avinash-tiwari-95b5932a6/", "_blank", "noopener,noreferrer")}>
                 <img className="xp-menu-icon" src="/images/linkedin.png" alt="" />
                 <strong>LinkedIn</strong>
               </button>
-              <button className="xp-menu-entry" type="button" onClick={() => openBrowser("https://mail.google.com/mail/?view=cm&fs=1&to=avinashtiwari2005ws%40gmail.com", "Gmail")}>
+              <button className="xp-menu-entry" type="button" onClick={() => window.open("https://mail.google.com/mail/?view=cm&fs=1&to=avinashtiwari2005ws%40gmail.com", "_blank", "noopener,noreferrer")}>
                 <img className="xp-menu-icon" src="/images/gmail.png" alt="" />
                 <strong>Gmail</strong>
               </button>
-              <button className="xp-menu-entry" type="button" onClick={() => openBrowser("https://github.com/AVINASHTIWARI14", "GitHub")}>
+              <button className="xp-menu-entry" type="button" onClick={() => window.open("https://github.com/AVINASHTIWARI14", "_blank", "noopener,noreferrer")}>
                 <img className="xp-menu-icon" src="/images/github.png" alt="" />
                 <strong>GitHub</strong>
               </button>
