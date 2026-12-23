@@ -224,9 +224,9 @@ export default function App() {
                     <span>Video</span>
                   </button>
                   <button
-                    className={`project-shortcut ${activeProjectFolder.name === "JuriBrief" ? "" : "project-option-disabled"}`}
+                    className={`project-shortcut ${activeProjectFolder.name === "JuriBrief" || activeProjectFolder.name === "Suplai" ? "" : "project-option-disabled"}`}
                     type="button"
-                    disabled={activeProjectFolder.name !== "JuriBrief"}
+                    disabled={activeProjectFolder.name !== "JuriBrief" && activeProjectFolder.name !== "Suplai"}
                     title={activeProjectFolder.name === "JuriBrief" ? "Open JuriBrief repository" : activeProjectFolder.name === "Suplai" ? "Open Suplai repository" : "Repository link not added yet"}
                     onClick={() => window.open(activeProjectFolder.name === "JuriBrief" ? "https://github.com/AVINASHTIWARI14/JURIbrief" : "https://github.com/AVINASHTIWARI14/suplAI", "_blank", "noopener,noreferrer")}
                   >
