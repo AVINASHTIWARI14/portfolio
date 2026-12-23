@@ -296,14 +296,6 @@ export default function App() {
                 <img className="xp-menu-icon" src="/images/project.png" alt="" />
                 <strong>Projects</strong>
               </button>
-              <button className="xp-menu-entry" type="button" onClick={() => window.open("https://legal-ease-ai-sand.vercel.app/", "_blank", "noopener,noreferrer")}>
-                <img className="xp-menu-icon" src="/images/juribrief.png" alt="" />
-                <strong>JuriBrief</strong>
-              </button>
-              <button className="xp-menu-entry" type="button" onClick={() => window.open("https://supl-ai.vercel.app/", "_blank", "noopener,noreferrer")}>
-                <img className="xp-menu-icon" src="/images/suplai.png" alt="" />
-                <strong>Suplai</strong>
-              </button>
               <button className="xp-menu-entry" type="button" onClick={() => window.open("https://leetcode.com/u/AVINASH-TIWARI/", "_blank", "noopener,noreferrer")}>
                 <img className="xp-menu-icon" src="/images/leetcode.png" alt="" />
                 <strong>LeetCode</strong>
