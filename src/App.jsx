@@ -64,6 +64,7 @@ export default function App() {
   const openAbout = () => { setAboutOpen(true); setAboutMinimized(false); focusWindow(setAboutZ); };
   const openProjects = () => { setProjectsOpen(true); setProjectsMinimized(false); focusWindow(setProjectsZ); };
   const [projectsPosition, setProjectsPosition] = useState(null);
+  const [activeProjectFolder, setActiveProjectFolder] = useState(null);
   const [browserOpen, setBrowserOpen] = useState(false);
   const [browserTitle, setBrowserTitle] = useState("Internet Explorer");
   const [browserUrl, setBrowserUrl] = useState("");
@@ -197,26 +198,42 @@ export default function App() {
               onPointerCancel={() => { dragStart.current = null; }}
             >
               <span className="projects-title-icon">📁</span>
-              <strong>Projects</strong>
+              <strong>{activeProjectFolder ? activeProjectFolder.name : "Projects"}</strong>
               <div className="window-controls">
                 <button type="button" aria-label="Minimize Projects window" onClick={() => setProjectsMinimized(true)}>_</button>
                 <button type="button" aria-label="Maximize Projects window" onClick={() => setProjectsMaximized((value) => !value)}>{projectsMaximized ? "❐" : "□"}</button>
                 <button type="button" aria-label="Close Projects window" onClick={() => { setProjectsOpen(false); setProjectsMinimized(false); setProjectsMaximized(false); }}>×</button>
               </div>
             </header>
-            <div className="projects-blank-area" aria-label="Projects">
-              <button className="project-shortcut" type="button" aria-label="Open JuriBrief live website" onClick={() => openBrowser("https://legal-ease-ai-sand.vercel.app/", "JuriBrief")}>
-                <span className="project-app-icon juribrief-app-icon">
-                  <img src="/images/juribrief.png" alt="JuriBrief logo" />
-                </span>
-                <span>JuriBrief.exe</span>
-              </button>
-              <button className="project-shortcut" type="button" aria-label="Open Suplai live website" onClick={() => openBrowser("https://supl-ai.vercel.app/", "Suplai")}>
-                <span className="project-app-icon suplai-app-icon">
-                  <img src="/images/suplai.jpg" alt="Suplai logo" />
-                </span>
-                <span>Suplai.exe</span>
-              </button>
+            <div className="projects-blank-area" aria-label={activeProjectFolder ? activeProjectFolder.name : "Projects"}>
+              {activeProjectFolder ? (
+                <>
+                  <button className="project-back-shortcut" type="button" onClick={() => setActiveProjectFolder(null)}>⬅ Back</button>
+                  <button className="project-shortcut" type="button" onClick={() => openBrowser(activeProjectFolder.url, activeProjectFolder.name + " — Live Site")}>
+                    <span className="project-option-icon">🌐</span>
+                    <span>Live Site</span>
+                  </button>
+                  <button className="project-shortcut project-option-disabled" type="button" disabled title="Video link not added yet">
+                    <span className="project-option-icon">▶️</span>
+                    <span>Video</span>
+                  </button>
+                  <button className="project-shortcut project-option-disabled" type="button" disabled title="Repository link not added yet">
+                    <span className="project-option-icon">💻</span>
+                    <span>Repository</span>
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button className="project-shortcut project-folder-shortcut" type="button" aria-label="Open JuriBrief folder" onClick={() => setActiveProjectFolder({ name: "JuriBrief", url: "https://legal-ease-ai-sand.vercel.app/" })}>
+                    <span className="project-folder-icon"><span>📁</span><img src="/images/juribrief.png" alt="" /></span>
+                    <span>JuriBrief</span>
+                  </button>
+                  <button className="project-shortcut project-folder-shortcut" type="button" aria-label="Open Suplai folder" onClick={() => setActiveProjectFolder({ name: "Suplai", url: "https://supl-ai.vercel.app/" })}>
+                    <span className="project-folder-icon"><span>📁</span><img src="/images/suplai.jpg" alt="" /></span>
+                    <span>Suplai</span>
+                  </button>
+                </>
+              )}
             </div>
           </section>
         </div>
