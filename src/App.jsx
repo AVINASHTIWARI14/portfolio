@@ -109,11 +109,11 @@ export default function App() {
       <div className={`environment-scene${portfolioEntered ? " environment-scene-entered" : ""}`} aria-label="Retro desk environment">
         <div className="environment-wall">
           <div className="environment-board-frame">
-            <button className="environment-board" type="button" aria-label="Open certificates and achievements" onClick={() => setAchievementsOpen(true)}>
+            <div className="environment-board" aria-label="Display board">
               <span className="board-hint">CERTIFICATES &amp; ACHIEVEMENTS</span>
               <span className="board-pin board-pin-one" />
               <span className="board-pin board-pin-two" />
-            </button>
+            </div>
           </div>
           <div className="environment-cable" />
           <div className="environment-lamp">
