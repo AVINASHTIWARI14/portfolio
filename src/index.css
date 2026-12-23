@@ -1680,9 +1680,11 @@ body {
   z-index: 60;
   inset: 0;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 56% 52%, rgba(154,111,63,.16), transparent 42%),
-    linear-gradient(90deg, #090b0a 0%, #171816 20%, #1b1a17 52%, #10110f 100%);
+  background-color: #10100f;
+  background-image: url("/images/landing.jpeg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
   transition: opacity 900ms ease, transform 1100ms cubic-bezier(.2,.75,.2,1);
   transform-origin: 51% 62%;
 }
