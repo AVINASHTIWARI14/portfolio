@@ -1,5 +1,31 @@
 import { useEffect, useRef, useState } from "react";
 
+const aboutImageFiles = [
+  "WhatsApp Image 2026-12-23 adt 2.57.46 PM.jpeg",
+  "WhatsApp Image 2026-12-23 at 2.57.44 PM.jpeg",
+  "WhatsApp Image 2026-12-23 at 2.57.46 PM.jpeg",
+  "WhatsApp Image 2026-12-23 at 2.57.48 PM.jpeg",
+  "WhatsApp Image 2026-12-23 at 2.w57.49 PM.jpeg",
+  "WhatsApp Image 2026-12-23 at 3.02.15 PM.jpeg",
+  "WhatsApp Image 2026-12-23 at 3.02.17 PM.jpeg",
+  "WhatsApp Image 2026-12-23 at 52.57.45 PM.jpeg",
+  "WhatsApp Image 2026-12-23 at s2.57.47 PM.jpeg",
+  "WhatsApp Image 2026-12-23 at4 2.57.45 PM.jpeg",
+  "WhatsApp Image 2026-12-23 dat 2.57.46 PM.jpeg",
+  "WhatsApp Image 2026-12-23 wat 3.02.14 PM.jpeg",
+  "WhatsApp Image 2026-12-233 at 2.57.44 PM.jpeg",
+  "WhatsApp Image 2026-12-23w at 2.57.45 PM.jpeg",
+  "WhatsApp Image 2026-12-2ss3 at 2.57.47 PM.jpeg",
+  "WhatsApp Image 2026-12-423 at 2.57.45 PM.jpeg",
+  "WhatsApp Image 2026-12-w23 at 2.57.49 PM.jpeg",
+  "WhatsApp Image 2026-412-23 at 3.02.18 PM.jpeg",
+  "WhatsApp Image 2026-ws12-23 at 2.57.48 PM.jpeg",
+  "WhatsApp Image 20326-12-23 at 2.57.44 PM.jpeg",
+  "WhatsApp Image 22026-12-23 at 2.57.44 PM.jpeg",
+  "WhatsApp Image 2s026-12-23 at 2.57.49 PM.jpeg",
+  "WhatsApp Imsage 2026-12-23 at 2.57.47 PM.jpeg"
+];
+
 const aboutLines = [
   { n: 1, html: <><span className="code-comment">// about-me.txt</span></> },
   { n: 2, html: <><span className="code-keyword">const</span> <span className="code-variable">developer</span> = {"{"}</> },
@@ -169,9 +195,13 @@ export default function App() {
                       </p>
                     </article>
                   ) : (
-                    <div className="about-images-empty">
-                      <span>📁</span>
-                      <strong>This folder is empty.</strong>
+                    <div className="about-images-gallery">
+                      {aboutImageFiles.map((file) => (
+                        <a className="about-image-item" href={`/images/meimage/${encodeURIComponent(file)}`} target="_blank" rel="noreferrer" key={file}>
+                          <img src={`/images/meimage/${encodeURIComponent(file)}`} alt="Personal photo" loading="lazy" />
+                          <span>{file}</span>
+                        </a>
+                      ))}
                     </div>
                   )}
                 </div>
