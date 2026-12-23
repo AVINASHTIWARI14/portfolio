@@ -73,6 +73,7 @@ export default function App() {
   const [browserPosition, setBrowserPosition] = useState(null);
   const openBrowser = (url, title) => { setBrowserUrl(url); setBrowserAddress(url); setBrowserTitle(title); setBrowserReload((v) => v + 1); setBrowserPosition(null); setBrowserOpen(true); setStartOpen(false); };
   const [aboutPosition, setAboutPosition] = useState(null);
+  const [aboutView, setAboutView] = useState("root");
   const dragStart = useRef(null);
 
   return (
@@ -143,13 +144,38 @@ export default function App() {
                 <button type="button" aria-label="Close About Me window" onClick={() => { setAboutOpen(false); setAboutMinimized(false); setAboutMaximized(false); }}>×</button>
               </div>
             </header>
-            <div className="about-text-content">
-              <p>
-                I'm Avinash Tiwari, a B.Tech student in Computer Science and Engineering, specialising in Artificial Intelligence and Machine Learning. I enjoy solving problems and building practical applications that combine thoughtful design with useful technology.
-              </p>
-              <p>
-                My interests include software development, artificial intelligence, and problem solving. I’m always exploring new ideas, learning new tools, and turning concepts into working projects.
-              </p>
+            <div className="about-explorer">
+              {aboutView === "root" ? (
+                <div className="about-file-list">
+                  <button className="about-file-item" type="button" onClick={() => setAboutView("me")}>
+                    <span className="about-file-icon">📄</span>
+                    <span>me.txt</span>
+                  </button>
+                  <button className="about-file-item" type="button" onClick={() => setAboutView("images")}>
+                    <span className="about-file-icon">📁</span>
+                    <span>images</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="about-file-view">
+                  <button className="about-back-button" type="button" onClick={() => setAboutView("root")}>← Back</button>
+                  {aboutView === "me" ? (
+                    <article className="about-text-content">
+                      <p>
+                        I'm Avinash Tiwari, a B.Tech student in Computer Science and Engineering, specialising in Artificial Intelligence and Machine Learning. I enjoy solving problems and building practical applications that combine thoughtful design with useful technology.
+                      </p>
+                      <p>
+                        My interests include software development, artificial intelligence, and problem solving. I’m always exploring new ideas, learning new tools, and turning concepts into working projects.
+                      </p>
+                    </article>
+                  ) : (
+                    <div className="about-images-empty">
+                      <span>📁</span>
+                      <strong>This folder is empty.</strong>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           </section>
         </div>
