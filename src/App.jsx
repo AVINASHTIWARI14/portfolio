@@ -27,6 +27,15 @@ const aboutImageFiles = [
 ];
 
 
+const certificateImages = [
+  "WhatsApp Image 2026-12-23 aft 3.42.13 PM.jpeg",
+  "WhatsApp Image 2026-12-23 at 3.42.13 PM.jpeg",
+  "WhatsApp Image 2026-12-236 at 3.42.13 PM.jpeg",
+  "WhatsApp Image 2026-12-2ff3 at 3.42.14 PM.jpeg",
+  "WhatsApp Image 20fff26-12-23 at 3.48.33 PM.jpeg",
+  "WhatsApp Imagefff 2026-12-23 at 3.49.17 PM.jpeg",
+];
+
 const aboutLines = [
   { n: 1, html: <><span className="code-comment">// about-me.txt</span></> },
   { n: 2, html: <><span className="code-keyword">const</span> <span className="code-variable">developer</span> = {"{"}</> },
@@ -47,6 +56,7 @@ const aboutLines = [
 export default function App() {
   const [portfolioEntered, setPortfolioEntered] = useState(false);
   const [achievementsOpen, setAchievementsOpen] = useState(false);
+  const [selectedCertificate, setSelectedCertificate] = useState(null);
   const [startOpen, setStartOpen] = useState(false);
   const [soundMuted, setSoundMuted] = useState(false);
   const [now, setNow] = useState(() => new Date());
@@ -111,6 +121,22 @@ export default function App() {
         <div className="environment-wall">
           <div className="environment-board-frame">
             <div className="environment-board" aria-label="Display board">
+              <div className="certificate-arrangement">
+                {certificateImages.map((file, index) => (
+                  <button
+                    className={`certificate-frame certificate-frame-${index + 1}`}
+                    type="button"
+                    key={file}
+                    aria-label={`Expand certificate ${index + 1}`}
+                    onClick={() => setSelectedCertificate(file)}
+                  >
+                    <span className="certificate-mat">
+                      <img src={`/images/certificate/${encodeURIComponent(file)}`} alt={`Certificate ${index + 1}`} />
+                    </span>
+                    <span className="certificate-pin" />
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
           <div className="environment-cable" />
@@ -134,6 +160,12 @@ export default function App() {
             <span className="monitor-stand" /><span className="monitor-foot" />
           </button>
         </div>
+        {selectedCertificate && (
+          <div className="certificate-lightbox" role="dialog" aria-modal="true" aria-label="Expanded certificate" onClick={() => setSelectedCertificate(null)}>
+            <button className="certificate-lightbox-close" type="button" aria-label="Close certificate" onClick={() => setSelectedCertificate(null)}>×</button>
+            <img src={`/images/certificate/${encodeURIComponent(selectedCertificate)}`} alt="Expanded certificate" onClick={(event) => event.stopPropagation()} />
+          </div>
+        )}
         {achievementsOpen && (
           <div className="achievement-overlay" role="dialog" aria-modal="true" aria-label="Certificates and achievements">
             <section className="achievement-panel">
