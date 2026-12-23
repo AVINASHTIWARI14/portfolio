@@ -1499,3 +1499,28 @@ body {
     font-size: 13px;
   }
 }
+
+
+/* About Me: clean reading layout, not a code editor */
+.about-text-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 34px 42px;
+  color: #202820;
+  background: #fff;
+  font: 16px/1.85 Tahoma, Arial, sans-serif;
+  text-align: left;
+}
+
+.about-text-content p {
+  margin: 0 0 20px;
+}
+
+@media (max-width: 520px) {
+  .about-text-content {
+    padding: 22px 18px;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+}
