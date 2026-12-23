@@ -1408,8 +1408,13 @@ body {
   width: 100%;
   min-width: 0;
   min-height: 190px;
-  gap: 10px;
+  gap: 0;
   font-size: 13px;
+}
+
+.project-folder-shortcut > span:last-child {
+  margin-top: -2px;
+  line-height: 1.2;
 }
 
 .project-folder-icon {
