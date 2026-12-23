@@ -1306,3 +1306,19 @@ body {
   .ie-toolbar { gap:3px; padding:3px; }
   .ie-statusbar { font-size:9px; }
 }
+
+
+/* Instagram desktop shortcut */
+.instagram-icon {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 68px;
+  filter: drop-shadow(2px 3px 2px rgba(0, 0, 0, .42));
+}
+.instagram-icon svg {
+  display: block;
+  width: 58px;
+  height: 58px;
+  overflow: visible;
+}
