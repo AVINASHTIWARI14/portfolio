@@ -1616,3 +1616,54 @@ body {
   .about-file-list { gap: 12px; padding: 18px 12px; }
   .about-text-content { padding: 18px 12px; font-size: 13px; }
 }
+
+
+/* Personal photo gallery inside About Me > images */
+.about-images-gallery {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  align-content: start;
+  gap: 16px;
+  overflow-y: auto;
+  padding: 18px;
+  background: #fff;
+}
+.about-image-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 7px;
+  color: #222;
+  text-decoration: none;
+  border: 1px solid transparent;
+  font: 10px/1.35 Tahoma, Arial, sans-serif;
+  text-align: center;
+}
+.about-image-item:hover {
+  background: #eaf2fc;
+  border: 1px dotted #316ac5;
+}
+.about-image-item img {
+  display: block;
+  width: 100%;
+  height: 132px;
+  object-fit: cover;
+  background: #eee;
+  border: 1px solid #c8c8c8;
+}
+.about-image-item span {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 520px) {
+  .about-images-gallery {
+    grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+    gap: 9px;
+    padding: 10px;
+  }
+  .about-image-item img { height: 105px; }
+}
