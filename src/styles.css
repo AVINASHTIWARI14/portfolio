@@ -88,7 +88,7 @@
   * { border-color: var(--color-border); }
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
   body {
-    background-color: #242321;
+    background-color: #ffffff;
     color: var(--color-foreground);
     font-family: var(--font-sans);
     overflow-x: hidden;
