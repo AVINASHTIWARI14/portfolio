@@ -101,7 +101,7 @@ export default function App() {
           <span className="linkedin-icon" aria-hidden="true"><img src="/images/linkedin.png" alt="" /></span>
           <span className="desktop-shortcut-label">LinkedIn</span>
         </button>
-        <button className="desktop-shortcut" type="button" aria-label="Open Instagram" title="Instagram" onClick={() => window.open("https://www.instagram.com/vesper.commw?igsi=OWR0cDlkNWx0NHhm", "_blank", "noopener,noreferrer")}>
+        <button className="desktop-shortcut instagram-shortcut" type="button" aria-label="Open Instagram" title="Instagram" onClick={() => window.open("https://www.instagram.com/vesper.commw?igsi=OWR0cDlkNWx0NHhm", "_blank", "noopener,noreferrer")}>
           <span className="instagram-icon" aria-hidden="true">
             <svg viewBox="0 0 64 64" role="img">
               <defs><linearGradient id="instagramGradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#ffb13d"/><stop offset=".48" stopColor="#ed3b76"/><stop offset="1" stopColor="#8a3ab9"/></linearGradient></defs>
