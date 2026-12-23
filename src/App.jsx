@@ -136,7 +136,7 @@ export default function App() {
               onPointerCancel={() => { dragStart.current = null; }}
             >
               <span className="about-window-title-icon">▣</span>
-              <strong>About Me - Notepad</strong>
+              <strong>About Me</strong>
               <div className="window-controls">
                 <button type="button" aria-label="Minimize About Me window" onClick={() => setAboutMinimized(true)}>_</button>
                 <button type="button" aria-label="Maximize About Me window" onClick={() => setAboutMaximized((value) => !value)}>{aboutMaximized ? "❐" : "□"}</button>
