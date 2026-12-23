@@ -280,6 +280,10 @@ export default function App() {
                 <img className="xp-menu-icon" src="/images/aboutme.png" alt="" />
                 <strong>About Me</strong>
               </button>
+              <button className="xp-menu-entry" type="button" onClick={() => { openProjects(); setStartOpen(false); }}>
+                <img className="xp-menu-icon" src="/images/project.png" alt="" />
+                <strong>Projects</strong>
+              </button>
               <button className="xp-menu-entry" type="button" onClick={() => openBrowser("https://legal-ease-ai-sand.vercel.app/", "JuriBrief")}>
                 <img className="xp-menu-icon" src="/images/juribrief.png" alt="" />
                 <strong>JuriBrief</strong>
@@ -303,6 +307,14 @@ export default function App() {
               <button className="xp-menu-entry" type="button" onClick={() => window.open("https://github.com/AVINASHTIWARI14", "_blank", "noopener,noreferrer")}>
                 <img className="xp-menu-icon" src="/images/github.png" alt="" />
                 <strong>GitHub</strong>
+              </button>
+              <button className="xp-menu-entry" type="button" onClick={() => window.open("https://www.instagram.com/vesper.commw?igsi=OWR0cDlkNWx0NHhm", "_blank", "noopener,noreferrer")}>
+                <img className="xp-menu-icon" src="/images/insta.png" alt="" />
+                <strong>Instagram</strong>
+              </button>
+              <button className="xp-menu-entry" type="button" onClick={() => openBrowser("https://avinashtiwari14.github.io/tralalelo-tralala-game/", "Tap Tap Game")}>
+                <img className="xp-menu-icon" src="/images/tap.png" alt="" />
+                <strong>Tap Tap</strong>
               </button>
             </div>
           </div>
