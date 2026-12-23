@@ -125,16 +125,16 @@ export default function App() {
           <div className="desk-front-edge" />
           <div className="environment-keyboard"><span /></div>
           <div className="environment-mouse" />
-          <div className="environment-monitor">
-            <div className="monitor-bezel">
-              <button className="monitor-screen" type="button" aria-label="Enter portfolio on monitor" onClick={() => setPortfolioEntered(true)}>
+          <button className="environment-monitor" type="button" aria-label="Enter portfolio through the monitor" onClick={() => setPortfolioEntered(true)}>
+            <span className="monitor-bezel">
+              <span className="monitor-screen">
                 <span className="monitor-screen-glow" />
                 <span className="monitor-screen-prompt">CLICK TO ENTER</span>
-              </button>
-              <div className="monitor-controls"><i /><i /><i /><i /><b /></div>
-            </div>
-            <div className="monitor-stand" /><div className="monitor-foot" />
-          </div>
+              </span>
+              <span className="monitor-controls"><i /><i /><i /><i /><b /></span>
+            </span>
+            <span className="monitor-stand" /><span className="monitor-foot" />
+          </button>
         </div>
         {achievementsOpen && (
           <div className="achievement-overlay" role="dialog" aria-modal="true" aria-label="Certificates and achievements">
