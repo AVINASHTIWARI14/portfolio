@@ -143,24 +143,13 @@ export default function App() {
                 <button type="button" aria-label="Close About Me window" onClick={() => { setAboutOpen(false); setAboutMinimized(false); setAboutMaximized(false); }}>×</button>
               </div>
             </header>
-            <div className="card-container">
-              <div className="card">
-                <div className="card-header">
-                  <div className="card-tabs">
-                    <div className="card-tab active">about-me.js</div>
-                  </div>
-                </div>
-                <div className="card-body">
-                  <div className="line-numbers">
-                    {aboutLines.map((line) => <span key={line.n}>{line.n}</span>)}
-                  </div>
-                  <pre className="code-content"><code>{aboutLines.map((line) => <span className="code-line" key={line.n}>{line.html}{"\n"}</span>)}</code></pre>
-                </div>
-                <div className="card-footer">
-                  <span className="language-name">JavaScript · UTF-8</span>
-                  <span className="language-name">Ln 1, Col 1</span>
-                </div>
-              </div>
+            <div className="about-text-content">
+              <p>
+                I'm Avinash Tiwari, a B.Tech student in Computer Science and Engineering, specialising in Artificial Intelligence and Machine Learning. I enjoy solving problems and building practical applications that combine thoughtful design with useful technology.
+              </p>
+              <p>
+                My interests include software development, artificial intelligence, and problem solving. I’m always exploring new ideas, learning new tools, and turning concepts into working projects.
+              </p>
             </div>
           </section>
         </div>
