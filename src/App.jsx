@@ -152,7 +152,6 @@ export default function App() {
           </div>
         )}
       </div>
-      {portfolioEntered && <button className="return-to-desk" type="button" onClick={() => { setPortfolioEntered(false); setAchievementsOpen(false); setStartOpen(false); }}>← Back to desk</button>}
       <div className={`portfolio-canvas${portfolioEntered ? " portfolio-canvas-visible" : ""}`}>
       <div className="desktop-icons" aria-label="Desktop shortcuts">
         <button className="desktop-shortcut" type="button" aria-label="Open About Me" onClick={openAbout}>
@@ -417,6 +416,7 @@ export default function App() {
               </button>
             </div>
           </div>
+          <div className="xp-menu-footer"><button className="xp-shutdown-button" type="button" onClick={() => { setPortfolioEntered(false); setAchievementsOpen(false); setStartOpen(false); setAboutOpen(false); setProjectsOpen(false); setBrowserOpen(false); setAboutMinimized(false); setProjectsMinimized(false); setAboutMaximized(false); setProjectsMaximized(false); setActiveProjectFolder(null); }}><span className="shutdown-icon" aria-hidden="true">⏻</span><span>Shut Down</span></button></div>
         </section>
       )}
       <footer className="taskbar" aria-label="Desktop taskbar">
