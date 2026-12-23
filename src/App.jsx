@@ -101,6 +101,18 @@ export default function App() {
           <span className="linkedin-icon" aria-hidden="true"><img src="/images/linkedin.png" alt="" /></span>
           <span className="desktop-shortcut-label">LinkedIn</span>
         </button>
+        <button className="desktop-shortcut" type="button" aria-label="Open Instagram" title="Instagram" onClick={() => window.open("https://www.instagram.com/vesper.commw?igsi=OWR0cDlkNWx0NHhm", "_blank", "noopener,noreferrer")}>
+          <span className="instagram-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" role="img">
+              <defs><linearGradient id="instagramGradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#ffb13d"/><stop offset=".48" stopColor="#ed3b76"/><stop offset="1" stopColor="#8a3ab9"/></linearGradient></defs>
+              <rect x="7" y="7" width="50" height="50" rx="15" fill="url(#instagramGradient)"/>
+              <rect x="18" y="18" width="28" height="28" rx="9" fill="none" stroke="#fff" strokeWidth="4"/>
+              <circle cx="32" cy="32" r="7" fill="none" stroke="#fff" strokeWidth="4"/>
+              <circle cx="43" cy="21" r="2.8" fill="#fff"/>
+            </svg>
+          </span>
+          <span className="desktop-shortcut-label">Instagram</span>
+        </button>
         <button className="desktop-shortcut tap-tap-shortcut" type="button" aria-label="Open Tap Tap game" title="Tap Tap" onClick={() => openBrowser("https://avinashtiwari14.github.io/tralalelo-tralala-game/", "Tap Tap Game")}>
           <span className="tap-tap-icon" aria-hidden="true">
             <svg viewBox="0 0 64 48" role="img">
