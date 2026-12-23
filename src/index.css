@@ -1669,16 +1669,20 @@ body {
 }
 
 
-/* Keep the desktop viewport stable: fixed taskbar and windows must not
-   inherit a transformed containing block from the portfolio canvas. */
+/* The portfolio desktop is the default landing view. */
 .portfolio-canvas {
-  transform: none !important;
+  position: relative;
+  z-index: 2;
+  opacity: 1;
+  transform: none;
   transform-origin: initial;
-  transition: opacity .65s ease .2s !important;
+  pointer-events: auto;
+  transition: none;
 }
 .portfolio-canvas-visible {
-  transform: none !important;
   opacity: 1;
+  transform: none;
+  pointer-events: auto;
 }
 
 /* Windows XP-style Start menu shutdown strip */
