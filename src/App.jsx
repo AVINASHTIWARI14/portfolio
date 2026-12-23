@@ -64,6 +64,13 @@ export default function App() {
   const openAbout = () => { setAboutOpen(true); setAboutMinimized(false); focusWindow(setAboutZ); };
   const openProjects = () => { setProjectsOpen(true); setProjectsMinimized(false); focusWindow(setProjectsZ); };
   const [projectsPosition, setProjectsPosition] = useState(null);
+  const [browserOpen, setBrowserOpen] = useState(false);
+  const [browserTitle, setBrowserTitle] = useState("Internet Explorer");
+  const [browserUrl, setBrowserUrl] = useState("");
+  const [browserAddress, setBrowserAddress] = useState("");
+  const [browserReload, setBrowserReload] = useState(0);
+  const [browserPosition, setBrowserPosition] = useState(null);
+  const openBrowser = (url, title) => { setBrowserUrl(url); setBrowserAddress(url); setBrowserTitle(title); setBrowserReload((v) => v + 1); setBrowserPosition(null); setBrowserOpen(true); setStartOpen(false); };
   const [aboutPosition, setAboutPosition] = useState(null);
   const dragStart = useRef(null);
 
@@ -78,23 +85,23 @@ export default function App() {
           <span className="projects-icon" aria-hidden="true"><img src="/images/project.png" alt="" /></span>
           <span className="desktop-shortcut-label">Projects</span>
         </button>
-        <button className="desktop-shortcut" type="button" aria-label="Open LeetCode" title="LeetCode" onClick={() => window.open("https://leetcode.com/u/AVINASH-TIWARI/", "_blank", "noopener,noreferrer")}>
+        <button className="desktop-shortcut" type="button" aria-label="Open LeetCode" title="LeetCode" onClick={() => openBrowser("https://leetcode.com/u/AVINASH-TIWARI/", "LeetCode")}>
           <span className="leetcode-icon" aria-hidden="true"><img src="/images/leetcode.png" alt="" /></span>
           <span className="desktop-shortcut-label">LeetCode</span>
         </button>
-        <button className="desktop-shortcut" type="button" aria-label="Open GitHub" title="GitHub" onClick={() => window.open("https://github.com/AVINASHTIWARI14", "_blank", "noopener,noreferrer")}>
+        <button className="desktop-shortcut" type="button" aria-label="Open GitHub" title="GitHub" onClick={() => openBrowser("https://github.com/AVINASHTIWARI14", "GitHub")}>
           <span className="github-icon" aria-hidden="true"><img src="/images/github.png" alt="" /></span>
           <span className="desktop-shortcut-label">GitHub</span>
         </button>
-        <button className="desktop-shortcut" type="button" aria-label="Open Gmail" title="Gmail" onClick={() => window.open("https://mail.google.com/mail/?view=cm&fs=1&to=avinashtiwari2005ws%40gmail.com", "_blank", "noopener,noreferrer")}>
+        <button className="desktop-shortcut" type="button" aria-label="Open Gmail" title="Gmail" onClick={() => openBrowser("https://mail.google.com/mail/?view=cm&fs=1&to=avinashtiwari2005ws%40gmail.com", "Gmail")}>
           <span className="gmail-icon" aria-hidden="true"><img src="/images/gmail.png" alt="" /></span>
           <span className="desktop-shortcut-label">Gmail</span>
         </button>
-        <button className="desktop-shortcut" type="button" aria-label="Open LinkedIn" title="LinkedIn" onClick={() => window.open("https://www.linkedin.com/in/avinash-tiwari-95b5932a6/", "_blank", "noopener,noreferrer")}>
+        <button className="desktop-shortcut" type="button" aria-label="Open LinkedIn" title="LinkedIn" onClick={() => openBrowser("https://www.linkedin.com/in/avinash-tiwari-95b5932a6/", "LinkedIn")}>
           <span className="linkedin-icon" aria-hidden="true"><img src="/images/linkedin.png" alt="" /></span>
           <span className="desktop-shortcut-label">LinkedIn</span>
         </button>
-        <button className="desktop-shortcut tap-tap-shortcut" type="button" aria-label="Open Tap Tap game" title="Tap Tap" onClick={() => window.open("https://avinashtiwari14.github.io/tralalelo-tralala-game/", "_blank", "noopener,noreferrer")}>
+        <button className="desktop-shortcut tap-tap-shortcut" type="button" aria-label="Open Tap Tap game" title="Tap Tap" onClick={() => openBrowser("https://avinashtiwari14.github.io/tralalelo-tralala-game/", "Tap Tap Game")}>
           <span className="tap-tap-icon" aria-hidden="true">
             <svg viewBox="0 0 64 48" role="img">
               <path d="M15 10h34c5 0 8 3 10 9l4 15c1 5-4 8-8 5L43 30H21L9 39c-4 3-9 0-8-5l4-15c2-6 5-9 10-9Z" fill="#e7e7e7" stroke="#343434" strokeWidth="3" strokeLinejoin="round"/>
@@ -202,19 +209,49 @@ export default function App() {
               </div>
             </header>
             <div className="projects-blank-area" aria-label="Projects">
-              <button className="project-shortcut" type="button" aria-label="Open JuriBrief live website" onClick={() => window.open("https://legal-ease-ai-sand.vercel.app/", "_blank", "noopener,noreferrer")}>
+              <button className="project-shortcut" type="button" aria-label="Open JuriBrief live website" onClick={() => openBrowser("https://legal-ease-ai-sand.vercel.app/", "JuriBrief")}>
                 <span className="project-app-icon juribrief-app-icon">
                   <img src="/images/juribrief.png" alt="JuriBrief logo" />
                 </span>
                 <span>JuriBrief.exe</span>
               </button>
-              <button className="project-shortcut" type="button" aria-label="Open Suplai live website" onClick={() => window.open("https://supl-ai.vercel.app/", "_blank", "noopener,noreferrer")}>
+              <button className="project-shortcut" type="button" aria-label="Open Suplai live website" onClick={() => openBrowser("https://supl-ai.vercel.app/", "Suplai")}>
                 <span className="project-app-icon suplai-app-icon">
                   <img src="/images/suplai.jpg" alt="Suplai logo" />
                 </span>
                 <span>Suplai.exe</span>
               </button>
             </div>
+          </section>
+        </div>
+      )}
+
+      {browserOpen && (
+        <div className="window-overlay browser-overlay" style={{ zIndex: 90 }}>
+          <section className="ie-window" role="dialog" aria-label={browserTitle} style={browserPosition ? { left: browserPosition.x, top: browserPosition.y, transform: "none" } : undefined}>
+            <header className="ie-titlebar" onPointerDown={(event) => {
+              if (event.target.closest("button")) return;
+              const rect = event.currentTarget.parentElement.getBoundingClientRect();
+              dragStart.current = { pointerX: event.clientX, pointerY: event.clientY, x: rect.left, y: rect.top };
+              setBrowserPosition({ x: rect.left, y: rect.top });
+              event.currentTarget.setPointerCapture(event.pointerId);
+            }} onPointerMove={(event) => {
+              if (!dragStart.current) return;
+              setBrowserPosition({ x: Math.max(0, Math.min(dragStart.current.x + event.clientX - dragStart.current.pointerX, window.innerWidth - 180)), y: Math.max(0, Math.min(dragStart.current.y + event.clientY - dragStart.current.pointerY, window.innerHeight - 100)) });
+            }} onPointerUp={() => { dragStart.current = null; }} onPointerCancel={() => { dragStart.current = null; }}>
+              <span>🌐</span><strong>{browserTitle} — Internet Explorer</strong>
+              <div className="window-controls"><button type="button" aria-label="Minimize browser" onClick={() => setBrowserOpen(false)}>_</button><button type="button" aria-label="Maximize browser" onClick={(e) => { const el=e.currentTarget.closest(".ie-window"); el?.classList.toggle("ie-maximized"); }}>□</button><button type="button" aria-label="Close browser" onClick={() => setBrowserOpen(false)}>×</button></div>
+            </header>
+            <div className="ie-toolbar">
+              <button type="button" title="Back" onClick={() => { const frame=document.getElementById("portfolio-browser-frame"); try { frame?.contentWindow?.history.back(); } catch {} }}>◀</button>
+              <button type="button" title="Forward" onClick={() => { const frame=document.getElementById("portfolio-browser-frame"); try { frame?.contentWindow?.history.forward(); } catch {} }}>▶</button>
+              <button type="button" title="Refresh" onClick={() => setBrowserReload((v) => v + 1)}>↻</button>
+              <form className="ie-address-form" onSubmit={(event) => { event.preventDefault(); const value=browserAddress.trim(); if(value) { const url=/^https?:\/\//i.test(value) ? value : "https://" + value; setBrowserUrl(url); setBrowserAddress(url); setBrowserTitle(new URL(url).hostname); setBrowserReload((v) => v + 1); } }}>
+                <label>Address</label><input value={browserAddress} onChange={(event) => setBrowserAddress(event.target.value)} aria-label="Browser address" /><button type="submit">Go</button>
+              </form>
+            </div>
+            <iframe id="portfolio-browser-frame" key={browserReload} className="ie-frame" src={browserUrl} title={browserTitle} allow="autoplay; fullscreen; clipboard-read; clipboard-write" />
+            <div className="ie-statusbar"><span>Done</span><a href={browserUrl} target="_self" rel="noreferrer">If this site blocks embedding, open it in this tab</a></div>
           </section>
         </div>
       )}
@@ -230,27 +267,27 @@ export default function App() {
                 <img className="xp-menu-icon" src="/images/aboutme.png" alt="" />
                 <strong>About Me</strong>
               </button>
-              <button className="xp-menu-entry" type="button" onClick={() => { window.open("https://legal-ease-ai-sand.vercel.app/", "_blank", "noopener,noreferrer"); setStartOpen(false); }}>
+              <button className="xp-menu-entry" type="button" onClick={() => openBrowser("https://legal-ease-ai-sand.vercel.app/", "JuriBrief")}>
                 <img className="xp-menu-icon" src="/images/juribrief.png" alt="" />
                 <strong>JuriBrief</strong>
               </button>
-              <button className="xp-menu-entry" type="button" onClick={() => { window.open("https://supl-ai.vercel.app/", "_blank", "noopener,noreferrer"); setStartOpen(false); }}>
+              <button className="xp-menu-entry" type="button" onClick={() => openBrowser("https://supl-ai.vercel.app/", "Suplai")}>
                 <img className="xp-menu-icon" src="/images/suplai.jpg" alt="" />
                 <strong>Suplai</strong>
               </button>
-              <button className="xp-menu-entry" type="button" onClick={() => { window.open("https://leetcode.com/u/AVINASH-TIWARI/", "_blank", "noopener,noreferrer"); setStartOpen(false); }}>
+              <button className="xp-menu-entry" type="button" onClick={() => openBrowser("https://leetcode.com/u/AVINASH-TIWARI/", "LeetCode")}>
                 <img className="xp-menu-icon" src="/images/leetcode.png" alt="" />
                 <strong>LeetCode</strong>
               </button>
-              <button className="xp-menu-entry" type="button" onClick={() => { window.open("https://www.linkedin.com/in/avinash-tiwari-95b5932a6/", "_blank", "noopener,noreferrer"); setStartOpen(false); }}>
+              <button className="xp-menu-entry" type="button" onClick={() => openBrowser("https://www.linkedin.com/in/avinash-tiwari-95b5932a6/", "LinkedIn")}>
                 <img className="xp-menu-icon" src="/images/linkedin.png" alt="" />
                 <strong>LinkedIn</strong>
               </button>
-              <button className="xp-menu-entry" type="button" onClick={() => { window.open("https://mail.google.com/mail/?view=cm&fs=1&to=avinashtiwari2005ws%40gmail.com", "_blank", "noopener,noreferrer"); setStartOpen(false); }}>
+              <button className="xp-menu-entry" type="button" onClick={() => openBrowser("https://mail.google.com/mail/?view=cm&fs=1&to=avinashtiwari2005ws%40gmail.com", "Gmail")}>
                 <img className="xp-menu-icon" src="/images/gmail.png" alt="" />
                 <strong>Gmail</strong>
               </button>
-              <button className="xp-menu-entry" type="button" onClick={() => { window.open("https://github.com/AVINASHTIWARI14", "_blank", "noopener,noreferrer"); setStartOpen(false); }}>
+              <button className="xp-menu-entry" type="button" onClick={() => openBrowser("https://github.com/AVINASHTIWARI14", "GitHub")}>
                 <img className="xp-menu-icon" src="/images/github.png" alt="" />
                 <strong>GitHub</strong>
               </button>
@@ -275,6 +312,7 @@ export default function App() {
         {aboutOpen && <button className={`taskbar-window-button${!aboutMinimized && (!projectsOpen || projectsMinimized || aboutZ > projectsZ) ? " taskbar-window-active" : ""}`} type="button" title="About Me" aria-label="Restore About Me" onClick={() => { setAboutMinimized(false); focusWindow(setAboutZ); }}>
           <img src="/images/aboutme.png" alt="" /><span>About Me</span>
         </button>}
+        {browserOpen && <button className="taskbar-window-button taskbar-window-active" type="button" title={browserTitle} aria-label="Browser window" onClick={() => setBrowserOpen(true)}><span>🌐 {browserTitle}</span></button>}
         {projectsOpen && <button className={`taskbar-window-button${!projectsMinimized && (!aboutOpen || aboutMinimized || projectsZ > aboutZ) ? " taskbar-window-active" : ""}`} type="button" title="Projects" aria-label="Restore Projects" onClick={() => { setProjectsMinimized(false); focusWindow(setProjectsZ); }}>
           <img src="/images/project.png" alt="" /><span>Projects</span>
         </button>}
