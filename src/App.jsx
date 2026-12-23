@@ -44,6 +44,8 @@ const aboutLines = [
 ];
 
 export default function App() {
+  const [portfolioEntered, setPortfolioEntered] = useState(false);
+  const [achievementsOpen, setAchievementsOpen] = useState(false);
   const [startOpen, setStartOpen] = useState(false);
   const [soundMuted, setSoundMuted] = useState(false);
   const [now, setNow] = useState(() => new Date());
@@ -103,7 +105,55 @@ export default function App() {
   const dragStart = useRef(null);
 
   return (
-    <main className="portfolio-background" aria-label="Portfolio" onPointerDownCapture={handleCanvasIconPointerDown}>
+    <main className={`portfolio-background ${portfolioEntered ? "portfolio-entered" : "environment-mode"}`} aria-label="Portfolio" onPointerDownCapture={handleCanvasIconPointerDown}>
+      <div className={`environment-scene${portfolioEntered ? " environment-scene-entered" : ""}`} aria-label="Retro desk environment">
+        <div className="environment-wall">
+          <div className="environment-board-frame">
+            <button className="environment-board" type="button" aria-label="Open certificates and achievements" onClick={() => setAchievementsOpen(true)}>
+              <span className="board-hint">CERTIFICATES &amp; ACHIEVEMENTS</span>
+              <span className="board-pin board-pin-one" />
+              <span className="board-pin board-pin-two" />
+            </button>
+          </div>
+          <div className="environment-cable" />
+          <div className="environment-lamp">
+            <span className="lamp-arm lamp-arm-one" /><span className="lamp-arm lamp-arm-two" />
+            <span className="lamp-shade" /><span className="lamp-bulb" /><span className="lamp-base" />
+          </div>
+        </div>
+        <div className="environment-desk">
+          <div className="desk-front-edge" />
+          <div className="environment-keyboard"><span /></div>
+          <div className="environment-mouse" />
+          <div className="environment-monitor">
+            <div className="monitor-bezel">
+              <button className="monitor-screen" type="button" aria-label="Enter portfolio on monitor" onClick={() => setPortfolioEntered(true)}>
+                <span className="monitor-screen-glow" />
+                <span className="monitor-screen-prompt">CLICK TO ENTER</span>
+              </button>
+              <div className="monitor-controls"><i /><i /><i /><i /><b /></div>
+            </div>
+            <div className="monitor-stand" /><div className="monitor-foot" />
+          </div>
+        </div>
+        {achievementsOpen && (
+          <div className="achievement-overlay" role="dialog" aria-modal="true" aria-label="Certificates and achievements">
+            <section className="achievement-panel">
+              <button className="achievement-close" type="button" aria-label="Close achievements" onClick={() => setAchievementsOpen(false)}>×</button>
+              <p className="achievement-eyebrow">PERSONAL ARCHIVE</p>
+              <h2>Certificates &amp; Achievements</h2>
+              <div className="achievement-medals">
+                <div><strong>01</strong><span>Gold medal</span></div>
+                <div><strong>01</strong><span>Silver medal</span></div>
+                <div><strong>02</strong><span>Bronze medals</span></div>
+              </div>
+              <p className="achievement-note">More certificates and achievements can be added to this board.</p>
+            </section>
+          </div>
+        )}
+      </div>
+      {portfolioEntered && <button className="return-to-desk" type="button" onClick={() => { setPortfolioEntered(false); setAchievementsOpen(false); setStartOpen(false); }}>← Back to desk</button>}
+      <div className={`portfolio-canvas${portfolioEntered ? " portfolio-canvas-visible" : ""}`}>
       <div className="desktop-icons" aria-label="Desktop shortcuts">
         <button className="desktop-shortcut" type="button" aria-label="Open About Me" onClick={openAbout}>
           <span className="about-icon" aria-hidden="true"><img src="/images/aboutme.png" alt="" /></span>
@@ -406,6 +456,7 @@ export default function App() {
           <strong>{now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true })}</strong>
         </div>
       </footer>
+      </div>
     </main>
   );
 }
