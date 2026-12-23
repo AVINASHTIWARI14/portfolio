@@ -209,7 +209,7 @@ export default function App() {
               {activeProjectFolder ? (
                 <>
                   <button className="project-back-shortcut" type="button" onClick={() => setActiveProjectFolder(null)}>⬅ Back</button>
-                  <button className="project-shortcut" type="button" onClick={() => openBrowser(activeProjectFolder.url, activeProjectFolder.name + " — Live Site")}>
+                  <button className="project-shortcut" type="button" onClick={() => window.open(activeProjectFolder.url, "_blank", "noopener,noreferrer")}>
                     <span className="project-option-icon"><img src="/images/live.png" alt="" /></span>
                     <span>Live Site</span>
                   </button>
@@ -218,7 +218,7 @@ export default function App() {
                     type="button"
                     disabled={activeProjectFolder.name !== "JuriBrief"}
                     title={activeProjectFolder.name === "JuriBrief" ? "Watch JuriBrief demo" : "Video link not added yet"}
-                    onClick={() => openBrowser("https://youtu.be/mgFznzZRvkA", "JuriBrief — Demo Video")}
+                    onClick={() => window.open("https://youtu.be/mgFznzZRvkA", "_blank", "noopener,noreferrer")}
                   >
                     <span className="project-option-icon"><img src="/images/demo.png" alt="" /></span>
                     <span>Video</span>
@@ -228,7 +228,7 @@ export default function App() {
                     type="button"
                     disabled={activeProjectFolder.name !== "JuriBrief"}
                     title={activeProjectFolder.name === "JuriBrief" ? "Open JuriBrief repository" : "Repository link not added yet"}
-                    onClick={() => openBrowser("https://github.com/AVINASHTIWARI14/JURIbrief", "JuriBrief — Repository")}
+                    onClick={() => window.open("https://github.com/AVINASHTIWARI14/JURIbrief", "_blank", "noopener,noreferrer")}
                   >
                     <span className="project-option-icon"><img src="/images/repo.png" alt="" /></span>
                     <span>Repository</span>
@@ -296,11 +296,11 @@ export default function App() {
                 <img className="xp-menu-icon" src="/images/project.png" alt="" />
                 <strong>Projects</strong>
               </button>
-              <button className="xp-menu-entry" type="button" onClick={() => openBrowser("https://legal-ease-ai-sand.vercel.app/", "JuriBrief")}>
+              <button className="xp-menu-entry" type="button" onClick={() => window.open("https://legal-ease-ai-sand.vercel.app/", "_blank", "noopener,noreferrer")}>
                 <img className="xp-menu-icon" src="/images/juribrief.png" alt="" />
                 <strong>JuriBrief</strong>
               </button>
-              <button className="xp-menu-entry" type="button" onClick={() => openBrowser("https://supl-ai.vercel.app/", "Suplai")}>
+              <button className="xp-menu-entry" type="button" onClick={() => window.open("https://supl-ai.vercel.app/", "_blank", "noopener,noreferrer")}>
                 <img className="xp-menu-icon" src="/images/suplai.png" alt="" />
                 <strong>Suplai</strong>
               </button>
