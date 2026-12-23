@@ -1252,10 +1252,11 @@ body {
   filter: drop-shadow(2px 3px 2px rgba(0, 0, 0, .42));
 }
 
-.tap-tap-icon svg {
+.tap-tap-icon img {
+  display: block;
   width: 68px;
   height: 58px;
-  overflow: visible;
+  object-fit: contain;
 }
 
 
@@ -1316,11 +1317,11 @@ body {
   height: 68px;
   filter: drop-shadow(2px 3px 2px rgba(0, 0, 0, .42));
 }
-.instagram-icon svg {
+.instagram-icon img {
   display: block;
-  width: 58px;
-  height: 58px;
-  overflow: visible;
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
 }
 
 
