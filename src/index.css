@@ -1327,6 +1327,8 @@ body {
 /* Place Instagram directly below Tap Tap */
 .desktop-icons .instagram-shortcut {
   position: absolute;
-  top: 100px;
+  top: 128px;
   left: 110px;
+  width: 104px;
+  align-items: center;
 }
