@@ -196,21 +196,12 @@ export default function App() {
                     </article>
                   ) : (
                     <div className="about-images-gallery">
-                      <section className="about-personal-photos">
-                        <h3>My Photos</h3>
-                        <div className="about-personal-photo-grid">
-                          {aboutImageFiles.map((file) => (
-                            <a className="about-image-item" href={`/images/meimage/${encodeURIComponent(file)}`} target="_blank" rel="noreferrer" key={file}>
-                              <img src={`/images/meimage/${encodeURIComponent(file)}`} alt="Avinash's personal photo" loading="lazy" />
-                              <span>{file}</span>
-                            </a>
-                          ))}
-                        </div>
-                      </section>
-                      <section className="about-other-photos">
-                        <h3>Other Images</h3>
-                        <p>More images will appear here.</p>
-                      </section>
+                      {aboutImageFiles.map((file) => (
+                        <a className="about-image-item" href={`/images/meimage/${encodeURIComponent(file)}`} target="_blank" rel="noreferrer" key={file}>
+                          <img src={`/images/meimage/${encodeURIComponent(file)}`} alt="Personal photo" loading="lazy" />
+                          <span>{file}</span>
+                        </a>
+                      ))}
                     </div>
                   )}
                 </div>
