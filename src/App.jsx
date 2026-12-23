@@ -229,7 +229,7 @@ export default function App() {
                     <span>JuriBrief</span>
                   </button>
                   <button className="project-shortcut project-folder-shortcut" type="button" aria-label="Open Suplai folder" onClick={() => setActiveProjectFolder({ name: "Suplai", url: "https://supl-ai.vercel.app/" })}>
-                    <span className="project-folder-icon"><span>📁</span><img src="/images/suplai.jpg" alt="" /></span>
+                    <span className="project-folder-icon suplai-project-icon"><img src="/images/suplai.jpg" alt="" /></span>
                     <span>Suplai</span>
                   </button>
                 </>
