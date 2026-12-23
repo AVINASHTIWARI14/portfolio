@@ -210,15 +210,15 @@ export default function App() {
                 <>
                   <button className="project-back-shortcut" type="button" onClick={() => setActiveProjectFolder(null)}>⬅ Back</button>
                   <button className="project-shortcut" type="button" onClick={() => openBrowser(activeProjectFolder.url, activeProjectFolder.name + " — Live Site")}>
-                    <span className="project-option-icon">🌐</span>
+                    <span className="project-option-icon"><img src="/images/live.png" alt="" /></span>
                     <span>Live Site</span>
                   </button>
                   <button className="project-shortcut project-option-disabled" type="button" disabled title="Video link not added yet">
-                    <span className="project-option-icon">▶️</span>
+                    <span className="project-option-icon"><img src="/images/demo.png" alt="" /></span>
                     <span>Video</span>
                   </button>
                   <button className="project-shortcut project-option-disabled" type="button" disabled title="Repository link not added yet">
-                    <span className="project-option-icon">💻</span>
+                    <span className="project-option-icon"><img src="/images/repo.png" alt="" /></span>
                     <span>Repository</span>
                   </button>
                 </>
