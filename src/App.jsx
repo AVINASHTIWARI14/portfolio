@@ -229,7 +229,7 @@ export default function App() {
                     <span>JuriBrief</span>
                   </button>
                   <button className="project-shortcut project-folder-shortcut" type="button" aria-label="Open Suplai folder" onClick={() => setActiveProjectFolder({ name: "Suplai", url: "https://supl-ai.vercel.app/" })}>
-                    <span className="project-folder-icon suplai-project-icon"><img src="/images/suplai.jpg" alt="" /></span>
+                    <span className="project-folder-icon suplai-project-icon"><img src="/images/suplai.png" alt="" /></span>
                     <span>Suplai</span>
                   </button>
                 </>
@@ -285,7 +285,7 @@ export default function App() {
                 <strong>JuriBrief</strong>
               </button>
               <button className="xp-menu-entry" type="button" onClick={() => openBrowser("https://supl-ai.vercel.app/", "Suplai")}>
-                <img className="xp-menu-icon" src="/images/suplai.jpg" alt="" />
+                <img className="xp-menu-icon" src="/images/suplai.png" alt="" />
                 <strong>Suplai</strong>
               </button>
               <button className="xp-menu-entry" type="button" onClick={() => window.open("https://leetcode.com/u/AVINASH-TIWARI/", "_blank", "noopener,noreferrer")}>
