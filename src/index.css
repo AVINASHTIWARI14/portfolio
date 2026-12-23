@@ -1955,3 +1955,18 @@ body {
     height: 27vh;
   }
 }
+
+
+.environment-monitor {
+  display: block !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  text-align: initial !important;
+  appearance: none;
+  -webkit-appearance: none;
+  pointer-events: auto !important;
+  z-index: 20 !important;
+}
+.environment-monitor * { pointer-events: none; }
+.environment-scene { isolation: isolate; }
