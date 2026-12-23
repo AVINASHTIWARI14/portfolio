@@ -213,11 +213,23 @@ export default function App() {
                     <span className="project-option-icon"><img src="/images/live.png" alt="" /></span>
                     <span>Live Site</span>
                   </button>
-                  <button className="project-shortcut project-option-disabled" type="button" disabled title="Video link not added yet">
+                  <button
+                    className={`project-shortcut ${activeProjectFolder.name === "JuriBrief" ? "" : "project-option-disabled"}`}
+                    type="button"
+                    disabled={activeProjectFolder.name !== "JuriBrief"}
+                    title={activeProjectFolder.name === "JuriBrief" ? "Watch JuriBrief demo" : "Video link not added yet"}
+                    onClick={() => openBrowser("https://youtu.be/mgFznzZRvkA", "JuriBrief — Demo Video")}
+                  >
                     <span className="project-option-icon"><img src="/images/demo.png" alt="" /></span>
                     <span>Video</span>
                   </button>
-                  <button className="project-shortcut project-option-disabled" type="button" disabled title="Repository link not added yet">
+                  <button
+                    className={`project-shortcut ${activeProjectFolder.name === "JuriBrief" ? "" : "project-option-disabled"}`}
+                    type="button"
+                    disabled={activeProjectFolder.name !== "JuriBrief"}
+                    title={activeProjectFolder.name === "JuriBrief" ? "Open JuriBrief repository" : "Repository link not added yet"}
+                    onClick={() => openBrowser("https://github.com/AVINASHTIWARI14/JURIbrief", "JuriBrief — Repository")}
+                  >
                     <span className="project-option-icon"><img src="/images/repo.png" alt="" /></span>
                     <span>Repository</span>
                   </button>
