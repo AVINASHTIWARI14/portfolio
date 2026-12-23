@@ -1391,3 +1391,13 @@ body {
   object-fit: contain;
   filter: none;
 }
+
+
+/* Show only the uploaded Suplai artwork, without a folder behind it */
+.suplai-project-icon img {
+  width: 78px;
+  height: 78px;
+  margin-top: 0;
+  object-fit: contain;
+  filter: none;
+}
