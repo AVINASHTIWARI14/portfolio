@@ -214,11 +214,11 @@ export default function App() {
                     <span>Live Site</span>
                   </button>
                   <button
-                    className={`project-shortcut ${activeProjectFolder.name === "JuriBrief" ? "" : "project-option-disabled"}`}
+                    className={`project-shortcut ${activeProjectFolder.name === "JuriBrief" || activeProjectFolder.name === "Suplai" ? "" : "project-option-disabled"}`}
                     type="button"
-                    disabled={activeProjectFolder.name !== "JuriBrief"}
-                    title={activeProjectFolder.name === "JuriBrief" ? "Watch JuriBrief demo" : "Video link not added yet"}
-                    onClick={() => window.open("https://youtu.be/mgFznzZRvkA", "_blank", "noopener,noreferrer")}
+                    disabled={activeProjectFolder.name !== "JuriBrief" && activeProjectFolder.name !== "Suplai"}
+                    title={activeProjectFolder.name === "JuriBrief" ? "Watch JuriBrief demo" : activeProjectFolder.name === "Suplai" ? "Watch Suplai demo" : "Video link not added yet"}
+                    onClick={() => window.open(activeProjectFolder.name === "JuriBrief" ? "https://youtu.be/mgFznzZRvkA" : "https://youtu.be/9WQxe0l1aWE", "_blank", "noopener,noreferrer")}
                   >
                     <span className="project-option-icon"><img src="/images/demo.png" alt="" /></span>
                     <span>Video</span>
@@ -227,8 +227,8 @@ export default function App() {
                     className={`project-shortcut ${activeProjectFolder.name === "JuriBrief" ? "" : "project-option-disabled"}`}
                     type="button"
                     disabled={activeProjectFolder.name !== "JuriBrief"}
-                    title={activeProjectFolder.name === "JuriBrief" ? "Open JuriBrief repository" : "Repository link not added yet"}
-                    onClick={() => window.open("https://github.com/AVINASHTIWARI14/JURIbrief", "_blank", "noopener,noreferrer")}
+                    title={activeProjectFolder.name === "JuriBrief" ? "Open JuriBrief repository" : activeProjectFolder.name === "Suplai" ? "Open Suplai repository" : "Repository link not added yet"}
+                    onClick={() => window.open(activeProjectFolder.name === "JuriBrief" ? "https://github.com/AVINASHTIWARI14/JURIbrief" : "https://github.com/AVINASHTIWARI14/suplAI", "_blank", "noopener,noreferrer")}
                   >
                     <span className="project-option-icon"><img src="/images/repo.png" alt="" /></span>
                     <span>Repository</span>
