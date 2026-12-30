@@ -24,9 +24,8 @@ export function Hero() {
             target="_blank"
             rel="noreferrer"
             aria-label="View resume"
-            className="relative mx-[0.005em] inline-flex h-[0.88em] w-[0.12em] translate-y-[0.02em] items-center justify-center overflow-hidden border border-[#F5C542] bg-[#F5C542] align-baseline font-sans text-[0.035em] font-black leading-none text-[#080B12] shadow-[2px_2px_0_#080808] transition-colors hover:bg-[#ffe17a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5C542]"
-            style={{ writingMode: "vertical-rl", textOrientation: "upright" }}
-          >RESUME</a></span>
+            className="relative mx-[0.015em] inline-flex h-[0.88em] w-[0.27em] translate-y-[0.02em] flex-col items-center justify-start gap-[0.025em] align-baseline font-sans leading-none text-[#080B12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5C542]"
+          ><span aria-hidden="true" className="h-[0.11em] w-[0.11em] shrink-0 rounded-full bg-[#F5C542]" /><span className="flex h-[0.68em] w-full items-center justify-center overflow-hidden border border-[#F5C542] bg-[#F5C542] text-[0.075em] font-black shadow-[2px_2px_0_#080808] transition-colors hover:bg-[#ffe17a]" style={{ writingMode: "vertical-rl", textOrientation: "upright" }}>RESUME</span></a></span>
         </h1>
 
         <div className="relative z-0 flex w-full max-w-none flex-col gap-10 text-left text-[clamp(1.25rem,2.1vw,1.8rem)] leading-[1.55] text-white">
