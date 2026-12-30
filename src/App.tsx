@@ -43,9 +43,9 @@ export function App() {
       >
         Skip to content
       </a>
-      <Nav />
       <main>
         <Hero />
+        <Nav />
         <About />
         <Work />
         <Dsa />
