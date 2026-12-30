@@ -1,87 +1,104 @@
-import { useEffect, useState, type PointerEvent } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowDown } from "lucide-react";
 
 export function Hero() {
-  const [spotlight, setSpotlight] = useState<{ x: number; y: number } | null>(null);
-  const [flickeringLetters, setFlickeringLetters] = useState<number[]>([]);
-
-  useEffect(() => {
-    let nextTimer = 0;
-    let clearTimer = 0;
-    let cancelled = false;
-    const flickerRandomLetters = () => {
-      if (cancelled) return;
-      const count = 1 + Math.floor(Math.random() * 4);
-      const picked = new Set<number>();
-      while (picked.size < count) picked.add(Math.floor(Math.random() * 13));
-      setFlickeringLetters([...picked]);
-      clearTimer = window.setTimeout(() => setFlickeringLetters([]), 110 + Math.random() * 170);
-      nextTimer = window.setTimeout(flickerRandomLetters, 280 + Math.random() * 1250);
-    };
-    nextTimer = window.setTimeout(flickerRandomLetters, 500);
-    return () => { cancelled = true; window.clearTimeout(nextTimer); window.clearTimeout(clearTimer); };
-  }, []);
-
-  const updateSpotlight = (event: PointerEvent<HTMLElement>) => {
-    const bounds = event.currentTarget.getBoundingClientRect();
-    setSpotlight({ x: event.clientX - bounds.left, y: event.clientY - bounds.top });
-  };
+  const reduce = useReducedMotion();
 
   return (
-    <section
-      id="top"
-      onPointerDown={updateSpotlight}
-      onPointerMove={updateSpotlight}
-      onPointerLeave={(event) => {
-        if (event.pointerType !== "touch") setSpotlight(null);
-      }}
-      className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#0a0a0a] px-5 pb-20 pt-28 text-white sm:px-8 sm:py-24"
-    >
-      <style>{`@keyframes hero-letter-flicker { 0%, 100% { opacity: 1; filter: brightness(1); } 35% { opacity: 0.58; filter: brightness(0.72); } 65% { opacity: 1; filter: brightness(1.18); } } .hero-letter-flicker { animation: hero-letter-flicker 220ms ease-in-out; } @media (prefers-reduced-motion: reduce) { .hero-letter-flicker { animation: none; } }`}</style>
-      <div className="mx-auto grid w-full max-w-[90rem] min-w-0 grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
-        <h1 className="relative z-20 translate-y-0 font-[Anton_SC] text-left text-[clamp(3rem,14vw,10.5rem)] leading-[0.88] tracking-tight text-white sm:-translate-y-[192px] sm:text-[clamp(4.5rem,12vw,10.5rem)]">
-          <span className="sr-only">Avinash Tiwari</span>
-          <span aria-hidden="true" className="block overflow-hidden pb-[0.12em] text-[#ff1f1f] drop-shadow-[0_0_14px_rgba(255,31,31,0.48)] drop-shadow-[0_0_28px_rgba(255,31,31,0.22)]">
-            {"Avinash".split("").map((letter, index) => <span key={`a-${index}`} className={`inline-block ${flickeringLetters.includes(index) ? "hero-letter-flicker" : ""}`}>{letter}</span>)}
-          </span>
-          <span aria-hidden="true" className="block overflow-hidden pb-[0.12em] text-[#ff1f1f] drop-shadow-[0_0_14px_rgba(255,31,31,0.48)] drop-shadow-[0_0_28px_rgba(255,31,31,0.22)]">
-            {"Tiwari".split("").map((letter, index) => <span key={`t-${index}`} className={`inline-block ${flickeringLetters.includes(index + 7) ? "hero-letter-flicker" : ""}`}>{letter}</span>)}
-          </span>
-        </h1>
-
-        <div className="relative z-0 flex w-full min-w-0 max-w-none flex-col gap-7 break-words text-left text-[clamp(1rem,4vw,1.8rem)] leading-[1.5] text-white sm:gap-10 sm:text-[clamp(1.25rem,2.1vw,1.8rem)]">
-          <p>
-            <span className="block ml-0">Hey, I’m Avinash, a final-year B.Tech student</span>
-            <span className="block ml-10 sm:ml-16">specializing in Computer Science and AI/ML.</span>
-            <span className="block ml-3 sm:ml-5">I enjoy problem-solving, working with data</span>
-            <span className="block ml-16 sm:ml-24">structures and algorithms, and turning ideas</span>
-            <span className="block ml-6 sm:ml-10">into practical, polished applications that are ready to use.</span>
-          </p>
-          <p>
-            <span className="block ml-14 sm:ml-20">My interests lie at the intersection of</span>
-            <span className="block ml-0">software development and artificial intelligence,</span>
-            <span className="block ml-20 sm:ml-28">where I explore how intelligent systems can make</span>
-            <span className="block ml-5 sm:ml-8">applications more useful, efficient, and intuitive.</span>
-            <span className="block ml-16 sm:ml-24">I like understanding how things work under the hood</span>
-            <span className="block ml-3 sm:ml-5">and experimenting with new technologies.</span>
-          </p>
-          <p>
-            <span className="block ml-4 sm:ml-6">For me, a project should be more than functional:</span>
-            <span className="block ml-20 sm:ml-28">it should deliver a thoughtful user experience.</span>
-            <span className="block ml-0">I’m always learning, building, and looking for</span>
-            <span className="block ml-12 sm:ml-18">better ways to solve problems.</span>
-          </p>
-        </div>
-      </div>
-
+    <section id="top" className="relative flex min-h-[100svh] items-center overflow-hidden px-5 pt-28 pb-16 sm:px-8">
+      <motion.svg
+        className="pointer-events-none absolute inset-0 h-full w-full"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <defs>
+          <pattern id="hero-dot-matrix" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.25" fill="#222222" />
+          </pattern>
+          <radialGradient id="hero-dot-fade">
+            <stop offset="0%" stopColor="white" stopOpacity="0.95" />
+            <stop offset="58%" stopColor="white" stopOpacity="0.72" />
+            <stop offset="100%" stopColor="white" stopOpacity="0.18" />
+          </radialGradient>
+          <linearGradient id="hero-dot-bottom-overlay" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="white" stopOpacity="0" />
+            <stop offset="22%" stopColor="white" stopOpacity="0.03" />
+            <stop offset="42%" stopColor="white" stopOpacity="0.22" />
+            <stop offset="62%" stopColor="white" stopOpacity="0.58" />
+            <stop offset="82%" stopColor="white" stopOpacity="0.88" />
+            <stop offset="100%" stopColor="white" stopOpacity="1" />
+          </linearGradient>
+          <mask id="hero-dot-mask">
+            <rect width="1440" height="900" fill="url(#hero-dot-fade)" />
+          </mask>
+        </defs>
+        <rect width="1440" height="900" fill="url(#hero-dot-matrix)" mask="url(#hero-dot-mask)" />
+        <motion.rect
+          width="1440"
+          height="900"
+          fill="url(#hero-dot-matrix)"
+          opacity="0.34"
+          style={{ transformOrigin: "center" }}
+          animate={reduce ? undefined : {
+            x: [0, -28, 0],
+            y: [0, 18, 0],
+            scale: [1, 1.035, 1],
+            opacity: [0.28, 0.48, 0.28],
+          }}
+          transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.rect
+          width="1440"
+          height="900"
+          fill="url(#hero-dot-matrix)"
+          opacity="0.2"
+          animate={reduce ? undefined : { x: [0, 24, 0], y: [0, -18, 0], opacity: [0.12, 0.28, 0.12] }}
+          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <rect x="0" y="300" width="1440" height="600" fill="url(#hero-dot-bottom-overlay)" />
+      </motion.svg>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-56"
         style={{
-          background: spotlight
-            ? `radial-gradient(circle 250px at ${spotlight.x}px ${spotlight.y}px, rgba(245,197,66,0.16) 0%, rgba(245,197,66,0.08) 34%, transparent 58%, rgba(10,10,10,0.55) 72%, #0a0a0a 100%)`
-            : "#0a0a0a",
+          background: "linear-gradient(to bottom, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 45%) 45%, #ffffff 100%)",
         }}
       />
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1]"
+        style={{
+          background: "linear-gradient(125deg, #a0a0a0 0%, #ffffff 32%, #b0b0b0 58%, #ffffff 82%, #a0a0a0 100%)",
+          backgroundSize: "300% 300%",
+        }}
+        animate={reduce ? { opacity: 0.72 } : {
+          backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+          opacity: [0.62, 0.88, 0.62],
+        }}
+        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+      />
+
+      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-8">
+        <div className="relative z-10 min-w-0">
+          <h1 className="font-[Anton_SC] text-left text-[clamp(4.5rem,13.5vw,10.5rem)] leading-[0.95] tracking-tight">
+            <span className="sr-only">Avinash Tiwari</span>
+            <span aria-hidden="true" className="block overflow-hidden pb-[0.12em]">
+              <motion.span className="block" initial={reduce ? false : { y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}>
+                Avinash
+              </motion.span>
+            </span>
+            <span className="block overflow-hidden pb-[0.12em]">
+              <motion.span className="block" initial={reduce ? false : { y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}>
+                <em className="text-gradient not-italic">Tiwari</em>
+              </motion.span>
+            </span>
+          </h1>
+        </div>
+
+      </div>
+
+
     </section>
   );
 }
