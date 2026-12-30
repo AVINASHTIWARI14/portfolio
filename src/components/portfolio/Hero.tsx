@@ -52,7 +52,7 @@ export function Hero() {
         className="pointer-events-none absolute inset-0 z-10"
         style={{
           background: spotlight
-            ? `radial-gradient(circle 250px at ${spotlight.x}px ${spotlight.y}px, transparent 0%, transparent 48%, rgba(10,10,10,0.55) 72%, #0a0a0a 100%)`
+            ? `radial-gradient(circle 250px at ${spotlight.x}px ${spotlight.y}px, rgba(245,197,66,0.16) 0%, rgba(245,197,66,0.08) 34%, transparent 58%, rgba(10,10,10,0.55) 72%, #0a0a0a 100%)`
             : "#0a0a0a",
         }}
       />
