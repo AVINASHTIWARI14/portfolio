@@ -88,7 +88,7 @@
   * { border-color: var(--color-border); }
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
   body {
-    background-color: var(--color-background);
+    background-color: #ffffff;
     color: var(--color-foreground);
     font-family: var(--font-sans);
     overflow-x: hidden;
@@ -198,6 +198,7 @@ a:not(.brutalist-button):hover {
   transition: transform .3s cubic-bezier(.25,.8,.25,1), box-shadow .3s cubic-bezier(.25,.8,.25,1), background-color .3s, color .3s, outline-color .3s;
 }
 .brutalist-button-live { background: #fde047; color: #080808; }
+.brutalist-button-contact { outline-color: #080808; }
 .brutalist-button-video { background: #f87171; color: #080808; }
 .brutalist-button-repo { background: #4ade80; color: #080808; }
 .brutalist-button::before {
@@ -239,9 +240,13 @@ a:not(.brutalist-button):hover {
   transition: color .3s;
 }
  .brutalist-button:hover .brutalist-button-text { transform: none; }
-.brutalist-button-arrow { position: relative; z-index: 2; right: auto; width: 15px; height: 15px; flex-shrink: 0; }
+.brutalist-button-arrow { display: inline-flex; position: relative; z-index: 2; right: auto; width: 15px; height: 15px; flex: 0 0 15px; align-items: center; justify-content: center; line-height: 1; vertical-align: middle; }
 .brutalist-button-disabled { opacity: .45; cursor: not-allowed; }
 .brutalist-button-disabled .brutalist-button-arrow { display: none; }
+@media (max-width: 639px) {
+  .brutalist-button { height: 56px; padding: 0 8px; gap: 5px; }
+  .brutalist-button-text { font-size: 13px; letter-spacing: 0; }
+}
 
 @media (max-width: 639px) {
   .brutalist-button { height: 56px; padding: 0 8px; gap: 5px; }
@@ -332,7 +337,7 @@ header button {
   box-sizing: border-box;
   padding: 5px;
   border: 2px solid #080808;
-  background: #fff;
+  background: #b3b3b3;
   box-shadow: 4px 4px 0 #080808;
   object-fit: contain;
   backface-visibility: hidden;
@@ -360,40 +365,53 @@ header button {
 }
 
 
-/* Custom dog-bone cursor on desktop and laptop pointers. */
-@media (pointer: fine) {
-  html,
-  body,
-  body * {
-    cursor: none !important;
-  }
-
-  .bone-cursor {
-    position: fixed;
-    z-index: 9999;
-    width: 52px;
-    height: 30px;
-    pointer-events: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: opacity 100ms ease, transform 90ms ease-out;
-    image-rendering: pixelated;
-    filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.22));
-    will-change: left, top, transform;
-  }
-}
-
-@media (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .bone-cursor {
-    display: none;
-  }
-}
-
 /* Global proportional neo-brutalist type treatment. The em-based hard offset scales with each text size. */
 body :where(h1, h2, h3, h4, h5, h6, p, a, button, li, label, span, strong, b, em, small, blockquote, figcaption, dt, dd, th, td, code) {
   text-shadow: 0.035em 0.035em 0 #b8b8b8;
 }
 body :where(h1, h2, h3, h4, h5, h6) {
   text-shadow: 0.045em 0.045em 0 #a3a3a3;
+}
+
+
+/* Keep the LeetCode profile label black despite the shared navbar hover styles. */
+.leetcode-profile-button:hover,
+.leetcode-profile-button:focus-visible,
+.leetcode-profile-button:hover .brutalist-button-text,
+.leetcode-profile-button:focus-visible .brutalist-button-text,
+.leetcode-profile-button:hover .brutalist-button-arrow,
+.leetcode-profile-button:focus-visible .brutalist-button-arrow {
+  color: #080808 !important;
+}
+.leetcode-profile-button:hover,
+.leetcode-profile-button:focus-visible {
+  background-color: #ffd400 !important;
+}
+
+/* Explicitly force the Tools / Skills grid cards to stay white. */
+#skills .tools-skill-card,
+#skills .tools-skill-card:hover {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+}
+
+
+/* Keep the floating sound toggle anchored to the viewport; the shared button base sets position: relative. */
+.mute-toggle-button {
+  position: fixed !important;
+  right: 1.25rem !important;
+  bottom: 1.25rem !important;
+  left: auto !important;
+  top: auto !important;
+  width: 56px !important;
+  height: 56px !important;
+  z-index: 70 !important;
+}
+@media (min-width: 640px) {
+  .mute-toggle-button {
+    right: 1.5rem !important;
+    bottom: 1.5rem !important;
+    width: 64px !important;
+    height: 64px !important;
+  }
 }

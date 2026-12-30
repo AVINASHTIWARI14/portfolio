@@ -1,12 +1,11 @@
 import { useEffect } from "react";
 import { Nav } from "@/components/portfolio/Nav";
+import { CursorPet } from "@/components/portfolio/CursorPet";
 import { Hero } from "@/components/portfolio/Hero";
 import { Work } from "@/components/portfolio/Work";
 import { Dsa } from "@/components/portfolio/Dsa";
 import { About, Skills } from "@/components/portfolio/About";
 import { Contact, Footer } from "@/components/portfolio/Contact";
-import { CursorPet } from "@/components/portfolio/CursorPet";
-import { BoneCursor } from "@/components/portfolio/BoneCursor";
 import { playClickSound, playHoverSound } from "@/lib/ui-sounds";
 
 export function App() {
@@ -37,7 +36,8 @@ export function App() {
   }, []);
 
   return (
-    <div className="bg-noise relative">
+    <div className="bg-noise relative isolate min-h-screen">
+      <div className="relative z-10">
       <a
         href="#work"
         className="sr-only z-[80] rounded bg-lime px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
@@ -45,17 +45,17 @@ export function App() {
         Skip to content
       </a>
       <CursorPet />
-      <BoneCursor />
       <Nav />
       <main>
         <Hero />
+        <About />
         <Work />
         <Dsa />
-        <About />
         <Skills />
         <Contact />
       </main>
       <Footer />
+      </div>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { InteractiveDotField } from "./InteractiveDotField";
 import type { FormEvent } from "react";
 import emailjs from "@emailjs/browser";
 import { ArrowUpRight, LoaderCircle } from "lucide-react";
@@ -50,52 +51,11 @@ export function Contact() {
 
   return (
     <section id="contact" className="relative overflow-hidden border-t border-border py-24 md:py-36">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-40"
-        style={{
-          background: "linear-gradient(to bottom, #ffffff 0%, rgb(255 255 255 / 92%) 18%, rgb(255 255 255 / 65%) 42%, rgb(255 255 255 / 28%) 72%, rgb(255 255 255 / 0%) 100%)",
-        }}
-      />
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          background: "linear-gradient(125deg, #a0a0a0 0%, #ffffff 32%, #b0b0b0 58%, #ffffff 82%, #a0a0a0 100%)",
-          backgroundSize: "300% 300%",
-        }}
-        animate={{
-          backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
-          opacity: [0.62, 0.88, 0.62],
-        }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage: "radial-gradient(circle, #222 1.2px, transparent 1.45px)",
-          backgroundSize: "24px 24px",
-          maskImage: "linear-gradient(to bottom, transparent 0%, transparent 4%, black 34%, black 100%)",
-          WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, transparent 4%, black 34%, black 100%)",
-          opacity: 0.7,
-        }}
-        animate={{ backgroundPosition: ["0px 0px", "-28px 18px", "0px 0px"] }}
-        transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage: "radial-gradient(circle, #222 1.2px, transparent 1.45px)",
-          backgroundSize: "24px 24px",
-          maskImage: "linear-gradient(to bottom, transparent 0%, transparent 4%, black 34%, black 100%)",
-          WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, transparent 4%, black 34%, black 100%)",
-          opacity: 0.2,
-        }}
-        animate={{ backgroundPosition: ["0px 0px", "24px -18px", "0px 0px"] }}
-        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-      />
+      <InteractiveDotField variant="contact" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-40" style={{ background: "linear-gradient(to bottom, #ffffff 0%, rgb(255 255 255 / 92%) 18%, rgb(255 255 255 / 65%) 42%, rgb(255 255 255 / 28%) 72%, rgb(255 255 255 / 0%) 100%)" }} />
+      <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0" style={{ background: "linear-gradient(125deg, #a0a0a0 0%, #ffffff 32%, #b0b0b0 58%, #ffffff 82%, #a0a0a0 100%)", backgroundSize: "300% 300%" }} animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"], opacity: [0.62, 0.88, 0.62] }} transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }} />
+      <style>{`.contact-bubble-cluster{position:absolute;z-index:1;left:3%;bottom:7%;width:190px;height:200px;transform:scale(2.5);transform-origin:left bottom;pointer-events:none;filter:saturate(1.15) brightness(1.08);opacity:.48}@media(max-width:640px){.contact-bubble-cluster{left:-35px;bottom:5%;transform:scale(1.35);opacity:.32}}`}</style>
+      <div className="contact-bubble-cluster" aria-hidden="true">{Array.from({length:5}, (_, index) => <div className={"hero-bubble hero-bubble-" + (index + 1)} key={index}><span/><span/><span/><span/><span/></div>)}</div>
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
           <h2 className="font-display text-[clamp(3rem,10vw,8rem)] leading-[0.9] tracking-tight">
@@ -103,20 +63,20 @@ export function Contact() {
           </h2>
         </Reveal>
         <Reveal delay={0.1} className="mx-auto mt-10 max-w-3xl">
-          <form onSubmit={sendMessage} className="space-y-6 border-2 border-foreground bg-card p-6 shadow-[6px_6px_0_var(--foreground)] sm:p-8 md:p-10">
+          <form onSubmit={sendMessage} className="space-y-6 border-2 border-foreground bg-white p-6 shadow-[6px_6px_0_var(--foreground)] sm:p-8 md:p-10">
             <div className="grid gap-6 sm:grid-cols-2">
               <label className="block">
                 <span className="mb-2 block font-mono text-xs uppercase tracking-widest text-muted-foreground">Your name</span>
-                <input required autoComplete="name" maxLength={100} value={name} onChange={(event) => { setName(event.target.value); setStatus("idle"); }} placeholder="Name" className="h-12 w-full border-2 border-foreground bg-background px-4 outline-none transition-shadow focus:shadow-[3px_3px_0_var(--foreground)]" />
+                <input required autoComplete="name" maxLength={100} value={name} onChange={(event) => { setName(event.target.value); setStatus("idle"); }} placeholder="Name" className="h-12 w-full border-2 border-foreground bg-white px-4 text-black placeholder:text-neutral-500 outline-none transition-shadow focus:shadow-[3px_3px_0_var(--foreground)]" />
               </label>
               <label className="block">
                 <span className="mb-2 block font-mono text-xs uppercase tracking-widest text-muted-foreground">Your email</span>
-                <input required type="email" autoComplete="email" maxLength={254} value={email} onChange={(event) => { setEmail(event.target.value); setStatus("idle"); }} placeholder="you@example.com" className="h-12 w-full border-2 border-foreground bg-background px-4 outline-none transition-shadow focus:shadow-[3px_3px_0_var(--foreground)]" />
+                <input required type="email" autoComplete="email" maxLength={254} value={email} onChange={(event) => { setEmail(event.target.value); setStatus("idle"); }} placeholder="you@example.com" className="h-12 w-full border-2 border-foreground bg-white px-4 text-black placeholder:text-neutral-500 outline-none transition-shadow focus:shadow-[3px_3px_0_var(--foreground)]" />
               </label>
             </div>
             <label className="block">
               <span className="mb-2 block font-mono text-xs uppercase tracking-widest text-muted-foreground">Message</span>
-              <textarea required rows={5} maxLength={5000} value={message} onChange={(event) => { setMessage(event.target.value); setStatus("idle"); }} placeholder="Tell me what you have in mind..." className="w-full resize-y border-2 border-foreground bg-background p-4 outline-none transition-shadow focus:shadow-[3px_3px_0_var(--foreground)]" />
+              <textarea required rows={5} maxLength={5000} value={message} onChange={(event) => { setMessage(event.target.value); setStatus("idle"); }} placeholder="Tell me what you have in mind..." className="w-full resize-y border-2 border-foreground bg-white p-4 text-black placeholder:text-neutral-500 outline-none transition-shadow focus:shadow-[3px_3px_0_var(--foreground)]" />
             </label>
             <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
               <button type="submit" disabled={status === "sending"} className="brutalist-button brutalist-button-live brutalist-button-contact disabled:cursor-wait disabled:opacity-60">

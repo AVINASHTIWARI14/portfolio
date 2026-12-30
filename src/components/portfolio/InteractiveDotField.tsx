@@ -4,11 +4,11 @@ type InteractiveDotFieldProps = {
   variant: "hero" | "contact";
 };
 
-type BatPosition = { x: number; y: number };
+type DogPosition = { x: number; y: number };
 
 export function InteractiveDotField({ variant }: InteractiveDotFieldProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const batRef = useRef<BatPosition>({ x: -1000, y: -1000 });
+  const dogRef = useRef<DogPosition>({ x: -1000, y: -1000 });
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -32,16 +32,16 @@ export function InteractiveDotField({ variant }: InteractiveDotFieldProps) {
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const onBatMove = (event: Event) => {
-      const customEvent = event as CustomEvent<BatPosition>;
-      if (customEvent.detail) batRef.current = customEvent.detail;
+    const onDogMove = (event: Event) => {
+      const customEvent = event as CustomEvent<DogPosition>;
+      if (customEvent.detail) dogRef.current = customEvent.detail;
     };
 
     const draw = (timestamp = 0) => {
       context.clearRect(0, 0, width, height);
       const bounds = canvas.getBoundingClientRect();
-      const dogX = batRef.current.x - bounds.left;
-      const dogY = batRef.current.y - bounds.top;
+      const dogX = dogRef.current.x - bounds.left;
+      const dogY = dogRef.current.y - bounds.top;
       const influenceRadius = 88;
 
       for (let y = spacing / 2; y < height + spacing; y += spacing) {
@@ -81,14 +81,14 @@ export function InteractiveDotField({ variant }: InteractiveDotFieldProps) {
     resize();
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
-    window.addEventListener("bat-position", onBatMove as EventListener);
+    window.addEventListener("dog-position", onDogMove as EventListener);
     window.addEventListener("resize", resize);
     frame = window.requestAnimationFrame(draw);
 
     return () => {
       window.cancelAnimationFrame(frame);
       observer.disconnect();
-      window.removeEventListener("bat-position", onBatMove as EventListener);
+      window.removeEventListener("dog-position", onDogMove as EventListener);
       window.removeEventListener("resize", resize);
     };
   }, [variant]);

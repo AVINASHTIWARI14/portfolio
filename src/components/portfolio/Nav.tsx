@@ -29,7 +29,7 @@ export function Nav() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <motion.div style={{ scaleX, backgroundColor: "#FFD400" }} className="h-0.5 origin-left" aria-hidden />
+      <motion.div style={{ scaleX, backgroundColor: "#080808" }} className="h-1 origin-left" aria-hidden />
       <div className="mx-auto mt-3 max-w-6xl px-3 sm:px-6">
         <nav
           aria-label="Primary"
@@ -65,7 +65,7 @@ export function Nav() {
         }}
         aria-label={muted ? "Unmute interface sounds" : "Mute interface sounds"}
         aria-pressed={muted}
-        className={cn("fixed bottom-5 right-5 z-[70] inline-flex items-center justify-center border-[3px] border-black p-3 text-black shadow-[5px_5px_0_#080808] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_#080808] active:translate-x-1 active:translate-y-1 active:shadow-none sm:bottom-6 sm:right-6 sm:p-3.5", muted ? "bg-red-500" : "bg-green-500")}
+        className="mute-toggle-button brutalist-button brutalist-button-contact fixed bottom-5 right-5 z-[70] !h-14 !w-14 !min-w-0 !p-3 text-black sm:bottom-6 sm:right-6 sm:!h-16 sm:!w-16 sm:!p-3.5" style={{ width: "56px", height: "56px", outlineColor: "#080808", backgroundColor: muted ? "#f87171" : "#4ade80" }}
       >
         {muted ? <VolumeX size={18} strokeWidth={2.5} /> : <Volume2 size={18} strokeWidth={2.5} />}
       </button>

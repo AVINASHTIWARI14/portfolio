@@ -31,39 +31,56 @@ const skillColors: Record<string, { bg: string; fg: string }> = {
 export function About() {
   return (
     <section id="about" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 md:py-32">
-      <div className="mt-0 flex flex-col gap-10">
-<Reveal delay={0.1}>
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-            <h3 className="text-2xl text-foreground">Achievements &amp; Certifications</h3>
+      <div className="[&>div]:mb-0">
+        <SectionHeading index="03" eyebrow="About" title={<>Me.</>} />
+      </div>
+      <div className="mt-0 grid items-start gap-10 lg:-mt-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+        <Reveal className="flex h-full flex-col justify-center space-y-5 text-justify text-base leading-8 text-muted-foreground sm:text-lg">
+          <p>
+            Hey, I’m Avinash, a final-year B.Tech student specializing in Computer Science and AI/ML. I enjoy problem-solving, working with data structures and algorithms, and turning ideas into practical, polished applications that are ready to use.
+          </p>
+          <p>
+            My interests lie at the intersection of software development and artificial intelligence, where I explore how intelligent systems can make applications more useful, efficient, and intuitive. I like understanding how things work under the hood and experimenting with new technologies.
+          </p>
+          <p>
+            For me, a project should be more than functional: it should deliver a thoughtful user experience. I’m always learning, building, and looking for better ways to solve problems.
+          </p>
+          <div className="pt-2">
+            <a href="https://drive.google.com/file/d/1R9Rr9cEPdTNz8gmJvbU2wWPrsX_K0UDe/view?usp=drivesdk" target="_blank" rel="noreferrer" className="brutalist-button brutalist-button-live brutalist-button-contact group relative isolate !h-12 !w-auto items-center gap-2.5 border-[3px] border-black px-4 py-2.5 font-sans text-sm font-medium normal-case tracking-[0.015em] text-black [text-shadow:none]" style={{ width: "fit-content", height: "48px", outlineColor: "#080808" }}>
+              <span className="brutalist-button-text">View Resume</span>
+              <span aria-hidden="true" className="brutalist-button-arrow">↗</span>
+            </a>
           </div>
-          <div className="grid items-start gap-10 pt-4 sm:grid-cols-2 lg:gap-12">
-              <article className="relative mx-auto w-full max-w-[330px] border-[3px] border-black bg-white p-2 shadow-[6px_6px_0_#000] transition-transform duration-200 hover:-translate-y-1 hover:shadow-[8px_8px_0_#000]">
-                <div className="flex min-h-[360px] items-center justify-center overflow-hidden bg-white">
-                  <img src="/images/tcs-ion-nqt-scorecard.png" alt="TCS iON NQT IT scorecard" loading="lazy" className="block h-auto max-h-[440px] w-full object-contain" />
+        </Reveal>
+
+        <Reveal delay={0.1}>
+          <h3 className="mb-4 text-2xl text-foreground" >Achievements &amp; Certifications</h3>
+          <div className="relative flex h-[620px] min-w-0 flex-col border-2 border-black bg-white p-3 text-black shadow-[8px_8px_0_#000] sm:h-[680px] sm:p-4">
+            <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-auto [scrollbar-color:#111_#eee] [scrollbar-width:thin]">
+              <article className="border-2 border-black bg-white">
+                <div className="w-full overflow-hidden bg-white">
+                  <img src="/images/tcs-ion-nqt-scorecard.png" alt="TCS iON NQT IT scorecard" loading="lazy" className="block h-auto w-full object-contain" />
                 </div>
-                <p className="border-t-2 border-black px-2 pb-1 pt-3 font-mono text-xs font-bold uppercase tracking-wide">01 — TCS iON NQT IT</p>
               </article>
-              <article className="relative border-[3px] border-black bg-white p-2 shadow-[6px_6px_0_#000] transition-transform duration-200 hover:-translate-y-1 hover:shadow-[8px_8px_0_#000]">
-                <div className="flex min-h-[230px] items-center justify-center overflow-hidden bg-white">
-                  <img src="/images/adobe-hackathon.png" alt="Adobe University Hackathon certificate" loading="lazy" className="block h-auto max-h-[320px] w-full object-contain" />
+              <article className="border-2 border-black bg-white">
+                <div className="h-[250px] w-full overflow-hidden bg-white sm:h-[275px]">
+                  <img src="/images/adobe-hackathon.png" alt="Adobe University Hackathon certificate" loading="lazy" className="block h-full w-full object-fill" />
                 </div>
-                <p className="border-t-2 border-black px-2 pb-1 pt-3 font-mono text-xs font-bold uppercase tracking-wide">02 — Adobe University Hackathon</p>
-                <p className="px-2 pb-2 text-sm leading-relaxed">Participated in Adobe’s University Hackathon.</p>
+                <p className="border-t-2 border-black px-3 py-3 text-sm font-medium leading-relaxed">Participated in Adobe’s University Hackathon.</p>
               </article>
-              <article className="relative border-[3px] border-black bg-white p-2 shadow-[6px_6px_0_#000] transition-transform duration-200 hover:-translate-y-1 hover:shadow-[8px_8px_0_#000]">
-                <div className="flex min-h-[230px] items-center justify-center overflow-hidden bg-white">
-                  <img src="/images/hackindia-spark.png" alt="HackIndia Spark 4 certificate" loading="lazy" className="block h-auto max-h-[320px] w-full object-contain" />
+              <article className="border-2 border-black bg-white">
+                <div className="h-[250px] w-full overflow-hidden bg-white sm:h-[275px]">
+                  <img src="/images/hackindia-spark.png" alt="HackIndia Spark 4 certificate" loading="lazy" className="block h-full w-full object-fill" />
                 </div>
-                <p className="border-t-2 border-black px-2 pb-1 pt-3 font-mono text-xs font-bold uppercase tracking-wide">03 — HackIndia Spark 4</p>
-                <p className="px-2 pb-2 text-sm leading-relaxed">Reached the pre-finals — East NCR Growth Region.</p>
+                <p className="border-t-2 border-black px-3 py-3 text-sm font-medium leading-relaxed">Reached the pre-finals of HackIndia Spark 4 — East NCR Growth Region.</p>
               </article>
-              <article className="relative border-[3px] border-black bg-white p-2 shadow-[6px_6px_0_#000] transition-transform duration-200 hover:-translate-y-1 hover:shadow-[8px_8px_0_#000]">
-                <div className="flex min-h-[230px] items-center justify-center overflow-hidden bg-white">
-                  <img src="/images/smart-india-hackathon.png" alt="Internal Smart India Hackathon 2024 certificate" loading="lazy" className="block h-auto max-h-[320px] w-full object-contain" />
+              <article className="border-2 border-black bg-white shadow-[4px_4px_0_#000]">
+                <div className="h-[250px] w-full overflow-hidden bg-white sm:h-[275px]">
+                  <img src="/images/smart-india-hackathon.png" alt="Internal Smart India Hackathon 2024 certificate" loading="lazy" className="block h-full w-full object-fill" />
                 </div>
-                <p className="border-t-2 border-black px-2 pb-1 pt-3 font-mono text-xs font-bold uppercase tracking-wide">04 — Smart India Hackathon</p>
-                <p className="px-2 pb-2 text-sm leading-relaxed">Led my team at the Internal Smart India Hackathon 2024.</p>
+                <p className="border-t-2 border-black px-3 py-3 text-sm font-medium leading-relaxed">Led my team at the Internal Smart India Hackathon 2024.</p>
               </article>
+            </div>
           </div>
         </Reveal>
       </div>
