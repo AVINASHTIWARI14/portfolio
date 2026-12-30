@@ -19,14 +19,14 @@ export function Hero() {
         <h1 className="relative z-20 -translate-y-[160px] sm:-translate-y-[192px] font-[Anton_SC] text-left text-[clamp(4.5rem,12vw,10.5rem)] leading-[0.88] tracking-tight text-white">
           <span className="sr-only">Avinash Tiwari</span>
           <span aria-hidden="true" className="block overflow-hidden pb-[0.12em]">Avinash</span>
-          <span aria-hidden="true" className="block overflow-hidden pb-[0.12em]">T<a
+          <span aria-hidden="true" className="block overflow-hidden pb-[0.12em]">Tiwar<a
             href="https://drive.google.com/file/d/1R9Rr9cEPdTNz8gmJvbU2wWPrsX_K0UDe/view?usp=drivesdk"
             target="_blank"
             rel="noreferrer"
             aria-label="View resume"
-            className="relative mx-[0.025em] inline-flex h-[0.88em] w-[0.3em] translate-y-[0.02em] items-center justify-center border-[2px] border-[#F5C542] bg-[#F5C542] align-baseline font-sans text-[0.105em] font-black leading-none text-[#080B12] shadow-[3px_3px_0_#080808] transition-transform hover:-translate-y-[0.02em] hover:bg-[#ffe17a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5C542]"
+            className="relative mx-[0.015em] inline-flex h-[0.88em] w-[0.24em] translate-y-[0.02em] items-center justify-center overflow-hidden border-[2px] border-[#F5C542] bg-[#F5C542] align-baseline font-sans text-[0.095em] font-black leading-none text-[#080B12] shadow-[3px_3px_0_#080808] transition-transform hover:-translate-y-[0.02em] hover:bg-[#ffe17a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5C542]"
             style={{ writingMode: "vertical-rl", textOrientation: "upright" }}
-          >RESUME</a>wari</span>
+          >RESUME</a></span>
         </h1>
 
         <div className="relative z-0 flex w-full max-w-none flex-col gap-10 text-left text-[clamp(1.25rem,2.1vw,1.8rem)] leading-[1.55] text-white">
