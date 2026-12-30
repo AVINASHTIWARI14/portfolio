@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useState, type PointerEvent } from "react";
 
 export function Hero() {
   const [spotlight, setSpotlight] = useState<{ x: number; y: number } | null>(null);
 
-  const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
+  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
     const bounds = event.currentTarget.getBoundingClientRect();
     setSpotlight({ x: event.clientX - bounds.left, y: event.clientY - bounds.top });
   };
@@ -15,7 +15,7 @@ export function Hero() {
       onPointerLeave={() => setSpotlight(null)}
       className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-black px-5 pb-16 pt-28 text-white sm:px-8"
     >
-      <div className="relative z-0 mx-auto grid w-full max-w-6xl gap-8">
+      <div className="relative mx-auto grid w-full max-w-6xl gap-8">
         <div className="relative flex min-w-0 flex-col items-start">
           <h1 className="relative z-20 font-[Anton_SC] text-left text-[clamp(4.5rem,13.5vw,10.5rem)] leading-[0.88] tracking-tight text-white">
             <span className="sr-only">Avinash Tiwari</span>
