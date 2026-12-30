@@ -18,8 +18,8 @@ export function Hero() {
       <div className="mx-auto grid w-full max-w-[90rem] grid-cols-1 items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
         <h1 className="relative z-20 -translate-y-[160px] sm:-translate-y-[192px] font-[Anton_SC] text-left text-[clamp(4.5rem,12vw,10.5rem)] leading-[0.88] tracking-tight text-white">
           <span className="sr-only">Avinash Tiwari</span>
-          <span aria-hidden="true" className="block overflow-hidden pb-[0.12em] text-[#ff1f1f] drop-shadow-[0_0_7px_rgba(255,31,31,0.48)] drop-shadow-[0_0_14px_rgba(255,31,31,0.22)]">Avinash</span>
-          <span aria-hidden="true" className="block overflow-hidden pb-[0.12em] text-[#ff1f1f] drop-shadow-[0_0_7px_rgba(255,31,31,0.48)] drop-shadow-[0_0_14px_rgba(255,31,31,0.22)]">Tiwari</span>
+          <span aria-hidden="true" className="block overflow-hidden pb-[0.12em] text-[#ff1f1f] drop-shadow-[0_0_14px_rgba(255,31,31,0.48)] drop-shadow-[0_0_28px_rgba(255,31,31,0.22)]">Avinash</span>
+          <span aria-hidden="true" className="block overflow-hidden pb-[0.12em] text-[#ff1f1f] drop-shadow-[0_0_14px_rgba(255,31,31,0.48)] drop-shadow-[0_0_28px_rgba(255,31,31,0.22)]">Tiwari</span>
         </h1>
 
         <div className="relative z-0 flex w-full max-w-none flex-col gap-10 text-left text-[clamp(1.25rem,2.1vw,1.8rem)] leading-[1.55] text-white">
