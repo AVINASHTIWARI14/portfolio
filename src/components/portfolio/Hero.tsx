@@ -24,7 +24,7 @@ export function Hero() {
             target="_blank"
             rel="noreferrer"
             aria-label="View resume"
-            className="relative mx-[0.015em] inline-flex h-[0.88em] w-[0.24em] translate-y-[0.02em] items-center justify-center overflow-hidden border-[2px] border-[#F5C542] bg-[#F5C542] align-baseline font-sans text-[0.095em] font-black leading-none text-[#080B12] shadow-[3px_3px_0_#080808] transition-transform hover:-translate-y-[0.02em] hover:bg-[#ffe17a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5C542]"
+            className="relative mx-[0.005em] inline-flex h-[0.88em] w-[0.12em] translate-y-[0.02em] items-center justify-center overflow-hidden border border-[#F5C542] bg-[#F5C542] align-baseline font-sans text-[0.035em] font-black leading-none text-[#080B12] shadow-[2px_2px_0_#080808] transition-colors hover:bg-[#ffe17a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5C542]"
             style={{ writingMode: "vertical-rl", textOrientation: "upright" }}
           >RESUME</a></span>
         </h1>
