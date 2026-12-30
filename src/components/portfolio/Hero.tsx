@@ -17,7 +17,17 @@ export function Hero() {
     >
       <div className="relative mx-auto grid w-full max-w-6xl gap-8">
         <div className="relative flex min-w-0 flex-col items-start">
-          <h1 className="relative z-20 font-[Anton_SC] text-left text-[clamp(4.5rem,13.5vw,10.5rem)] leading-[0.88] tracking-tight text-white">
+          <h1
+            className="relative z-20 font-[Anton_SC] text-left text-[clamp(4.5rem,13.5vw,10.5rem)] leading-[0.88] tracking-tight text-white"
+            style={{
+              maskImage: spotlight
+                ? `radial-gradient(circle 250px at ${spotlight.x}px ${spotlight.y}px, transparent 0%, transparent 42%, black 72%)`
+                : "none",
+              WebkitMaskImage: spotlight
+                ? `radial-gradient(circle 250px at ${spotlight.x}px ${spotlight.y}px, transparent 0%, transparent 42%, black 72%)`
+                : "none",
+            }}
+          >
             <span className="sr-only">Avinash Tiwari</span>
             <span aria-hidden="true" className="block overflow-hidden pb-[0.12em]">
               Avinash
@@ -27,7 +37,7 @@ export function Hero() {
             </span>
           </h1>
 
-          <div className="relative z-0 mt-8 max-w-4xl space-y-7 text-left text-[clamp(1.8rem,3.2vw,2.5rem)] leading-[1.45] text-white">
+          <div className="pointer-events-none absolute left-0 top-0 z-0 max-w-4xl space-y-7 text-left text-[clamp(1.8rem,3.2vw,2.5rem)] leading-[1.45] text-white">
             <p>
               Hey, I’m Avinash, a final-year B.Tech student specializing in Computer Science and AI/ML. I enjoy problem-solving, working with data structures and algorithms, and turning ideas into practical, polished applications that are ready to use.
             </p>
