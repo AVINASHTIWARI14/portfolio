@@ -22,15 +22,30 @@ export function Hero() {
           <span aria-hidden="true" className="block overflow-hidden pb-[0.12em]">Tiwari</span>
         </h1>
 
-        <div className="relative z-0 flex max-w-3xl flex-col gap-8 text-left text-[clamp(1.25rem,2.1vw,1.8rem)] leading-[1.45] text-white">
+        <div className="relative z-0 flex max-w-3xl flex-col gap-8 text-left text-[clamp(1.15rem,1.9vw,1.65rem)] leading-[1.4] text-white">
           <p>
-            Hey, I’m Avinash, a final-year B.Tech student specializing in Computer Science and AI/ML. I enjoy problem-solving, working with data structures and algorithms, and turning ideas into practical, polished applications that are ready to use.
+            <span className="block ml-0">Hey, I’m Avinash, a final-year B.Tech</span>
+            <span className="block ml-7 sm:ml-12">student specializing in Computer Science</span>
+            <span className="block ml-2 sm:ml-5">and AI/ML. I enjoy problem-solving,</span>
+            <span className="block ml-10 sm:ml-16">working with data structures and algorithms,</span>
+            <span className="block ml-4 sm:ml-8">and turning ideas into practical, polished</span>
+            <span className="block ml-14 sm:ml-20">applications that are ready to use.</span>
           </p>
           <p>
-            My interests lie at the intersection of software development and artificial intelligence, where I explore how intelligent systems can make applications more useful, efficient, and intuitive. I like understanding how things work under the hood and experimenting with new technologies.
+            <span className="block ml-8 sm:ml-14">My interests lie at the intersection of</span>
+            <span className="block ml-0">software development and artificial</span>
+            <span className="block ml-12 sm:ml-20">intelligence, where I explore how intelligent</span>
+            <span className="block ml-3 sm:ml-7">systems can make applications more useful,</span>
+            <span className="block ml-16 sm:ml-24">efficient, and intuitive. I like understanding</span>
+            <span className="block ml-6 sm:ml-10">how things work under the hood and</span>
+            <span className="block ml-11 sm:ml-16">experimenting with new technologies.</span>
           </p>
           <p>
-            For me, a project should be more than functional: it should deliver a thoughtful user experience. I’m always learning, building, and looking for better ways to solve problems.
+            <span className="block ml-2 sm:ml-5">For me, a project should be more than</span>
+            <span className="block ml-14 sm:ml-20">functional: it should deliver a thoughtful</span>
+            <span className="block ml-5 sm:ml-9">user experience. I’m always learning,</span>
+            <span className="block ml-10 sm:ml-16">building, and looking for better ways</span>
+            <span className="block ml-0">to solve problems.</span>
           </p>
         </div>
       </div>
