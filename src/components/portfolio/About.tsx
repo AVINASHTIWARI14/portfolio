@@ -58,13 +58,7 @@ export function About() {
             <h3 className="text-2xl text-foreground">Achievements &amp; Certifications</h3>
             <span className="border-2 border-black bg-[#d7ff3f] px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-black shadow-[3px_3px_0_#000]">04 / Highlights</span>
           </div>
-          <div className="relative border-[3px] border-black bg-[#f1eee5] p-4 text-black shadow-[10px_10px_0_#000] sm:p-7">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(#111 0.8px, transparent 0.8px)", backgroundSize: "14px 14px" }} />
-            <div className="relative mb-6 flex items-center justify-between border-b-[3px] border-black bg-[#d7ff3f] px-4 py-3">
-              <span className="font-mono text-xs font-bold uppercase tracking-[0.18em]">Selected work &amp; milestones</span>
-              <span className="font-mono text-xs font-bold">2024—26</span>
-            </div>
-            <div className="relative grid items-start gap-6 sm:grid-cols-2">
+          <div className="grid items-start gap-10 pt-4 sm:grid-cols-2 lg:gap-12">
               <article className="relative mx-auto w-full max-w-[330px] border-[3px] border-black bg-white p-2 shadow-[6px_6px_0_#000] transition-transform duration-200 hover:-translate-y-1 hover:shadow-[8px_8px_0_#000]">
                 <span aria-hidden="true" className="absolute -top-3 left-8 z-10 h-5 w-5 rounded-full border-2 border-black bg-[#ff6b4a] shadow-[2px_2px_0_#000]" />
                 <div className="flex min-h-[360px] items-center justify-center overflow-hidden bg-white">
@@ -96,11 +90,6 @@ export function About() {
                 <p className="border-t-2 border-black px-2 pb-1 pt-3 font-mono text-xs font-bold uppercase tracking-wide">04 — Smart India Hackathon</p>
                 <p className="px-2 pb-2 text-sm leading-relaxed">Led my team at the Internal Smart India Hackathon 2024.</p>
               </article>
-            </div>
-            <div className="relative mt-6 flex items-center justify-between border-t-[3px] border-black pt-3 font-mono text-[10px] font-bold uppercase tracking-[0.16em]">
-              <span>Proof of progress</span>
-              <span>Keep building. Keep moving.</span>
-            </div>
           </div>
         </Reveal>
       </div>
