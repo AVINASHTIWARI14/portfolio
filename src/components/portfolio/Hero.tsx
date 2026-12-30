@@ -1,18 +1,18 @@
-import { useState, type PointerEvent } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 
 export function Hero() {
-  const [spotlight, setSpotlight] = useState<{ x: number; y: number } | null>(null);
+  const [spotlight, setSpotlight] = useState<{ x: number; y: number } | null>(null);\n  const [titleSpotlight, setTitleSpotlight] = useState<{ x: number; y: number } | null>(null);\n  const titleRef = useRef<HTMLHeadingElement>(null);
 
   const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
     const bounds = event.currentTarget.getBoundingClientRect();
-    setSpotlight({ x: event.clientX - bounds.left, y: event.clientY - bounds.top });
+    setSpotlight({ x: event.clientX - bounds.left, y: event.clientY - bounds.top });\n    const titleBounds = titleRef.current?.getBoundingClientRect();\n    if (titleBounds) {\n      setTitleSpotlight({ x: event.clientX - titleBounds.left, y: event.clientY - titleBounds.top });\n    }
   };
 
   return (
     <section
       id="top"
       onPointerMove={handlePointerMove}
-      onPointerLeave={() => setSpotlight(null)}
+      onPointerLeave={() => { setSpotlight(null); setTitleSpotlight(null); }}
       className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-black px-5 pb-16 pt-28 text-white sm:px-8"
     >
       <div className="relative mx-auto grid w-full max-w-6xl gap-8">
