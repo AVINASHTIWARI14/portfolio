@@ -64,16 +64,16 @@ export function About() {
               <span className="font-mono text-xs font-bold uppercase tracking-[0.18em]">Selected work &amp; milestones</span>
               <span className="font-mono text-xs font-bold">2024—26</span>
             </div>
-            <div className="relative grid gap-6 sm:grid-cols-2">
-              <article className="relative border-[3px] border-black bg-white p-2 shadow-[6px_6px_0_#000] transition-transform duration-200 hover:-translate-y-1 hover:shadow-[8px_8px_0_#000]">
-                <span aria-hidden="true" className="absolute -top-3 left-1/2 z-10 h-5 w-5 -translate-x-1/2 rounded-full border-2 border-black bg-[#ff6b4a] shadow-[2px_2px_0_#000]" />
-                <div className="flex min-h-[230px] items-center justify-center overflow-hidden bg-white">
-                  <img src="/images/tcs-ion-nqt-scorecard.png" alt="TCS iON NQT IT scorecard" loading="lazy" className="block h-auto max-h-[320px] w-full object-contain" />
+            <div className="relative grid items-start gap-6 sm:grid-cols-2">
+              <article className="relative flex flex-col border-[3px] border-black bg-white p-2 shadow-[6px_6px_0_#000] transition-transform duration-200 hover:-translate-y-1 hover:shadow-[8px_8px_0_#000] sm:col-span-2 sm:flex-row sm:items-center sm:gap-4">
+                <span aria-hidden="true" className="absolute -top-3 left-8 z-10 h-5 w-5 rounded-full border-2 border-black bg-[#ff6b4a] shadow-[2px_2px_0_#000]" />
+                <div className="flex min-h-[190px] flex-1 items-center justify-center overflow-hidden bg-white sm:min-h-[210px]">
+                  <img src="/images/tcs-ion-nqt-scorecard.png" alt="TCS iON NQT IT scorecard" loading="lazy" className="block h-auto max-h-[260px] w-full object-contain" />
                 </div>
-                <p className="border-t-2 border-black px-2 pb-1 pt-3 font-mono text-xs font-bold uppercase tracking-wide">01 — TCS iON NQT IT</p>
+                <p className="border-t-2 border-black px-3 pb-2 pt-3 font-mono text-xs font-bold uppercase tracking-wide sm:w-48 sm:border-l-2 sm:border-t-0 sm:px-4 sm:py-5">01 — TCS iON NQT IT</p>
               </article>
               <article className="relative border-[3px] border-black bg-white p-2 shadow-[6px_6px_0_#000] transition-transform duration-200 hover:-translate-y-1 hover:shadow-[8px_8px_0_#000]">
-                <span aria-hidden="true" className="absolute -top-3 left-1/2 z-10 h-5 w-5 -translate-x-1/2 rounded-full border-2 border-black bg-[#d7ff3f] shadow-[2px_2px_0_#000]" />
+                <span aria-hidden="true" className="absolute -top-3 right-8 z-10 h-5 w-5 rounded-full border-2 border-black bg-[#d7ff3f] shadow-[2px_2px_0_#000]" />
                 <div className="flex min-h-[230px] items-center justify-center overflow-hidden bg-white">
                   <img src="/images/adobe-hackathon.png" alt="Adobe University Hackathon certificate" loading="lazy" className="block h-auto max-h-[320px] w-full object-contain" />
                 </div>
@@ -81,7 +81,7 @@ export function About() {
                 <p className="px-2 pb-2 text-sm leading-relaxed">Participated in Adobe’s University Hackathon.</p>
               </article>
               <article className="relative border-[3px] border-black bg-white p-2 shadow-[6px_6px_0_#000] transition-transform duration-200 hover:-translate-y-1 hover:shadow-[8px_8px_0_#000]">
-                <span aria-hidden="true" className="absolute -top-3 left-1/2 z-10 h-5 w-5 -translate-x-1/2 rounded-full border-2 border-black bg-[#4db6ff] shadow-[2px_2px_0_#000]" />
+                <span aria-hidden="true" className="absolute -top-3 left-8 z-10 h-5 w-5 rounded-full border-2 border-black bg-[#4db6ff] shadow-[2px_2px_0_#000]" />
                 <div className="flex min-h-[230px] items-center justify-center overflow-hidden bg-white">
                   <img src="/images/hackindia-spark.png" alt="HackIndia Spark 4 certificate" loading="lazy" className="block h-auto max-h-[320px] w-full object-contain" />
                 </div>
@@ -89,7 +89,7 @@ export function About() {
                 <p className="px-2 pb-2 text-sm leading-relaxed">Reached the pre-finals — East NCR Growth Region.</p>
               </article>
               <article className="relative border-[3px] border-black bg-white p-2 shadow-[6px_6px_0_#000] transition-transform duration-200 hover:-translate-y-1 hover:shadow-[8px_8px_0_#000]">
-                <span aria-hidden="true" className="absolute -top-3 left-1/2 z-10 h-5 w-5 -translate-x-1/2 rounded-full border-2 border-black bg-[#ffbd4a] shadow-[2px_2px_0_#000]" />
+                <span aria-hidden="true" className="absolute -top-3 right-8 z-10 h-5 w-5 rounded-full border-2 border-black bg-[#ffbd4a] shadow-[2px_2px_0_#000]" />
                 <div className="flex min-h-[230px] items-center justify-center overflow-hidden bg-white">
                   <img src="/images/smart-india-hackathon.png" alt="Internal Smart India Hackathon 2024 certificate" loading="lazy" className="block h-auto max-h-[320px] w-full object-contain" />
                 </div>
