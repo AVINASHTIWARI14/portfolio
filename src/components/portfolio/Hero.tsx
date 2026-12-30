@@ -21,7 +21,7 @@ export function Hero() {
     return () => { cancelled = true; window.clearTimeout(nextTimer); window.clearTimeout(clearTimer); };
   }, []);
 
-  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
+  const updateSpotlight = (event: PointerEvent<HTMLElement>) => {
     const bounds = event.currentTarget.getBoundingClientRect();
     setSpotlight({ x: event.clientX - bounds.left, y: event.clientY - bounds.top });
   };
@@ -29,8 +29,11 @@ export function Hero() {
   return (
     <section
       id="top"
-      onPointerMove={handlePointerMove}
-      onPointerLeave={() => setSpotlight(null)}
+      onPointerDown={updateSpotlight}
+      onPointerMove={updateSpotlight}
+      onPointerLeave={(event) => {
+        if (event.pointerType !== "touch") setSpotlight(null);
+      }}
       className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#0a0a0a] px-5 pb-20 pt-28 text-white sm:px-8 sm:py-24"
     >
       <style>{`@keyframes hero-letter-flicker { 0%, 100% { opacity: 1; filter: brightness(1); } 35% { opacity: 0.58; filter: brightness(0.72); } 65% { opacity: 1; filter: brightness(1.18); } } .hero-letter-flicker { animation: hero-letter-flicker 220ms ease-in-out; } @media (prefers-reduced-motion: reduce) { .hero-letter-flicker { animation: none; } }`}</style>
