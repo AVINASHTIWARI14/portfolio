@@ -22,30 +22,27 @@ export function Hero() {
           <span aria-hidden="true" className="block overflow-hidden pb-[0.12em]">Tiwari</span>
         </h1>
 
-        <div className="relative z-0 flex max-w-3xl flex-col gap-8 text-left text-[clamp(1.15rem,1.9vw,1.65rem)] leading-[1.4] text-white">
+        <div className="relative z-0 flex max-w-3xl flex-col gap-10 text-left text-[clamp(1.05rem,1.55vw,1.4rem)] leading-[1.65] text-white">
           <p>
-            <span className="block ml-0">Hey, I’m Avinash, a final-year B.Tech</span>
-            <span className="block ml-7 sm:ml-12">student specializing in Computer Science</span>
-            <span className="block ml-2 sm:ml-5">and AI/ML. I enjoy problem-solving,</span>
-            <span className="block ml-10 sm:ml-16">working with data structures and algorithms,</span>
-            <span className="block ml-4 sm:ml-8">and turning ideas into practical, polished</span>
-            <span className="block ml-14 sm:ml-20">applications that are ready to use.</span>
+            <span className="block ml-0">Hey, I’m Avinash, a final-year B.Tech student</span>
+            <span className="block ml-5 sm:ml-8">specializing in Computer Science and AI/ML.</span>
+            <span className="block ml-1 sm:ml-3">I enjoy problem-solving, working with data</span>
+            <span className="block ml-7 sm:ml-11">structures and algorithms, and turning ideas</span>
+            <span className="block ml-3 sm:ml-5">into practical, polished applications.</span>
           </p>
           <p>
-            <span className="block ml-8 sm:ml-14">My interests lie at the intersection of</span>
-            <span className="block ml-0">software development and artificial</span>
-            <span className="block ml-12 sm:ml-20">intelligence, where I explore how intelligent</span>
-            <span className="block ml-3 sm:ml-7">systems can make applications more useful,</span>
-            <span className="block ml-16 sm:ml-24">efficient, and intuitive. I like understanding</span>
-            <span className="block ml-6 sm:ml-10">how things work under the hood and</span>
-            <span className="block ml-11 sm:ml-16">experimenting with new technologies.</span>
+            <span className="block ml-6 sm:ml-9">My interests lie at the intersection of</span>
+            <span className="block ml-0">software development and artificial intelligence.</span>
+            <span className="block ml-8 sm:ml-12">I explore how intelligent systems can make</span>
+            <span className="block ml-2 sm:ml-4">applications more useful, efficient, and intuitive.</span>
+            <span className="block ml-5 sm:ml-7">I like understanding how things work under</span>
+            <span className="block ml-1 sm:ml-2">the hood and experimenting with new technologies.</span>
           </p>
           <p>
-            <span className="block ml-2 sm:ml-5">For me, a project should be more than</span>
-            <span className="block ml-14 sm:ml-20">functional: it should deliver a thoughtful</span>
-            <span className="block ml-5 sm:ml-9">user experience. I’m always learning,</span>
-            <span className="block ml-10 sm:ml-16">building, and looking for better ways</span>
-            <span className="block ml-0">to solve problems.</span>
+            <span className="block ml-2 sm:ml-4">For me, a project should be more than functional:</span>
+            <span className="block ml-9 sm:ml-14">it should deliver a thoughtful user experience.</span>
+            <span className="block ml-0">I’m always learning, building, and looking for</span>
+            <span className="block ml-5 sm:ml-8">better ways to solve problems.</span>
           </p>
         </div>
       </div>
