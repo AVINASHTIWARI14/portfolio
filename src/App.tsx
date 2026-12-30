@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { Nav } from "@/components/portfolio/Nav";
-import { CursorPet } from "@/components/portfolio/CursorPet";
 import { Hero } from "@/components/portfolio/Hero";
 import { Work } from "@/components/portfolio/Work";
 import { Dsa } from "@/components/portfolio/Dsa";
@@ -44,7 +43,6 @@ export function App() {
       >
         Skip to content
       </a>
-      <CursorPet />
       <Nav />
       <main>
         <Hero />
