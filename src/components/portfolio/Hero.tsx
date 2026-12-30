@@ -54,7 +54,6 @@ export function Hero() {
           background: spotlight
             ? `radial-gradient(circle 250px at ${spotlight.x}px ${spotlight.y}px, transparent 0%, transparent 48%, rgba(10,10,10,0.55) 72%, #0a0a0a 100%)`
             : "#0a0a0a",
-          transition: "background 70ms linear",
         }}
       />
 
