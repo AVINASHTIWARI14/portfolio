@@ -15,7 +15,7 @@ export function Hero() {
       onPointerLeave={() => setSpotlight(null)}
       className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#0a0a0a] px-5 py-24 text-white sm:px-8"
     >
-      <div className="relative z-0 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <h1 className="relative z-20 font-[Anton_SC] text-left text-[clamp(4.5rem,12vw,10.5rem)] leading-[0.88] tracking-tight text-white">
           <span className="sr-only">Avinash Tiwari</span>
           <span aria-hidden="true" className="block overflow-hidden pb-[0.12em]">Avinash</span>
