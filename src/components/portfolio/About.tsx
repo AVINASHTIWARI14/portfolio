@@ -31,20 +31,8 @@ const skillColors: Record<string, { bg: string; fg: string }> = {
 export function About() {
   return (
     <section id="about" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 md:py-32">
-      <div className="[&>div]:mb-0">
-        <SectionHeading index="03" eyebrow="About" title={<>Me.</>} />
-      </div>
       <div className="mt-0 flex flex-col gap-10">
-        <Reveal className="flex flex-col space-y-5 text-justify text-base leading-8 text-muted-foreground sm:text-lg">
-          <p>
-            Hey, I’m Avinash, a final-year B.Tech student specializing in Computer Science and AI/ML. I enjoy problem-solving, working with data structures and algorithms, and turning ideas into practical, polished applications that are ready to use.
-          </p>
-          <p>
-            My interests lie at the intersection of software development and artificial intelligence, where I explore how intelligent systems can make applications more useful, efficient, and intuitive. I like understanding how things work under the hood and experimenting with new technologies.
-          </p>
-          <p>
-            For me, a project should be more than functional: it should deliver a thoughtful user experience. I’m always learning, building, and looking for better ways to solve problems.
-          </p>
+        <Reveal>
           <div className="pt-2">
             <a href="https://drive.google.com/file/d/1R9Rr9cEPdTNz8gmJvbU2wWPrsX_K0UDe/view?usp=drivesdk" target="_blank" rel="noreferrer" className="brutalist-button brutalist-button-live brutalist-button-contact group relative isolate !h-12 !w-auto items-center gap-2.5 border-[3px] border-black px-4 py-2.5 font-sans text-sm font-medium normal-case tracking-[0.015em] text-black [text-shadow:none]" style={{ width: "fit-content", height: "48px", outlineColor: "#080808" }}>
               <span className="brutalist-button-text">View Resume</span>
