@@ -32,16 +32,7 @@ export function About() {
   return (
     <section id="about" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 md:py-32">
       <div className="mt-0 flex flex-col gap-10">
-        <Reveal>
-          <div className="pt-2">
-            <a href="https://drive.google.com/file/d/1R9Rr9cEPdTNz8gmJvbU2wWPrsX_K0UDe/view?usp=drivesdk" target="_blank" rel="noreferrer" className="brutalist-button brutalist-button-live brutalist-button-contact group relative isolate !h-12 !w-auto items-center gap-2.5 border-[3px] border-black px-4 py-2.5 font-sans text-sm font-medium normal-case tracking-[0.015em] text-black [text-shadow:none]" style={{ width: "fit-content", height: "48px", outlineColor: "#080808" }}>
-              <span className="brutalist-button-text">View Resume</span>
-              <span aria-hidden="true" className="brutalist-button-arrow">↗</span>
-            </a>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.1}>
+<Reveal delay={0.1}>
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
             <h3 className="text-2xl text-foreground">Achievements &amp; Certifications</h3>
           </div>
