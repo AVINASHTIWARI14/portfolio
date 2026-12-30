@@ -1,74 +1,78 @@
 import { useEffect, useState } from "react";
-import { motion, useScroll, useSpring } from "framer-motion";
-import { Volume2, VolumeX } from "lucide-react";
+import { Menu, Volume2, VolumeX, X } from "lucide-react";
 import { isSoundMuted, setSoundMuted } from "@/lib/ui-sounds";
 import { navItems } from "@/data/portfolio";
-import { cn } from "@/lib/utils";
-
-function useActiveSection() {
-  const [active, setActive] = useState<string>("");
-  useEffect(() => {
-    const obs = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    ["top", ...navItems.map((n) => n.id)].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) obs.observe(el);
-    });
-    return () => obs.disconnect();
-  }, []);
-  return active;
-}
 
 export function Nav() {
-  const active = useActiveSection();
+  const [open, setOpen] = useState(false);
   const [muted, setMuted] = useState(() => isSoundMuted());
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
+
+  const toggleSound = () => {
+    const nextMuted = !muted;
+    setMuted(nextMuted);
+    setSoundMuted(nextMuted);
+  };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
-      <motion.div style={{ scaleX, backgroundColor: "#080808" }} className="h-1 origin-left" aria-hidden />
-      <div className="mx-auto mt-3 max-w-6xl px-3 sm:px-6">
-        <nav
-          aria-label="Primary"
-          className="relative flex items-center justify-center border-[3px] border-black bg-[#142B4A] px-2 py-2 text-white shadow-[6px_6px_0_#080808]"
-        >
-          <ul className="flex w-full items-center justify-start gap-1 overflow-x-auto whitespace-nowrap md:justify-center md:gap-2.5">
-            {navItems.map((n) => (
-              <li key={n.id} className="shrink-0">
+    <div className="fixed right-5 top-5 z-[80] sm:right-7 sm:top-7">
+      {open && (
+        <button
+          type="button"
+          aria-label="Close navigation menu"
+          className="fixed inset-0 -z-10 cursor-default"
+          onClick={() => setOpen(false)}
+        />
+      )}
+      {open && (
+        <div className="absolute right-0 top-[calc(100%+12px)] w-56 border-[3px] border-black bg-[#142B4A] p-2 text-[#F5C542] shadow-[6px_6px_0_#080808]">
+          <p className="px-3 pb-2 pt-1 text-[10px] font-black uppercase tracking-[0.22em] text-[#DCE3ED]/70">
+            Navigate
+          </p>
+          <ul className="space-y-1">
+            {navItems.map((item) => (
+              <li key={item.id}>
                 <a
-                  href={`#${n.id}`}
-                  aria-current={active === n.id ? "true" : undefined}
-                  className={cn(
-                    "nav-brutalist relative px-2 py-2 text-xs font-bold uppercase tracking-wide sm:px-3 md:px-4 md:py-2.5 md:text-sm",
-                    active === n.id ? "nav-brutalist-active !bg-[#F5C542] !text-[#080B12] shadow-[0_0_10px_rgba(245,197,66,0.28)]" : "!text-[#F5C542] hover:!bg-[#F5C542] hover:!text-[#080B12]",
-                  )}
+                  href={`#${item.id}`}
+                  onClick={() => setOpen(false)}
+                  className="block border border-transparent px-3 py-2 text-sm font-bold uppercase tracking-wide transition-colors hover:border-[#F5C542] hover:bg-[#F5C542] hover:text-[#080B12] focus-visible:border-[#F5C542] focus-visible:outline-none"
                 >
-                  {active === n.id && (
-                    <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 bg-[#F5C542]" />
-                  )}
-                  {n.label}
+                  {item.label}
                 </a>
               </li>
             ))}
           </ul>
-        </nav>
-      </div>
+          <div className="my-2 border-t border-[#DCE3ED]/25" />
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-label={muted ? "Unmute interface sounds" : "Mute interface sounds"}
+            aria-pressed={muted}
+            className="flex w-full items-center gap-3 px-3 py-3 text-left text-sm font-bold uppercase tracking-wide transition-colors hover:bg-[#F5C542] hover:text-[#080B12]"
+          >
+            {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+            {muted ? "Sound off" : "Sound on"}
+          </button>
+        </div>
+      )}
       <button
         type="button"
-        onClick={() => {
-          const nextMuted = !muted;
-          setMuted(nextMuted);
-          setSoundMuted(nextMuted);
-        }}
-        aria-label={muted ? "Unmute interface sounds" : "Mute interface sounds"}
-        aria-pressed={muted}
-        className="mute-toggle-button brutalist-button brutalist-button-contact fixed bottom-5 right-5 z-[70] !h-14 !w-14 !min-w-0 !p-3 text-black sm:bottom-6 sm:right-6 sm:!h-16 sm:!w-16 sm:!p-3.5" style={{ width: "56px", height: "56px", outlineColor: "#080808", backgroundColor: muted ? "#f87171" : "#4ade80" }}
+        onClick={() => setOpen((value) => !value)}
+        aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={open}
+        aria-haspopup="true"
+        className="flex h-14 w-14 items-center justify-center border-[3px] border-black bg-[#F5C542] text-[#080B12] shadow-[5px_5px_0_#080808] transition-transform hover:-translate-y-0.5 active:translate-x-1 active:translate-y-1 active:shadow-none sm:h-16 sm:w-16"
       >
-        {muted ? <VolumeX size={18} strokeWidth={2.5} /> : <Volume2 size={18} strokeWidth={2.5} />}
+        {open ? <X size={27} strokeWidth={2.8} /> : <Menu size={27} strokeWidth={2.8} />}
       </button>
-    </header>
+    </div>
   );
 }
