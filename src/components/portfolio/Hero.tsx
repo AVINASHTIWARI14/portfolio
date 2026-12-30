@@ -15,34 +15,34 @@ export function Hero() {
       onPointerLeave={() => setSpotlight(null)}
       className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#0a0a0a] px-5 py-24 text-white sm:px-8"
     >
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <div className="mx-auto grid w-full max-w-[90rem] grid-cols-1 items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
         <h1 className="relative z-20 font-[Anton_SC] text-left text-[clamp(4.5rem,12vw,10.5rem)] leading-[0.88] tracking-tight text-white">
           <span className="sr-only">Avinash Tiwari</span>
           <span aria-hidden="true" className="block overflow-hidden pb-[0.12em]">Avinash</span>
           <span aria-hidden="true" className="block overflow-hidden pb-[0.12em]">Tiwari</span>
         </h1>
 
-        <div className="relative z-0 flex max-w-3xl flex-col gap-10 text-left text-[clamp(1.05rem,1.55vw,1.4rem)] leading-[1.65] text-white">
+        <div className="relative z-0 flex w-full max-w-none flex-col gap-10 text-left text-[clamp(1.25rem,2.1vw,1.8rem)] leading-[1.55] text-white">
           <p>
             <span className="block ml-0">Hey, I’m Avinash, a final-year B.Tech student</span>
-            <span className="block ml-5 sm:ml-8">specializing in Computer Science and AI/ML.</span>
-            <span className="block ml-1 sm:ml-3">I enjoy problem-solving, working with data</span>
-            <span className="block ml-7 sm:ml-11">structures and algorithms, and turning ideas</span>
-            <span className="block ml-3 sm:ml-5">into practical, polished applications.</span>
+            <span className="block ml-10 sm:ml-16">specializing in Computer Science and AI/ML.</span>
+            <span className="block ml-3 sm:ml-5">I enjoy problem-solving, working with data</span>
+            <span className="block ml-16 sm:ml-24">structures and algorithms, and turning ideas</span>
+            <span className="block ml-6 sm:ml-10">into practical, polished applications that are ready to use.</span>
           </p>
           <p>
-            <span className="block ml-6 sm:ml-9">My interests lie at the intersection of</span>
-            <span className="block ml-0">software development and artificial intelligence.</span>
-            <span className="block ml-8 sm:ml-12">I explore how intelligent systems can make</span>
-            <span className="block ml-2 sm:ml-4">applications more useful, efficient, and intuitive.</span>
-            <span className="block ml-5 sm:ml-7">I like understanding how things work under</span>
-            <span className="block ml-1 sm:ml-2">the hood and experimenting with new technologies.</span>
+            <span className="block ml-14 sm:ml-20">My interests lie at the intersection of</span>
+            <span className="block ml-0">software development and artificial intelligence,</span>
+            <span className="block ml-20 sm:ml-28">where I explore how intelligent systems can make</span>
+            <span className="block ml-5 sm:ml-8">applications more useful, efficient, and intuitive.</span>
+            <span className="block ml-16 sm:ml-24">I like understanding how things work under the hood</span>
+            <span className="block ml-3 sm:ml-5">and experimenting with new technologies.</span>
           </p>
           <p>
-            <span className="block ml-2 sm:ml-4">For me, a project should be more than functional:</span>
-            <span className="block ml-9 sm:ml-14">it should deliver a thoughtful user experience.</span>
+            <span className="block ml-4 sm:ml-6">For me, a project should be more than functional:</span>
+            <span className="block ml-20 sm:ml-28">it should deliver a thoughtful user experience.</span>
             <span className="block ml-0">I’m always learning, building, and looking for</span>
-            <span className="block ml-5 sm:ml-8">better ways to solve problems.</span>
+            <span className="block ml-12 sm:ml-18">better ways to solve problems.</span>
           </p>
         </div>
       </div>
