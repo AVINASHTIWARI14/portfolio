@@ -54,32 +54,52 @@ export function About() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <h3 className="mb-4 text-2xl text-foreground" >Achievements &amp; Certifications</h3>
-          <div className="relative flex h-[620px] min-w-0 flex-col border-2 border-black bg-white p-3 text-black shadow-[8px_8px_0_#000] sm:h-[680px] sm:p-4">
-            <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-auto [scrollbar-color:#111_#eee] [scrollbar-width:thin]">
-              <article className="border-2 border-black bg-white">
-                <div className="w-full overflow-hidden bg-white">
-                  <img src="/images/tcs-ion-nqt-scorecard.png" alt="TCS iON NQT IT scorecard" loading="lazy" className="block h-auto w-full object-contain" />
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <h3 className="text-2xl text-foreground">Achievements &amp; Certifications</h3>
+            <span className="border-2 border-black bg-[#d7ff3f] px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-black shadow-[3px_3px_0_#000]">04 / Highlights</span>
+          </div>
+          <div className="relative border-[3px] border-black bg-[#f1eee5] p-4 text-black shadow-[10px_10px_0_#000] sm:p-7">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(#111 0.8px, transparent 0.8px)", backgroundSize: "14px 14px" }} />
+            <div className="relative mb-6 flex items-center justify-between border-b-[3px] border-black bg-[#d7ff3f] px-4 py-3">
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.18em]">Selected work &amp; milestones</span>
+              <span className="font-mono text-xs font-bold">2024—26</span>
+            </div>
+            <div className="relative grid gap-6 sm:grid-cols-2">
+              <article className="relative border-[3px] border-black bg-white p-2 shadow-[6px_6px_0_#000] transition-transform duration-200 hover:-translate-y-1 hover:shadow-[8px_8px_0_#000]">
+                <span aria-hidden="true" className="absolute -top-3 left-1/2 z-10 h-5 w-5 -translate-x-1/2 rounded-full border-2 border-black bg-[#ff6b4a] shadow-[2px_2px_0_#000]" />
+                <div className="flex min-h-[230px] items-center justify-center overflow-hidden bg-white">
+                  <img src="/images/tcs-ion-nqt-scorecard.png" alt="TCS iON NQT IT scorecard" loading="lazy" className="block h-auto max-h-[320px] w-full object-contain" />
                 </div>
+                <p className="border-t-2 border-black px-2 pb-1 pt-3 font-mono text-xs font-bold uppercase tracking-wide">01 — TCS iON NQT IT</p>
               </article>
-              <article className="border-2 border-black bg-white">
-                <div className="h-[250px] w-full overflow-hidden bg-white sm:h-[275px]">
-                  <img src="/images/adobe-hackathon.png" alt="Adobe University Hackathon certificate" loading="lazy" className="block h-full w-full object-fill" />
+              <article className="relative border-[3px] border-black bg-white p-2 shadow-[6px_6px_0_#000] transition-transform duration-200 hover:-translate-y-1 hover:shadow-[8px_8px_0_#000]">
+                <span aria-hidden="true" className="absolute -top-3 left-1/2 z-10 h-5 w-5 -translate-x-1/2 rounded-full border-2 border-black bg-[#d7ff3f] shadow-[2px_2px_0_#000]" />
+                <div className="flex min-h-[230px] items-center justify-center overflow-hidden bg-white">
+                  <img src="/images/adobe-hackathon.png" alt="Adobe University Hackathon certificate" loading="lazy" className="block h-auto max-h-[320px] w-full object-contain" />
                 </div>
-                <p className="border-t-2 border-black px-3 py-3 text-sm font-medium leading-relaxed">Participated in Adobe’s University Hackathon.</p>
+                <p className="border-t-2 border-black px-2 pb-1 pt-3 font-mono text-xs font-bold uppercase tracking-wide">02 — Adobe University Hackathon</p>
+                <p className="px-2 pb-2 text-sm leading-relaxed">Participated in Adobe’s University Hackathon.</p>
               </article>
-              <article className="border-2 border-black bg-white">
-                <div className="h-[250px] w-full overflow-hidden bg-white sm:h-[275px]">
-                  <img src="/images/hackindia-spark.png" alt="HackIndia Spark 4 certificate" loading="lazy" className="block h-full w-full object-fill" />
+              <article className="relative border-[3px] border-black bg-white p-2 shadow-[6px_6px_0_#000] transition-transform duration-200 hover:-translate-y-1 hover:shadow-[8px_8px_0_#000]">
+                <span aria-hidden="true" className="absolute -top-3 left-1/2 z-10 h-5 w-5 -translate-x-1/2 rounded-full border-2 border-black bg-[#4db6ff] shadow-[2px_2px_0_#000]" />
+                <div className="flex min-h-[230px] items-center justify-center overflow-hidden bg-white">
+                  <img src="/images/hackindia-spark.png" alt="HackIndia Spark 4 certificate" loading="lazy" className="block h-auto max-h-[320px] w-full object-contain" />
                 </div>
-                <p className="border-t-2 border-black px-3 py-3 text-sm font-medium leading-relaxed">Reached the pre-finals of HackIndia Spark 4 — East NCR Growth Region.</p>
+                <p className="border-t-2 border-black px-2 pb-1 pt-3 font-mono text-xs font-bold uppercase tracking-wide">03 — HackIndia Spark 4</p>
+                <p className="px-2 pb-2 text-sm leading-relaxed">Reached the pre-finals — East NCR Growth Region.</p>
               </article>
-              <article className="border-2 border-black bg-white shadow-[4px_4px_0_#000]">
-                <div className="h-[250px] w-full overflow-hidden bg-white sm:h-[275px]">
-                  <img src="/images/smart-india-hackathon.png" alt="Internal Smart India Hackathon 2024 certificate" loading="lazy" className="block h-full w-full object-fill" />
+              <article className="relative border-[3px] border-black bg-white p-2 shadow-[6px_6px_0_#000] transition-transform duration-200 hover:-translate-y-1 hover:shadow-[8px_8px_0_#000]">
+                <span aria-hidden="true" className="absolute -top-3 left-1/2 z-10 h-5 w-5 -translate-x-1/2 rounded-full border-2 border-black bg-[#ffbd4a] shadow-[2px_2px_0_#000]" />
+                <div className="flex min-h-[230px] items-center justify-center overflow-hidden bg-white">
+                  <img src="/images/smart-india-hackathon.png" alt="Internal Smart India Hackathon 2024 certificate" loading="lazy" className="block h-auto max-h-[320px] w-full object-contain" />
                 </div>
-                <p className="border-t-2 border-black px-3 py-3 text-sm font-medium leading-relaxed">Led my team at the Internal Smart India Hackathon 2024.</p>
+                <p className="border-t-2 border-black px-2 pb-1 pt-3 font-mono text-xs font-bold uppercase tracking-wide">04 — Smart India Hackathon</p>
+                <p className="px-2 pb-2 text-sm leading-relaxed">Led my team at the Internal Smart India Hackathon 2024.</p>
               </article>
+            </div>
+            <div className="relative mt-6 flex items-center justify-between border-t-[3px] border-black pt-3 font-mono text-[10px] font-bold uppercase tracking-[0.16em]">
+              <span>Proof of progress</span>
+              <span>Keep building. Keep moving.</span>
             </div>
           </div>
         </Reveal>
