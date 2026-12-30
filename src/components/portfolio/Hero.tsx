@@ -1,26 +1,59 @@
+import { useState } from "react";
+
 export function Hero() {
+  const [spotlight, setSpotlight] = useState<{ x: number; y: number } | null>(null);
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    setSpotlight({ x: event.clientX - bounds.left, y: event.clientY - bounds.top });
+  };
+
   return (
-    <section id="top" className="relative flex min-h-[100svh] items-center overflow-hidden bg-white px-5 pt-28 pb-16 sm:px-8">
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-8">
-        <div className="relative flex min-w-0 items-center">
-          <h1 className="relative z-10 font-[Anton_SC] text-left text-[clamp(4.5rem,13.5vw,10.5rem)] leading-[0.95] tracking-tight">
+    <section
+      id="top"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={() => setSpotlight(null)}
+      className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-black px-5 pb-16 pt-28 text-white sm:px-8"
+    >
+      <div className="relative z-0 mx-auto grid w-full max-w-6xl gap-8">
+        <div className="relative flex min-w-0 flex-col items-start">
+          <h1 className="relative z-20 font-[Anton_SC] text-left text-[clamp(4.5rem,13.5vw,10.5rem)] leading-[0.88] tracking-tight text-white">
             <span className="sr-only">Avinash Tiwari</span>
             <span aria-hidden="true" className="block overflow-hidden pb-[0.12em]">
-              <span className="block">
-                Avinash
-              </span>
+              Avinash
             </span>
-            <span className="block overflow-hidden pb-[0.12em]">
-              <span className="block">
-                <em className="text-gradient not-italic">Tiwari</em>
-              </span>
+            <span aria-hidden="true" className="block overflow-hidden pb-[0.12em]">
+              Tiwari
             </span>
           </h1>
-        </div>
 
+          <div className="relative z-0 mt-8 max-w-3xl space-y-5 text-left text-base leading-8 text-black sm:text-lg">
+            <p>
+              Hey, I’m Avinash, a final-year B.Tech student specializing in Computer Science and AI/ML. I enjoy problem-solving, working with data structures and algorithms, and turning ideas into practical, polished applications that are ready to use.
+            </p>
+            <p>
+              My interests lie at the intersection of software development and artificial intelligence, where I explore how intelligent systems can make applications more useful, efficient, and intuitive. I like understanding how things work under the hood and experimenting with new technologies.
+            </p>
+            <p>
+              For me, a project should be more than functional: it should deliver a thoughtful user experience. I’m always learning, building, and looking for better ways to solve problems.
+            </p>
+          </div>
+        </div>
       </div>
 
-
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10"
+        style={{
+          background: spotlight
+            ? `radial-gradient(circle 175px at ${spotlight.x}px ${spotlight.y}px, transparent 0%, transparent 58%, #050505 78%)`
+            : "#050505",
+          transition: "background 70ms linear",
+        }}
+      />
+      <p className="pointer-events-none absolute bottom-7 right-7 z-20 hidden font-mono text-[10px] uppercase tracking-[0.22em] text-white/40 sm:block">
+        Move your cursor to reveal
+      </p>
     </section>
   );
 }
