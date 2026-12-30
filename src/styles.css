@@ -415,3 +415,23 @@ body :where(h1, h2, h3, h4, h5, h6) {
     height: 64px !important;
   }
 }
+
+
+/* Subtle red neon flicker for the hero name. */
+@keyframes hero-red-flicker {
+  0%, 18%, 22%, 56%, 60%, 100% {
+    text-shadow: 0 0 3px rgb(255 25 25 / 55%), 0 0 10px rgb(255 0 0 / 45%), 0 0 24px rgb(220 0 0 / 28%);
+  }
+  20%, 58% {
+    text-shadow: 0 0 1px rgb(255 25 25 / 20%), 0 0 4px rgb(255 0 0 / 18%);
+  }
+  72% {
+    text-shadow: 0 0 5px rgb(255 25 25 / 70%), 0 0 16px rgb(255 0 0 / 55%), 0 0 34px rgb(220 0 0 / 38%);
+  }
+}
+.hero-red-flicker {
+  animation: hero-red-flicker 3.2s infinite steps(1, end);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-red-flicker { animation: none; text-shadow: 0 0 8px rgb(255 0 0 / 45%); }
+}
