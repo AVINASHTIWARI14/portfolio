@@ -79,10 +79,6 @@ export function Hero() {
             : "#0a0a0a",
         }}
       />
-
-      <p className="pointer-events-none absolute bottom-7 right-7 z-20 hidden font-mono text-[10px] uppercase tracking-[0.22em] text-white/40 sm:block">
-        Move your cursor to reveal
-      </p>
     </section>
   );
 }
