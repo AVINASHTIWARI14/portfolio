@@ -22,7 +22,7 @@ export function Hero() {
           <span aria-hidden="true" className="block overflow-hidden pb-[0.12em]">Tiwari</span>
         </h1>
 
-        <div className="relative z-0 max-w-3xl space-y-7 text-left text-[clamp(1.35rem,2.35vw,2rem)] leading-[1.5] text-white">
+        <div className="relative z-0 flex max-w-3xl flex-col gap-8 text-left text-[clamp(1.25rem,2.1vw,1.8rem)] leading-[1.45] text-white">
           <p>
             Hey, I’m Avinash, a final-year B.Tech student specializing in Computer Science and AI/ML. I enjoy problem-solving, working with data structures and algorithms, and turning ideas into practical, polished applications that are ready to use.
           </p>
