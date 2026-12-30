@@ -27,7 +27,7 @@ export function Hero() {
             </span>
           </h1>
 
-          <div className="relative z-0 mt-8 max-w-4xl space-y-7 text-left text-[clamp(1.8rem,3.2vw,2.5rem)] leading-[1.45] text-black">
+          <div className="relative z-0 mt-8 max-w-4xl space-y-7 text-left text-[clamp(1.8rem,3.2vw,2.5rem)] leading-[1.45] text-white">
             <p>
               Hey, I’m Avinash, a final-year B.Tech student specializing in Computer Science and AI/ML. I enjoy problem-solving, working with data structures and algorithms, and turning ideas into practical, polished applications that are ready to use.
             </p>
@@ -46,8 +46,8 @@ export function Hero() {
         className="pointer-events-none absolute inset-0 z-10"
         style={{
           background: spotlight
-            ? `radial-gradient(circle 250px at ${spotlight.x}px ${spotlight.y}px, transparent 0%, transparent 42%, rgba(10,10,10,0.18) 62%, rgba(10,10,10,0.58) 82%, rgba(10,10,10,0.72) 100%)`
-            : "rgba(10,10,10,0.72)",
+            ? `radial-gradient(circle 250px at ${spotlight.x}px ${spotlight.y}px, transparent 0%, transparent 42%, rgba(10,10,10,0.35) 60%, #0a0a0a 82%)`
+            : "#0a0a0a",
           transition: "background 70ms linear",
         }}
       />
