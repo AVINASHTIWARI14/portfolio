@@ -33,7 +33,7 @@ export function Nav() {
         />
       )}
       {open && (
-        <div className="absolute right-0 top-[calc(100%+12px)] w-56 border-[3px] border-black bg-[#142B4A] p-2 text-[#F5C542] shadow-[6px_6px_0_#080808]">
+        <div className="absolute right-0 top-[calc(100%+12px)] w-[min(14rem,calc(100vw-2.5rem))] border-[3px] border-black bg-[#142B4A] p-2 text-[#F5C542] shadow-[6px_6px_0_#080808]">
           <p className="px-3 pb-2 pt-1 text-[10px] font-black uppercase tracking-[0.22em] text-[#DCE3ED]/70">
             Navigate
           </p>
