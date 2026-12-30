@@ -1,7 +1,25 @@
-import { useState, type PointerEvent } from "react";
+import { useEffect, useState, type PointerEvent } from "react";
 
 export function Hero() {
   const [spotlight, setSpotlight] = useState<{ x: number; y: number } | null>(null);
+  const [flickeringLetters, setFlickeringLetters] = useState<number[]>([]);
+
+  useEffect(() => {
+    let nextTimer = 0;
+    let clearTimer = 0;
+    let cancelled = false;
+    const flickerRandomLetters = () => {
+      if (cancelled) return;
+      const count = 1 + Math.floor(Math.random() * 4);
+      const picked = new Set<number>();
+      while (picked.size < count) picked.add(Math.floor(Math.random() * 13));
+      setFlickeringLetters([...picked]);
+      clearTimer = window.setTimeout(() => setFlickeringLetters([]), 110 + Math.random() * 170);
+      nextTimer = window.setTimeout(flickerRandomLetters, 280 + Math.random() * 1250);
+    };
+    nextTimer = window.setTimeout(flickerRandomLetters, 500);
+    return () => { cancelled = true; window.clearTimeout(nextTimer); window.clearTimeout(clearTimer); };
+  }, []);
 
   const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
     const bounds = event.currentTarget.getBoundingClientRect();
@@ -15,15 +33,15 @@ export function Hero() {
       onPointerLeave={() => setSpotlight(null)}
       className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#0a0a0a] px-5 py-24 text-white sm:px-8"
     >
-      <style>{`@keyframes hero-letter-flicker { 0%, 88%, 100% { opacity: 1; filter: brightness(1); } 90% { opacity: 0.88; filter: brightness(0.82); } 93% { opacity: 1; filter: brightness(1.08); } 96% { opacity: 0.94; filter: brightness(0.92); } } .hero-letter-flicker { animation: hero-letter-flicker 4.8s ease-in-out infinite; } @media (prefers-reduced-motion: reduce) { .hero-letter-flicker { animation: none; } }`}</style>
+      <style>{`@keyframes hero-letter-flicker { 0%, 100% { opacity: 1; filter: brightness(1); } 35% { opacity: 0.58; filter: brightness(0.72); } 65% { opacity: 1; filter: brightness(1.18); } } .hero-letter-flicker { animation: hero-letter-flicker 220ms ease-in-out; } @media (prefers-reduced-motion: reduce) { .hero-letter-flicker { animation: none; } }`}</style>
       <div className="mx-auto grid w-full max-w-[90rem] grid-cols-1 items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
         <h1 className="relative z-20 -translate-y-[160px] sm:-translate-y-[192px] font-[Anton_SC] text-left text-[clamp(4.5rem,12vw,10.5rem)] leading-[0.88] tracking-tight text-white">
           <span className="sr-only">Avinash Tiwari</span>
           <span aria-hidden="true" className="block overflow-hidden pb-[0.12em] text-[#ff1f1f] drop-shadow-[0_0_14px_rgba(255,31,31,0.48)] drop-shadow-[0_0_28px_rgba(255,31,31,0.22)]">
-            {"Avinash".split("").map((letter, index) => <span key={`a-${index}`} className="hero-letter-flicker inline-block" style={{ animationDelay: `${index * 0.17}s` }}>{letter}</span>)}
+            {"Avinash".split("").map((letter, index) => <span key={`a-${index}`} className={`inline-block ${flickeringLetters.includes(index) ? "hero-letter-flicker" : ""}`}>{letter}</span>)}
           </span>
           <span aria-hidden="true" className="block overflow-hidden pb-[0.12em] text-[#ff1f1f] drop-shadow-[0_0_14px_rgba(255,31,31,0.48)] drop-shadow-[0_0_28px_rgba(255,31,31,0.22)]">
-            {"Tiwari".split("").map((letter, index) => <span key={`t-${index}`} className="hero-letter-flicker inline-block" style={{ animationDelay: `${(index + 7) * 0.17}s` }}>{letter}</span>)}
+            {"Tiwari".split("").map((letter, index) => <span key={`t-${index}`} className={`inline-block ${flickeringLetters.includes(index + 7) ? "hero-letter-flicker" : ""}`}>{letter}</span>)}
           </span>
         </h1>
 
