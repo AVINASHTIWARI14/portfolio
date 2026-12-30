@@ -43,11 +43,11 @@ export function Nav() {
                   aria-current={active === n.id ? "true" : undefined}
                   className={cn(
                     "nav-brutalist relative px-2 py-2 text-xs font-bold uppercase tracking-wide sm:px-3 md:px-4 md:py-2.5 md:text-sm",
-                    active === n.id ? "nav-brutalist-active" : "",
+                    active === n.id ? "nav-brutalist-active !bg-[#F5C542] !text-[#080B12] shadow-[0_0_10px_rgba(245,197,66,0.28)]" : "!text-[#F5C542] hover:!bg-[#F5C542] hover:!text-[#080B12]",
                   )}
                 >
                   {active === n.id && (
-                    <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 bg-black" />
+                    <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 bg-[#F5C542]" />
                   )}
                   {n.label}
                 </a>
